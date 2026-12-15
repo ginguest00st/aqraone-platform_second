@@ -11,7 +11,7 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[];
 
-export type UserRole = 'ADMIN' | 'PELAKU_USAHA' | 'CUSTOMER';
+export type UserRole = 'ADMIN' | 'PELAKU_USAHA' | 'CUSTOMER' | 'PIMPINAN';
 export type PelakuUsahaStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'SUSPENDED';
 export type GeneralStatus = 'AKTIF' | 'NONAKTIF';
 export type ProductStatus = 'AKTIF' | 'NONAKTIF' | 'DRAFT';
@@ -521,6 +521,8 @@ export interface Database {
           file_url: string;
           generated_by: string;
           pelaku_usaha_id: string | null;
+          payment_id: string | null;
+          pimpinan_id: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -533,6 +535,8 @@ export interface Database {
           file_url: string;
           generated_by: string;
           pelaku_usaha_id?: string | null;
+          payment_id?: string | null;
+          pimpinan_id?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -545,6 +549,46 @@ export interface Database {
           file_url?: string;
           generated_by?: string;
           pelaku_usaha_id?: string | null;
+          payment_id?: string | null;
+          pimpinan_id?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      pimpinan: {
+        Row: {
+          id: string;
+          user_id: string;
+          kode_pimpinan: string;
+          nama_pimpinan: string;
+          username: string;
+          email: string;
+          no_hp: string | null;
+          jabatan: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          kode_pimpinan: string;
+          nama_pimpinan: string;
+          username: string;
+          email: string;
+          no_hp?: string | null;
+          jabatan?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          kode_pimpinan?: string;
+          nama_pimpinan?: string;
+          username?: string;
+          email?: string;
+          no_hp?: string | null;
+          jabatan?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -555,6 +599,7 @@ export interface Database {
 
 // Convenience Type Aliases
 export type Profile = Database['public']['Tables']['profiles']['Row'];
+export type Pimpinan = Database['public']['Tables']['pimpinan']['Row'];
 export type KategoriPelakuUsaha = Database['public']['Tables']['kategori_pelaku_usaha']['Row'];
 export type KategoriProduk = Database['public']['Tables']['kategori_produk']['Row'];
 export type PelakuUsaha = Database['public']['Tables']['pelaku_usaha']['Row'];

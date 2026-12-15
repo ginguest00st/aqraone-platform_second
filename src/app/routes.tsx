@@ -39,6 +39,12 @@ const AdminProductMonitorPage = lazy(() => import("../pages/admin/AdminProductMo
 const AdminTransactionPage = lazy(() => import("../pages/admin/AdminTransactionPage"));
 const AdminReportPage = lazy(() => import("../pages/admin/AdminReportPage"));
 
+// Pimpinan Pages
+const PimpinanDashboardPage = lazy(() => import("../pages/pimpinan/PimpinanDashboardPage"));
+const PimpinanReportPage = lazy(() => import("../pages/pimpinan/PimpinanReportPage"));
+const PimpinanTransactionPage = lazy(() => import("../pages/pimpinan/PimpinanTransactionPage"));
+const PimpinanPelakuUsahaPage = lazy(() => import("../pages/pimpinan/PimpinanPelakuUsahaPage"));
+
 // Shared Pages
 const DesignSystemPage = lazy(() => import("../pages/shared/DesignSystemPage"));
 const NotFoundPage = lazy(() => import("../pages/shared/NotFoundPage"));
@@ -46,8 +52,9 @@ const UnauthorizedPage = lazy(() => import("../pages/shared/UnauthorizedPage"));
 
 // Guard Layout Wrappers
 const AdminGuardLayout = () => <ProtectedRoute allowedRoles={["ADMIN"]} />;
+const PimpinanGuardLayout = () => <ProtectedRoute allowedRoles={["PIMPINAN"]} />;
 const PelakuUsahaGuardLayout = () => <ProtectedRoute allowedRoles={["PELAKU_USAHA"]} />;
-const AuthenticatedGuardLayout = () => <ProtectedRoute allowedRoles={["CUSTOMER", "PELAKU_USAHA", "ADMIN"]} />;
+const AuthenticatedGuardLayout = () => <ProtectedRoute allowedRoles={["CUSTOMER", "PELAKU_USAHA", "ADMIN", "PIMPINAN"]} />;
 
 export const router = createBrowserRouter([
   // ==========================================
@@ -81,6 +88,19 @@ export const router = createBrowserRouter([
       { path: "/admin/products", Component: AdminProductMonitorPage },
       { path: "/admin/transactions", Component: AdminTransactionPage },
       { path: "/admin/reports", Component: AdminReportPage },
+    ],
+  },
+
+  // ==========================================
+  // 2B. RUTE PIMPINAN (Hanya Role PIMPINAN)
+  // ==========================================
+  {
+    Component: PimpinanGuardLayout,
+    children: [
+      { path: "/pimpinan", Component: PimpinanDashboardPage },
+      { path: "/pimpinan/reports", Component: PimpinanReportPage },
+      { path: "/pimpinan/transactions", Component: PimpinanTransactionPage },
+      { path: "/pimpinan/pelaku-usaha", Component: PimpinanPelakuUsahaPage },
     ],
   },
 

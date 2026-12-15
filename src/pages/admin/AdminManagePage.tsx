@@ -32,10 +32,12 @@ const roleFilters = [
   { key: "CUSTOMER", label: "Customer" },
   { key: "PELAKU_USAHA", label: "Mitra Pelaku Usaha" },
   { key: "ADMIN", label: "Administrator" },
+  { key: "PIMPINAN", label: "Pimpinan" },
 ];
 
 const roleBadgeClass: Record<string, string> = {
   ADMIN: "bg-amber-50 text-amber-800 border border-amber-300",
+  PIMPINAN: "bg-purple-50 text-purple-800 border border-purple-200",
   PELAKU_USAHA: "bg-blue-50 text-blue-700 border border-blue-200",
   CUSTOMER: "bg-emerald-50 text-emerald-700 border border-emerald-200",
 };
@@ -44,6 +46,7 @@ const roleOptions = [
   { value: "CUSTOMER", label: "Customer" },
   { value: "PELAKU_USAHA", label: "Pelaku Usaha" },
   { value: "ADMIN", label: "Admin" },
+  { value: "PIMPINAN", label: "Pimpinan" },
 ];
 
 function getInitials(nama: string) {
@@ -65,7 +68,7 @@ function formatDate(d: string) {
 export default function AdminManagePage() {
   const { profile } = useAuth();
   const [users, setUsers] = useState<UserWithStore[]>([]);
-  const [stats, setStats] = useState<UserStats>({ total: 0, customer: 0, pelakuUsaha: 0, admin: 0 });
+  const [stats, setStats] = useState<UserStats>({ total: 0, customer: 0, pelakuUsaha: 0, admin: 0, pimpinan: 0 });
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [activeFilter, setActiveFilter] = useState("ALL");

@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { IconCheck } from "../../components/ui/Icons";
 import { useAuth } from "../../app/contexts/AuthContext";
 
-type Role = "customer" | "pelaku_usaha" | "admin";
+type Role = "customer" | "pelaku_usaha" | "admin" | "pimpinan";
 
 const roleConfig: Record<
   Role,
@@ -32,6 +32,14 @@ const roleConfig: Record<
     email: "admin@aqraone.com",
     pass: "admin123",
     title: "Admin Aqrapana",
+  },
+  pimpinan: {
+    label: "Pimpinan",
+    redirect: "/pimpinan",
+    hint: "Masukkan email Pimpinan...",
+    email: "pimpinan@gmail.com",
+    pass: "12345678",
+    title: "Pimpinan Aqrapana",
   },
 };
 
@@ -80,6 +88,8 @@ export default function LoginPage() {
 
       if (actualRole === "ADMIN" || role === "admin" || email.toLowerCase().includes("admin")) {
         navigate("/admin");
+      } else if (actualRole === "PIMPINAN" || role === "pimpinan" || email.toLowerCase().includes("pimpinan")) {
+        navigate("/pimpinan");
       } else if (actualRole === "PELAKU_USAHA" || role === "pelaku_usaha") {
         navigate("/pelaku-usaha/dashboard");
       } else {
@@ -124,8 +134,8 @@ export default function LoginPage() {
                 type="button"
                 onClick={() => handleRoleSelect(r)}
                 className={`flex-1 py-2 text-[13px] font-semibold rounded-[9px] transition-all cursor-pointer ${role === r
-                    ? "bg-white text-[#111827] shadow-sm border border-gray-200"
-                    : "text-[#6B7280] hover:text-[#111827]"
+                  ? "bg-white text-[#111827] shadow-sm border border-gray-200"
+                  : "text-[#6B7280] hover:text-[#111827]"
                   }`}
               >
                 {roleConfig[r].label}
@@ -137,7 +147,7 @@ export default function LoginPage() {
           <div className="mb-6 p-3.5 bg-gradient-to-r from-amber-50 to-orange-50/50 border border-amber-200/80 rounded-xl text-xs text-amber-950 flex items-center justify-between gap-3 shadow-xs">
             <div>
               <div className="font-semibold flex items-center gap-1.5">
-                <span>{role === "admin" ? "👑 Akun Admin Aqrapana" : role === "pelaku_usaha" ? "🏪 Akun Mitra Pelaku Usaha" : "🛍️ Akun Customer"}</span>
+                <span>{role === "admin" ? "👑 Akun Admin Aqrapana" : role === "pimpinan" ? "🏛️ Akun Pimpinan Aqrapana" : role === "pelaku_usaha" ? "🏪 Akun Mitra Pelaku Usaha" : "🛍️ Akun Customer"}</span>
                 <span className="text-[10px] bg-amber-200/70 text-amber-900 font-bold px-1.5 py-0.5 rounded">Tersedia</span>
               </div>
               <p className="text-[12px] text-amber-800 font-mono mt-0.5">

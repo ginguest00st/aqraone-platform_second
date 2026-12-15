@@ -18,6 +18,7 @@ export interface UserStats {
   customer: number;
   pelakuUsaha: number;
   admin: number;
+  pimpinan: number;
 }
 
 export const userService = {
@@ -121,7 +122,7 @@ export const userService = {
 
       if (error) {
         return {
-          data: { total: 0, customer: 0, pelakuUsaha: 0, admin: 0 },
+          data: { total: 0, customer: 0, pelakuUsaha: 0, admin: 0, pimpinan: 0 },
           error,
         };
       }
@@ -132,12 +133,13 @@ export const userService = {
         customer: list.filter((u) => u.role === "CUSTOMER").length,
         pelakuUsaha: list.filter((u) => u.role === "PELAKU_USAHA").length,
         admin: list.filter((u) => u.role === "ADMIN").length,
+        pimpinan: list.filter((u) => u.role === "PIMPINAN").length,
       };
 
       return { data: stats, error: null };
     } catch (err) {
       return {
-        data: { total: 0, customer: 0, pelakuUsaha: 0, admin: 0 },
+        data: { total: 0, customer: 0, pelakuUsaha: 0, admin: 0, pimpinan: 0 },
         error: err,
       };
     }
@@ -210,8 +212,8 @@ export const userService = {
         { auth: { persistSession: false, autoRefreshToken: false } }
       );
 
-      // Trigger pendaftaran publik hanya mengizinkan CUSTOMER/PELAKU_USAHA, jadi buat dulu sebagai CUSTOMER lalu promosikan oleh admin aktif jika targetnya ADMIN.
-      const initialRole: UserRole = data.role === "ADMIN" ? "CUSTOMER" : data.role;
+      // Trigger pendaftaran publik hanya mengizinkan CUSTOMER/PELAKU_USAHA, jadi buat dulu sebagai CUSTOMER lalu promosikan oleh admin aktif jika targetnya ADMIN atau PIMPINAN.
+      const initialRole: UserRole = (data.role === "ADMIN" || data.role === "PIMPINAN") ? "CUSTOMER" : data.role;
 
       const { data: signUpData, error: signUpError } = await tempClient.auth.signUp({
         email: data.email.trim(),
@@ -227,12 +229,25 @@ export const userService = {
 
       if (signUpError) return { error: signUpError };
 
-      if (data.role === "ADMIN") {
+      if (data.role === "ADMIN" || data.role === "PIMPINAN") {
         if (!signUpData.user?.id) {
-          return { error: new Error("User berhasil dibuat, tetapi ID user tidak ditemukan untuk menetapkan role ADMIN.") };
+          return { error: new Error(`User berhasil dibuat, tetapi ID user tidak ditemukan untuk menetapkan role ${data.role}.`) };
         }
-        const { error: roleError } = await this.updateUserRole(signUpData.user.id, "ADMIN");
+        const { error: roleError } = await this.updateUserRole(signUpData.user.id, data.role);
         if (roleError) return { error: roleError };
+
+        if (data.role === "PIMPINAN") {
+          const cleanEmail = data.email.trim().toLowerCase();
+          await (supabase.from("pimpinan") as any).insert([{
+            user_id: signUpData.user.id,
+            kode_pimpinan: "PMP-" + Date.now().toString(36).toUpperCase(),
+            nama_pimpinan: data.nama.trim(),
+            username: cleanEmail.split("@")[0] + "_" + Date.now().toString(36).slice(-3),
+            email: cleanEmail,
+            no_hp: data.no_hp?.trim() || null,
+            jabatan: "Pimpinan Aqrapana",
+          }]);
+        }
       }
 
       return { error: null };

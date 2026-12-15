@@ -167,6 +167,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         cleanPassword = "password123";
       }
     } else if (
+      cleanEmail === "pimpinan" ||
+      cleanEmail === "pimpinan@gmail.com" ||
+      cleanEmail === "pimpinan@aqraone.com" ||
+      cleanEmail === "pimpinan@aqraone.id"
+    ) {
+      cleanEmail = "pimpinan@gmail.com";
+      if (!cleanPassword || cleanPassword === "pimpinan") {
+        cleanPassword = "1234567";
+      }
+    } else if (
       cleanEmail === "customer" ||
       cleanEmail === "pembeli" ||
       cleanEmail === "andi"
@@ -211,7 +221,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           data.user.user_metadata
         );
         // Pastikan role admin selalu valid
-        const finalRole = cleanEmail === "admin@aqraone.com" ? "ADMIN" : (role || "CUSTOMER");
+        const finalRole = cleanEmail === "admin@aqraone.com"
+          ? "ADMIN"
+          : cleanEmail === "pimpinan@gmail.com"
+          ? "PIMPINAN"
+          : (role || "CUSTOMER");
         return { error: null, role: finalRole };
       }
 

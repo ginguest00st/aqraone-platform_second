@@ -10,7 +10,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- 2. CUSTOM ENUM TYPES
 DO $$ BEGIN
-    CREATE TYPE user_role AS ENUM ('ADMIN', 'PELAKU_USAHA', 'CUSTOMER');
+    CREATE TYPE user_role AS ENUM ('ADMIN', 'PELAKU_USAHA', 'CUSTOMER', 'PIMPINAN');
 EXCEPTION
     WHEN duplicate_object THEN null;
 END $$;
@@ -267,6 +267,8 @@ CREATE TABLE IF NOT EXISTS public.reports (
     file_url TEXT NOT NULL,
     generated_by UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
     pelaku_usaha_id UUID REFERENCES public.pelaku_usaha(id) ON DELETE CASCADE, -- NULL jika laporan milik Admin
+    payment_id UUID REFERENCES public.payments(id) ON DELETE SET NULL,
+    pimpinan_id UUID,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
