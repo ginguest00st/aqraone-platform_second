@@ -21,36 +21,48 @@ export default function ProductDetailPage() {
 
   useEffect(() => {
     if (!id) return;
-    setLoading(true);
-    supabase
-      .from("products")
-      .select(`
-        *,
-        umkm (id, nama_toko, nama_umkm, alamat),
-        kategori_produk (nama_kategori),
-        product_variants (
-          *,
-          stock_levels (*)
-        )
-      `)
-      .eq("id", id)
-      .maybeSingle()
-      .then((res: any) => {
-        const prodData = res?.data;
-        if (prodData) {
+    let isMounted = true;
+
+    const loadProduct = async () => {
+      setLoading(true);
+      try {
+        const res = await supabase
+          .from("products")
+          .select(`
+            *,
+            pelaku_usaha (id, nama_toko, nama_pelaku_usaha, alamat),
+            kategori_produk (nama_kategori),
+            product_variants (
+              *,
+              stock_levels (*)
+            )
+          `)
+          .eq("id", id)
+          .maybeSingle();
+
+        const prodData = res?.data as any;
+        if (isMounted && prodData) {
           setProduct(prodData);
           if (prodData.product_variants && prodData.product_variants.length > 0) {
             setSelectedVariant(prodData.product_variants[0]);
           }
         }
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void loadProduct();
+
+    return () => {
+      isMounted = false;
+    };
   }, [id]);
 
   const productName = product?.nama_produk || "Batik Kawung";
-  const storeName = product?.umkm?.nama_toko || "Batik Danar Solo";
+  const storeName = product?.pelaku_usaha?.nama_toko || "Batik Danar Solo";
   const categoryName = product?.kategori_produk?.nama_kategori || "Pakaian & Tekstil";
   const fallbackImg = getProductFallbackImage(categoryName || productName);
   const rawImage = product?.gambar_url;
@@ -67,7 +79,7 @@ export default function ProductDetailPage() {
       productId: id || product?.id || "prod-default",
       variantId: selectedVariant?.id,
       name: productName,
-      umkm: storeName,
+      pelakuUsaha: storeName,
       variant: selectedVariant?.nama_varian || (variants.length > 0 ? variants[0].nama_varian : "Standard"),
       price,
       qty,
@@ -82,7 +94,7 @@ export default function ProductDetailPage() {
       productId: id || product?.id || "prod-default",
       variantId: selectedVariant?.id,
       name: productName,
-      umkm: storeName,
+      pelakuUsaha: storeName,
       variant: selectedVariant?.nama_varian || (variants.length > 0 ? variants[0].nama_varian : "Standard"),
       price,
       qty,

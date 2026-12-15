@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import Sidebar from "../../components/ui/Sidebar";
-import { UMKM_SIDEBAR_ITEMS as sidebarItems } from "./UMKMSidebarItems";
+import { PELAKU_USAHA_SIDEBAR_ITEMS as sidebarItems } from "./PelakuUsahaSidebarItems";
 import Tabs from "../../components/ui/Tabs";
 import Table from "../../components/ui/Table";
 import { StatusBadge } from "../../components/ui/Badge";
@@ -12,13 +12,13 @@ import { orderService, Order } from "../../services/order.service";
 
 function formatRp(n: number) { return "Rp" + n.toLocaleString("id-ID"); }
 
-export default function UMKMHistoryPage() {
+export default function PelakuUsahaHistoryPage() {
   const [activeTab, setActiveTab] = useState("all");
   const [search, setSearch] = useState("");
   const [orders, setOrders] = useState<Order[]>([]);
 
   const loadHistory = () => {
-    const all = orderService.getUmkmOrders("ALL");
+    const all = orderService.getPelakuUsahaOrders("ALL");
     // Riwayat transaksi: pesanan yang telah SELESAI atau DIBATALKAN (atau semua jika demo)
     setOrders(all);
   };
@@ -53,9 +53,9 @@ export default function UMKMHistoryPage() {
       const q = search.toLowerCase();
       const matchId = o.id.toLowerCase().includes(q);
       const matchCust = o.customer.toLowerCase().includes(q);
-      const matchUmkm = o.umkm.toLowerCase().includes(q);
+      const matchPelakuUsaha = o.pelakuUsaha.toLowerCase().includes(q);
       const matchItem = o.items.some((i) => i.name.toLowerCase().includes(q));
-      return matchId || matchCust || matchUmkm || matchItem;
+      return matchId || matchCust || matchPelakuUsaha || matchItem;
     }
     return true;
   });
@@ -65,7 +65,7 @@ export default function UMKMHistoryPage() {
       key: "id",
       header: "Order ID",
       render: (r: Order) => (
-        <Link to={`/umkm/transactions/${r.id}`} className="font-mono text-xs font-bold text-[#C9A227] hover:underline">
+        <Link to={`/pelaku-usaha/transactions/${r.id}`} className="font-mono text-xs font-bold text-[#C9A227] hover:underline">
           {r.id}
         </Link>
       ),
@@ -77,7 +77,7 @@ export default function UMKMHistoryPage() {
       render: (r: Order) => (
         <div>
           <p className="font-semibold text-xs text-[#1A1714]">{r.customer}</p>
-          <p className="text-[10px] text-[#7C7770]">{r.umkm}</p>
+          <p className="text-[10px] text-[#7C7770]">{r.pelakuUsaha}</p>
         </div>
       ),
     },
@@ -110,7 +110,7 @@ export default function UMKMHistoryPage() {
       key: "action",
       header: "Aksi",
       render: (r: Order) => (
-        <Link to={`/umkm/transactions/${r.id}`}>
+        <Link to={`/pelaku-usaha/transactions/${r.id}`}>
           <Button size="sm" variant="secondary" className="text-xs py-1 px-2.5">
             Detail
           </Button>
@@ -133,7 +133,7 @@ export default function UMKMHistoryPage() {
             </div>
             <div>
               <p className="font-bold text-[13px] text-white">Aqra<span className="text-[#C9A227]">One</span></p>
-              <p className="text-[10px] text-white/40 tracking-wide">UMKM Panel</p>
+              <p className="text-[10px] text-white/40 tracking-wide">Pelaku Usaha Panel</p>
             </div>
           </div>
         }

@@ -5,10 +5,10 @@ import type { UserRole, Database } from "../types/database.types";
 type Profile = Database["public"]["Tables"]["profiles"]["Row"];
 
 export interface UserWithStore extends Profile {
-  umkm?: {
+  pelaku_usaha?: {
     id: string;
     nama_toko: string;
-    kode_umkm: string;
+    kode_pelaku_usaha: string;
     status_verifikasi: string;
   } | null;
 }
@@ -16,7 +16,7 @@ export interface UserWithStore extends Profile {
 export interface UserStats {
   total: number;
   customer: number;
-  umkm: number;
+  pelakuUsaha: number;
   admin: number;
 }
 
@@ -33,10 +33,10 @@ export const userService = {
         .from("profiles")
         .select(`
           *,
-          umkm:umkm!umkm_user_id_fkey (
+          pelaku_usaha:pelaku_usaha!pelaku_usaha_user_id_fkey (
             id,
             nama_toko,
-            kode_umkm,
+            kode_pelaku_usaha,
             status_verifikasi
           )
         `)
@@ -58,12 +58,12 @@ export const userService = {
         return { data: [], error };
       }
 
-      // Format umkm jika berupa array dari relasi Supabase
+      // Format pelaku_usaha jika berupa array dari relasi Supabase
       const formatted: UserWithStore[] = (data || []).map((u: any) => {
-        const store = Array.isArray(u.umkm) ? u.umkm[0] : u.umkm;
+        const store = Array.isArray(u.pelaku_usaha) ? u.pelaku_usaha[0] : u.pelaku_usaha;
         return {
           ...u,
-          umkm: store || null,
+          pelaku_usaha: store || null,
         };
       });
 
@@ -75,7 +75,7 @@ export const userService = {
   },
 
   /**
-   * Mengambil detail satu pengguna beserta profil toko jika UMKM.
+   * Mengambil detail satu pengguna beserta profil toko jika Pelaku Usaha.
    */
   async getUserById(id: string): Promise<{ data: UserWithStore | null; error: any }> {
     try {
@@ -83,10 +83,10 @@ export const userService = {
         .from("profiles")
         .select(`
           *,
-          umkm:umkm!umkm_user_id_fkey (
+          pelaku_usaha:pelaku_usaha!pelaku_usaha_user_id_fkey (
             id,
             nama_toko,
-            kode_umkm,
+            kode_pelaku_usaha,
             status_verifikasi,
             alamat,
             deskripsi,
@@ -98,11 +98,11 @@ export const userService = {
 
       if (error) return { data: null, error };
 
-      const store = Array.isArray((data as any)?.umkm) ? (data as any).umkm[0] : (data as any)?.umkm;
+      const store = Array.isArray((data as any)?.pelaku_usaha) ? (data as any).pelaku_usaha[0] : (data as any)?.pelaku_usaha;
       return {
         data: {
           ...(data as any),
-          umkm: store || null,
+          pelaku_usaha: store || null,
         },
         error: null,
       };
@@ -121,7 +121,7 @@ export const userService = {
 
       if (error) {
         return {
-          data: { total: 0, customer: 0, umkm: 0, admin: 0 },
+          data: { total: 0, customer: 0, pelakuUsaha: 0, admin: 0 },
           error,
         };
       }
@@ -130,14 +130,14 @@ export const userService = {
       const stats: UserStats = {
         total: list.length,
         customer: list.filter((u) => u.role === "CUSTOMER").length,
-        umkm: list.filter((u) => u.role === "UMKM").length,
+        pelakuUsaha: list.filter((u) => u.role === "PELAKU_USAHA").length,
         admin: list.filter((u) => u.role === "ADMIN").length,
       };
 
       return { data: stats, error: null };
     } catch (err) {
       return {
-        data: { total: 0, customer: 0, umkm: 0, admin: 0 },
+        data: { total: 0, customer: 0, pelakuUsaha: 0, admin: 0 },
         error: err,
       };
     }
@@ -177,7 +177,7 @@ export const userService = {
   },
 
   /**
-   * Menghapus profil pengguna dari tabel profiles (akan cascade ke UMKM/data terkait).
+   * Menghapus profil pengguna dari tabel profiles (akan cascade ke Pelaku Usaha/data terkait).
    */
   async deleteUser(id: string): Promise<{ error: any }> {
     try {
@@ -210,19 +210,31 @@ export const userService = {
         { auth: { persistSession: false, autoRefreshToken: false } }
       );
 
-      const { error: signUpError } = await tempClient.auth.signUp({
+      // Trigger pendaftaran publik hanya mengizinkan CUSTOMER/PELAKU_USAHA, jadi buat dulu sebagai CUSTOMER lalu promosikan oleh admin aktif jika targetnya ADMIN.
+      const initialRole: UserRole = data.role === "ADMIN" ? "CUSTOMER" : data.role;
+
+      const { data: signUpData, error: signUpError } = await tempClient.auth.signUp({
         email: data.email.trim(),
         password: data.password,
         options: {
           data: {
             nama: data.nama.trim(),
-            role: data.role,
+            role: initialRole,
             no_hp: data.no_hp?.trim() || null,
           },
         },
       });
 
       if (signUpError) return { error: signUpError };
+
+      if (data.role === "ADMIN") {
+        if (!signUpData.user?.id) {
+          return { error: new Error("User berhasil dibuat, tetapi ID user tidak ditemukan untuk menetapkan role ADMIN.") };
+        }
+        const { error: roleError } = await this.updateUserRole(signUpData.user.id, "ADMIN");
+        if (roleError) return { error: roleError };
+      }
+
       return { error: null };
     } catch (err) {
       return { error: err };

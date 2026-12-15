@@ -81,7 +81,7 @@ export default function Navbar({ cartCount: propCartCount, notifCount = 0, user:
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari produk atau UMKM..."
+              placeholder="Cari produk atau Pelaku Usaha..."
               className="w-full border border-[#E8E6E1] bg-[#FAFAF8] rounded-[10px] pl-9 pr-4 py-2 text-[13px] outline-none focus:border-[#C9A227] focus:ring-2 focus:ring-[#C9A227]/15 transition-all placeholder:text-[#ABA9A4]"
             />
           </div>

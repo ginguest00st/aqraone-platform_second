@@ -11,8 +11,8 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[];
 
-export type UserRole = 'ADMIN' | 'UMKM' | 'CUSTOMER';
-export type UmkmStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'SUSPENDED';
+export type UserRole = 'ADMIN' | 'PELAKU_USAHA' | 'CUSTOMER';
+export type PelakuUsahaStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'SUSPENDED';
 export type GeneralStatus = 'AKTIF' | 'NONAKTIF';
 export type ProductStatus = 'AKTIF' | 'NONAKTIF' | 'DRAFT';
 export type OrderStatus = 'PENDING' | 'PROCESSING' | 'SHIPPED' | 'COMPLETED' | 'CANCELLED';
@@ -59,7 +59,7 @@ export interface Database {
           updated_at?: string;
         };
       };
-      kategori_umkm: {
+      kategori_pelaku_usaha: {
         Row: {
           id: string;
           nama_kategori: string;
@@ -117,19 +117,19 @@ export interface Database {
           updated_at?: string;
         };
       };
-      umkm: {
+      pelaku_usaha: {
         Row: {
           id: string;
           user_id: string;
-          kode_umkm: string;
-          nama_umkm: string;
+          kode_pelaku_usaha: string;
+          nama_pelaku_usaha: string;
           nama_toko: string;
           email: string;
           no_hp: string;
           alamat: string;
           deskripsi: string | null;
-          kategori_umkm_id: string | null;
-          status_verifikasi: UmkmStatus;
+          kategori_pelaku_usaha_id: string | null;
+          status_verifikasi: PelakuUsahaStatus;
           catatan_verifikasi: string | null;
           logo_url: string | null;
           dokumen_url: string | null;
@@ -141,15 +141,15 @@ export interface Database {
         Insert: {
           id?: string;
           user_id: string;
-          kode_umkm: string;
-          nama_umkm: string;
+          kode_pelaku_usaha: string;
+          nama_pelaku_usaha: string;
           nama_toko: string;
           email: string;
           no_hp: string;
           alamat: string;
           deskripsi?: string | null;
-          kategori_umkm_id?: string | null;
-          status_verifikasi?: UmkmStatus;
+          kategori_pelaku_usaha_id?: string | null;
+          status_verifikasi?: PelakuUsahaStatus;
           catatan_verifikasi?: string | null;
           logo_url?: string | null;
           dokumen_url?: string | null;
@@ -161,15 +161,15 @@ export interface Database {
         Update: {
           id?: string;
           user_id?: string;
-          kode_umkm?: string;
-          nama_umkm?: string;
+          kode_pelaku_usaha?: string;
+          nama_pelaku_usaha?: string;
           nama_toko?: string;
           email?: string;
           no_hp?: string;
           alamat?: string;
           deskripsi?: string | null;
-          kategori_umkm_id?: string | null;
-          status_verifikasi?: UmkmStatus;
+          kategori_pelaku_usaha_id?: string | null;
+          status_verifikasi?: PelakuUsahaStatus;
           catatan_verifikasi?: string | null;
           logo_url?: string | null;
           dokumen_url?: string | null;
@@ -223,7 +223,7 @@ export interface Database {
       products: {
         Row: {
           id: string;
-          umkm_id: string;
+          pelaku_usaha_id: string;
           kategori_produk_id: string | null;
           nama_produk: string;
           deskripsi: string | null;
@@ -234,7 +234,7 @@ export interface Database {
         };
         Insert: {
           id?: string;
-          umkm_id: string;
+          pelaku_usaha_id: string;
           kategori_produk_id?: string | null;
           nama_produk: string;
           deskripsi?: string | null;
@@ -245,7 +245,7 @@ export interface Database {
         };
         Update: {
           id?: string;
-          umkm_id?: string;
+          pelaku_usaha_id?: string;
           kategori_produk_id?: string | null;
           nama_produk?: string;
           deskripsi?: string | null;
@@ -409,7 +409,7 @@ export interface Database {
           order_number: string;
           payment_id: string;
           customer_id: string;
-          umkm_id: string;
+          pelaku_usaha_id: string;
           alamat_id: string;
           total_harga: number;
           ongkir: number;
@@ -424,7 +424,7 @@ export interface Database {
           order_number: string;
           payment_id: string;
           customer_id: string;
-          umkm_id: string;
+          pelaku_usaha_id: string;
           alamat_id: string;
           total_harga: number;
           ongkir?: number;
@@ -439,7 +439,7 @@ export interface Database {
           order_number?: string;
           payment_id?: string;
           customer_id?: string;
-          umkm_id?: string;
+          pelaku_usaha_id?: string;
           alamat_id?: string;
           total_harga?: number;
           ongkir?: number;
@@ -520,7 +520,7 @@ export interface Database {
           nama_file: string;
           file_url: string;
           generated_by: string;
-          umkm_id: string | null;
+          pelaku_usaha_id: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -532,7 +532,7 @@ export interface Database {
           nama_file: string;
           file_url: string;
           generated_by: string;
-          umkm_id?: string | null;
+          pelaku_usaha_id?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -544,7 +544,7 @@ export interface Database {
           nama_file?: string;
           file_url?: string;
           generated_by?: string;
-          umkm_id?: string | null;
+          pelaku_usaha_id?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -555,9 +555,9 @@ export interface Database {
 
 // Convenience Type Aliases
 export type Profile = Database['public']['Tables']['profiles']['Row'];
-export type KategoriUmkm = Database['public']['Tables']['kategori_umkm']['Row'];
+export type KategoriPelakuUsaha = Database['public']['Tables']['kategori_pelaku_usaha']['Row'];
 export type KategoriProduk = Database['public']['Tables']['kategori_produk']['Row'];
-export type Umkm = Database['public']['Tables']['umkm']['Row'];
+export type PelakuUsaha = Database['public']['Tables']['pelaku_usaha']['Row'];
 export type Address = Database['public']['Tables']['addresses']['Row'];
 export type Product = Database['public']['Tables']['products']['Row'];
 export type ProductVariant = Database['public']['Tables']['product_variants']['Row'];

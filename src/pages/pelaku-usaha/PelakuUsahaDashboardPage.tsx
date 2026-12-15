@@ -2,12 +2,12 @@ import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router";
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import Sidebar from "../../components/ui/Sidebar";
-import { UMKM_SIDEBAR_ITEMS as sidebarItems } from "./UMKMSidebarItems";
+import { PELAKU_USAHA_SIDEBAR_ITEMS as sidebarItems } from "./PelakuUsahaSidebarItems";
 import StatCard from "../../components/ui/StatCard";
 import { StatusBadge } from "../../components/ui/Badge";
 import { IconBell, IconArrowRight } from "../../components/ui/Icons";
 import { useAuth } from "../../app/contexts/AuthContext";
-import { umkmService, type UmkmWithCategory } from "../../services/umkm.service";
+import { pelakuUsahaService, type PelakuUsahaWithCategory } from "../../services/pelakuUsaha.service";
 import { productService, type ProductDetail } from "../../services/product.service";
 import { orderService, type Order } from "../../services/order.service";
 
@@ -105,36 +105,36 @@ const tooltipStyle = {
   boxShadow: "0 8px 24px rgba(0,0,0,0.2)",
 };
 
-export default function UMKMDashboardPage() {
+export default function PelakuUsahaDashboardPage() {
   const { user, profile, logout } = useAuth();
-  const [umkm, setUmkm] = useState<UmkmWithCategory | null>(null);
+  const [pelakuUsaha, setPelakuUsaha] = useState<PelakuUsahaWithCategory | null>(null);
   const [products, setProducts] = useState<ProductDetail[]>([]);
   const [allOrders, setAllOrders] = useState<Order[]>(() => orderService.getAllOrders());
   const [loading, setLoading] = useState(true);
 
-  const umkmOrders = useMemo(() => {
-    if (!umkm?.id) return [];
+  const pelakuUsahaOrders = useMemo(() => {
+    if (!pelakuUsaha?.id) return [];
 
     return allOrders.filter((order) => {
-      const sameUmkmId = order.umkmId === umkm.id;
-      const sameUmkmName = order.umkm && (order.umkm.toLowerCase() === umkm.nama_toko.toLowerCase() || order.umkm.toLowerCase() === umkm.nama_umkm.toLowerCase());
+      const samePelakuUsahaId = order.pelakuUsahaId === pelakuUsaha.id;
+      const samePelakuUsahaName = order.pelakuUsaha && (order.pelakuUsaha.toLowerCase() === pelakuUsaha.nama_toko.toLowerCase() || order.pelakuUsaha.toLowerCase() === pelakuUsaha.nama_pelaku_usaha.toLowerCase());
       const itemMatches = order.items.some((item) => {
-        const itemUmkmName = item.umkm?.toLowerCase() || "";
-        return itemUmkmName === umkm.nama_toko.toLowerCase() || itemUmkmName === umkm.nama_umkm.toLowerCase();
+        const itemPelakuUsahaName = item.pelakuUsaha?.toLowerCase() || "";
+        return itemPelakuUsahaName === pelakuUsaha.nama_toko.toLowerCase() || itemPelakuUsahaName === pelakuUsaha.nama_pelaku_usaha.toLowerCase();
       });
 
-      return sameUmkmId || sameUmkmName || itemMatches;
+      return samePelakuUsahaId || samePelakuUsahaName || itemMatches;
     });
-  }, [allOrders, umkm]);
+  }, [allOrders, pelakuUsaha]);
 
-  const recentOrders = useMemo(() => umkmOrders.slice(0, 5), [umkmOrders]);
+  const recentOrders = useMemo(() => pelakuUsahaOrders.slice(0, 5), [pelakuUsahaOrders]);
 
   const stats = useMemo(() => {
     const activeProductsCount = products.filter((p) => p.status === "AKTIF").length;
-    const newOrdersCount = umkmOrders.filter((order) => ["BARU", "PENDING"].includes(order.orderStatus)).length;
-    const processingCount = umkmOrders.filter((order) => ["DIPROSES", "DIKIRIM", "PROCESSING", "SHIPPED"].includes(order.orderStatus)).length;
-    const totalSoldItems = umkmOrders.reduce((sum, order) => sum + order.items.reduce((itemSum, item) => itemSum + Number(item.qty || 0), 0), 0);
-    const totalRevenue = umkmOrders.reduce((sum, order) => sum + Number(order.total || 0), 0);
+    const newOrdersCount = pelakuUsahaOrders.filter((order) => ["BARU", "PENDING"].includes(order.orderStatus)).length;
+    const processingCount = pelakuUsahaOrders.filter((order) => ["DIPROSES", "DIKIRIM", "PROCESSING", "SHIPPED"].includes(order.orderStatus)).length;
+    const totalSoldItems = pelakuUsahaOrders.reduce((sum, order) => sum + order.items.reduce((itemSum, item) => itemSum + Number(item.qty || 0), 0), 0);
+    const totalRevenue = pelakuUsahaOrders.reduce((sum, order) => sum + Number(order.total || 0), 0);
 
     return {
       totalProducts: products.length,
@@ -144,29 +144,29 @@ export default function UMKMDashboardPage() {
       totalSoldItems,
       totalRevenue,
     };
-  }, [products, umkmOrders]);
+  }, [products, pelakuUsahaOrders]);
 
-  const dailySales = useMemo(() => buildDailySales(umkmOrders), [umkmOrders]);
-  const monthlySales = useMemo(() => buildMonthlySales(umkmOrders), [umkmOrders]);
-  const topProducts = useMemo(() => buildTopProducts(umkmOrders, products), [umkmOrders, products]);
+  const dailySales = useMemo(() => buildDailySales(pelakuUsahaOrders), [pelakuUsahaOrders]);
+  const monthlySales = useMemo(() => buildMonthlySales(pelakuUsahaOrders), [pelakuUsahaOrders]);
+  const topProducts = useMemo(() => buildTopProducts(pelakuUsahaOrders, products), [pelakuUsahaOrders, products]);
 
   useEffect(() => {
-    async function loadUMKM() {
+    async function loadPelakuUsaha() {
       if (!user) {
-        setUmkm(null);
+        setPelakuUsaha(null);
         setProducts([]);
         setLoading(false);
         return;
       }
 
       try {
-        const { data: uData } = await umkmService.getUmkmByUserId(user.id);
+        const { data: uData } = await pelakuUsahaService.getPelakuUsahaByUserId(user.id);
         if (uData) {
-          setUmkm(uData);
-          const { data: pData } = await productService.getProductsByUmkm(uData.id);
+          setPelakuUsaha(uData);
+          const { data: pData } = await productService.getProductsByPelakuUsaha(uData.id);
           if (pData) setProducts(pData);
         } else {
-          setUmkm(null);
+          setPelakuUsaha(null);
           setProducts([]);
         }
       } catch (err) {
@@ -176,7 +176,7 @@ export default function UMKMDashboardPage() {
       }
     }
 
-    loadUMKM();
+    loadPelakuUsaha();
 
     orderService.fetchOrdersFromDatabase().then((orders) => {
       setAllOrders(orders);
@@ -190,7 +190,7 @@ export default function UMKMDashboardPage() {
   }, [user]);
 
   return (
-    <div className="flex h-screen bg-[#FAFAF8] overflow-hidden" data-figma-layer="UMKMDashboard">
+    <div className="flex h-screen bg-[#FAFAF8] overflow-hidden" data-figma-layer="PelakuUsahaDashboard">
       <Sidebar
         items={sidebarItems}
         onItemClick={(item) => {
@@ -206,7 +206,7 @@ export default function UMKMDashboardPage() {
             </div>
             <div>
               <p className="font-bold text-[13px] text-white">Aqra<span className="text-[#C9A227]">One</span></p>
-              <p className="text-[10px] text-white/40 tracking-wide">UMKM Panel</p>
+              <p className="text-[10px] text-white/40 tracking-wide">Pelaku Usaha Panel</p>
             </div>
           </div>
         }
@@ -215,25 +215,25 @@ export default function UMKMDashboardPage() {
       <div className="flex-1 flex flex-col overflow-hidden">
 
         {/* Header */}
-        <header data-figma-layer="UMKMHeader"
+        <header data-figma-layer="PelakuUsahaHeader"
           className="bg-white border-b border-[#E8E6E1] px-6 py-3.5 flex items-center justify-between"
           style={{ boxShadow: "0 1px 0 rgba(0,0,0,0.04)" }}
         >
           <div>
-            <h1 className="text-[15px] font-bold text-[#1A1714]">Dashboard UMKM</h1>
+            <h1 className="text-[15px] font-bold text-[#1A1714]">Dashboard Pelaku Usaha</h1>
             <div className="flex items-center gap-2 mt-0.5">
-              <p className="text-[11px] text-[#ABA9A4]">{umkm?.nama_toko || profile?.nama || "Toko Anda"}</p>
-              {umkm?.status_verifikasi === "APPROVED" && (
+              <p className="text-[11px] text-[#ABA9A4]">{pelakuUsaha?.nama_toko || profile?.nama || "Toko Anda"}</p>
+              {pelakuUsaha?.status_verifikasi === "APPROVED" && (
                 <span className="flex items-center gap-1 text-[10px] text-emerald-600 font-semibold bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-full">
                   <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" /> Terverifikasi
                 </span>
               )}
-              {umkm?.status_verifikasi === "PENDING" && (
+              {pelakuUsaha?.status_verifikasi === "PENDING" && (
                 <span className="flex items-center gap-1 text-[10px] text-amber-700 font-semibold bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-full">
                   <span className="w-1.5 h-1.5 bg-amber-500 rounded-full" /> Menunggu Verifikasi
                 </span>
               )}
-              {umkm?.status_verifikasi === "REJECTED" && (
+              {pelakuUsaha?.status_verifikasi === "REJECTED" && (
                 <span className="flex items-center gap-1 text-[10px] text-rose-700 font-semibold bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded-full">
                   <span className="w-1.5 h-1.5 bg-rose-500 rounded-full" /> Verifikasi Ditolak
                 </span>
@@ -246,7 +246,7 @@ export default function UMKMDashboardPage() {
               <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#C0392B] text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
             </button>
             <div className="w-9 h-9 bg-[#FDF6E3] border-2 border-[#C9A227] rounded-full flex items-center justify-center text-[#C9A227] font-bold text-[13px]">
-              {umkm?.nama_toko?.[0]?.toUpperCase() || profile?.nama?.[0]?.toUpperCase() || "U"}
+              {pelakuUsaha?.nama_toko?.[0]?.toUpperCase() || profile?.nama?.[0]?.toUpperCase() || "P"}
             </div>
           </div>
         </header>
@@ -254,7 +254,7 @@ export default function UMKMDashboardPage() {
         <main className="flex-1 overflow-y-auto p-6 space-y-5">
 
           {/* Banner Jika Status Toko Belum Disetujui */}
-          {umkm && umkm.status_verifikasi === "PENDING" && (
+          {pelakuUsaha && pelakuUsaha.status_verifikasi === "PENDING" && (
             <div className="bg-amber-50 border border-amber-200 rounded-[18px] p-5 flex items-start justify-between gap-4">
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 text-lg shrink-0">
@@ -267,7 +267,7 @@ export default function UMKMDashboardPage() {
                   </p>
                 </div>
               </div>
-              <Link to="/umkm/products/add">
+              <Link to="/pelaku-usaha/products/add">
                 <button className="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shrink-0 transition-colors">
                   + Buat Produk
                 </button>
@@ -275,7 +275,7 @@ export default function UMKMDashboardPage() {
             </div>
           )}
 
-          {umkm && umkm.status_verifikasi === "REJECTED" && (
+          {pelakuUsaha && pelakuUsaha.status_verifikasi === "REJECTED" && (
             <div className="bg-rose-50 border border-rose-200 rounded-[18px] p-5 flex items-start gap-3.5">
               <div className="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-700 text-lg shrink-0">
                 ✕
@@ -283,9 +283,9 @@ export default function UMKMDashboardPage() {
               <div>
                 <h3 className="font-bold text-[14px] text-rose-900">Verifikasi Toko Anda Belum Disetujui</h3>
                 <p className="text-[12px] text-rose-700 mt-1">
-                  Catatan Admin: <span className="font-semibold">{umkm.catatan_verifikasi || "Data pendaftaran toko belum lengkap."}</span>
+                  Catatan Admin: <span className="font-semibold">{pelakuUsaha.catatan_verifikasi || "Data pendaftaran toko belum lengkap."}</span>
                 </p>
-                <Link to="/umkm/store" className="inline-block mt-2 text-xs font-bold text-rose-800 hover:underline">
+                <Link to="/pelaku-usaha/store" className="inline-block mt-2 text-xs font-bold text-rose-800 hover:underline">
                   Perbaiki Data Profil Toko →
                 </Link>
               </div>
@@ -382,7 +382,7 @@ export default function UMKMDashboardPage() {
                 <h3 className="font-semibold text-[14px] text-[#1A1714]">Pesanan Terbaru</h3>
                 <p className="text-[11px] text-[#ABA9A4]">Aktivitas pesanan toko Anda</p>
               </div>
-              <Link to="/umkm/transactions" className="text-[12px] text-[#C9A227] font-semibold hover:underline flex items-center gap-1">
+              <Link to="/pelaku-usaha/transactions" className="text-[12px] text-[#C9A227] font-semibold hover:underline flex items-center gap-1">
                 Lihat Semua <IconArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -393,7 +393,7 @@ export default function UMKMDashboardPage() {
                 </div>
               ) : (
                 recentOrders.map(order => (
-                  <Link key={order.id} to={`/umkm/transactions/${order.id}`}>
+                  <Link key={order.id} to={`/pelaku-usaha/transactions/${order.id}`}>
                     <div data-figma-layer="OrderRow"
                       className="flex items-center gap-4 p-4 bg-[#FAFAF8] border border-[#E8E6E1] rounded-[14px] hover:border-[#C9A227] hover:bg-[#FDF6E3] transition-all cursor-pointer mb-2"
                     >
@@ -402,7 +402,7 @@ export default function UMKMDashboardPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-[13px] font-semibold text-[#1A1714]">{order.customer}</p>
-                        <p className="text-[11px] text-[#ABA9A4] truncate">{order.items[0]?.name || "Produk UMKM"}</p>
+                        <p className="text-[11px] text-[#ABA9A4] truncate">{order.items[0]?.name || "Produk Pelaku Usaha"}</p>
                       </div>
                       <div className="text-right shrink-0">
                         <p className="text-[13px] font-bold text-[#1A1714]">{formatRp(order.total)}</p>

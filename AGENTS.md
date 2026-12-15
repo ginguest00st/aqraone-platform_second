@@ -1,4 +1,4 @@
-# AqraOne Platform - Marketplace UMKM
+# AqraOne Platform - Marketplace Pelaku Usaha
 
 React + Vite + Tailwind CSS project running AqraOne Marketplace Platform.
 

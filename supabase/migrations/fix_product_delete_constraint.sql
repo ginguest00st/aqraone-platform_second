@@ -25,13 +25,14 @@ FOREIGN KEY (varian_id)
 REFERENCES public.product_variants(id) 
 ON DELETE CASCADE;
 
--- 2. Tambahkan policy DELETE untuk order_items (Admin & Pemilik UMKM)
+-- 2. Tambahkan policy DELETE untuk order_items (Admin & Pemilik Pelaku Usaha)
 DROP POLICY IF EXISTS "Admin and UMKM can delete order items" ON public.order_items;
-CREATE POLICY "Admin and UMKM can delete order items"
+DROP POLICY IF EXISTS "Admin and Pelaku Usaha can delete order items" ON public.order_items;
+CREATE POLICY "Admin and Pelaku Usaha can delete order items"
     ON public.order_items FOR DELETE
     USING (public.is_admin() OR EXISTS (
         SELECT 1 FROM public.orders o
-        JOIN public.umkm u ON u.id = o.umkm_id
+        JOIN public.pelaku_usaha u ON u.id = o.pelaku_usaha_id
         WHERE o.id = order_items.order_id AND u.user_id = auth.uid()
     ));
 

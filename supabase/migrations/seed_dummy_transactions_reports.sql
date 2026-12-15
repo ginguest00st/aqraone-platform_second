@@ -50,7 +50,7 @@ BEGIN
   VALUES (gen_random_uuid(), 'baa1f7c0-2223-45bb-9b49-9398af9dbda7', 'FIN-20260922-001', 'FINNET_QRIS', 116000, 'PAID', '2026-09-20 10:15:00+07', '2026-09-20 10:15:00+07')
   RETURNING id INTO pay_id;
 
-  INSERT INTO public.orders (id, order_number, payment_id, customer_id, umkm_id, alamat_id, total_harga, ongkir, status_order, resi_pengiriman, created_at)
+  INSERT INTO public.orders (id, order_number, payment_id, customer_id, pelaku_usaha_id, alamat_id, total_harga, ongkir, status_order, resi_pengiriman, created_at)
   VALUES (gen_random_uuid(), 'ORD-20260920-MULYA-001', pay_id, 'baa1f7c0-2223-45bb-9b49-9398af9dbda7', '30bd5699-eb1f-4d8e-922a-a3b074fbe3f6', addr_andi, 116000, 12000, 'COMPLETED', 'JNE-REG-290192839', '2026-09-20 10:15:00+07')
   RETURNING id INTO ord_id;
 
@@ -64,7 +64,7 @@ BEGIN
   VALUES (gen_random_uuid(), '784450c7-17c3-47a3-8afa-af89ae260a4f', 'FIN-20260922-002', 'FINNET_VA_BCA', 80000, 'PAID', '2026-09-21 14:30:00+07', '2026-09-21 14:30:00+07')
   RETURNING id INTO pay_id;
 
-  INSERT INTO public.orders (id, order_number, payment_id, customer_id, umkm_id, alamat_id, total_harga, ongkir, status_order, resi_pengiriman, created_at)
+  INSERT INTO public.orders (id, order_number, payment_id, customer_id, pelaku_usaha_id, alamat_id, total_harga, ongkir, status_order, resi_pengiriman, created_at)
   VALUES (gen_random_uuid(), 'ORD-20260921-MULYA-002', pay_id, '784450c7-17c3-47a3-8afa-af89ae260a4f', '30bd5699-eb1f-4d8e-922a-a3b074fbe3f6', addr_siti, 80000, 10000, 'SHIPPED', 'SICEPAT-009823411', '2026-09-21 14:30:00+07')
   RETURNING id INTO ord_id;
 
@@ -78,7 +78,7 @@ BEGIN
   VALUES (gen_random_uuid(), 'baa1f7c0-2223-45bb-9b49-9398af9dbda7', 'FIN-20260922-003', 'FINNET_VA_BRI', 203000, 'PAID', '2026-09-21 16:45:00+07', '2026-09-21 16:45:00+07')
   RETURNING id INTO pay_id;
 
-  INSERT INTO public.orders (id, order_number, payment_id, customer_id, umkm_id, alamat_id, total_harga, ongkir, status_order, resi_pengiriman, created_at)
+  INSERT INTO public.orders (id, order_number, payment_id, customer_id, pelaku_usaha_id, alamat_id, total_harga, ongkir, status_order, resi_pengiriman, created_at)
   VALUES (gen_random_uuid(), 'ORD-20260921-BATIK-003', pay_id, 'baa1f7c0-2223-45bb-9b49-9398af9dbda7', 'c35c1bff-7eb9-4977-be68-c706f1aa7ea4', addr_andi, 203000, 18000, 'PROCESSING', NULL, '2026-09-21 16:45:00+07')
   RETURNING id INTO ord_id;
 
@@ -90,7 +90,7 @@ BEGIN
   VALUES (gen_random_uuid(), '784450c7-17c3-47a3-8afa-af89ae260a4f', 'FIN-20260922-004', 'FINNET_QRIS', 174000, 'PAID', '2026-09-22 09:20:00+07', '2026-09-22 09:20:00+07')
   RETURNING id INTO pay_id;
 
-  INSERT INTO public.orders (id, order_number, payment_id, customer_id, umkm_id, alamat_id, total_harga, ongkir, status_order, resi_pengiriman, created_at)
+  INSERT INTO public.orders (id, order_number, payment_id, customer_id, pelaku_usaha_id, alamat_id, total_harga, ongkir, status_order, resi_pengiriman, created_at)
   VALUES (gen_random_uuid(), 'ORD-20260922-GAYO-004', pay_id, '784450c7-17c3-47a3-8afa-af89ae260a4f', '521604ef-2b0e-4a0e-87f3-50bacb2477bc', addr_siti, 174000, 24000, 'COMPLETED', 'JNT-EXP-889923145', '2026-09-22 09:20:00+07')
   RETURNING id INTO ord_id;
 
@@ -102,21 +102,21 @@ BEGIN
   VALUES (gen_random_uuid(), 'baa1f7c0-2223-45bb-9b49-9398af9dbda7', 'FIN-20260922-005', 'FINNET_VA_MANDIRI', 167000, 'PENDING', NULL, '2026-09-22 15:10:00+07')
   RETURNING id INTO pay_id;
 
-  INSERT INTO public.orders (id, order_number, payment_id, customer_id, umkm_id, alamat_id, total_harga, ongkir, status_order, resi_pengiriman, created_at)
+  INSERT INTO public.orders (id, order_number, payment_id, customer_id, pelaku_usaha_id, alamat_id, total_harga, ongkir, status_order, resi_pengiriman, created_at)
   VALUES (gen_random_uuid(), 'ORD-20260922-RATTAN-005', pay_id, 'baa1f7c0-2223-45bb-9b49-9398af9dbda7', '820a1035-6cf3-42de-9b49-882b4f5b939e', addr_andi, 167000, 32000, 'PENDING', NULL, '2026-09-22 15:10:00+07')
   RETURNING id INTO ord_id;
 
   INSERT INTO public.order_items (order_id, varian_id, quantity, harga, subtotal, created_at)
   VALUES (ord_id, '94e75d3d-6879-4a9d-8135-005d8724be79', 1, 135000, 135000, '2026-09-22 15:10:00+07');
 
-  -- 3. Insert Laporan / Reports Platform & UMKM
-  INSERT INTO public.reports (id, jenis_laporan, periode_awal, periode_akhir, nama_file, file_url, generated_by, umkm_id, created_at)
+  -- 3. Insert Laporan / Reports Platform & Pelaku Usaha
+  INSERT INTO public.reports (id, jenis_laporan, periode_awal, periode_akhir, nama_file, file_url, generated_by, pelaku_usaha_id, created_at)
   VALUES
-    (gen_random_uuid(), 'PENJUALAN_UMKM', '2026-09-01', '2026-09-22', 'Laporan_Penjualan_MulyaStore_Sep2026.pdf', 'https://vjvwtlckhdhygpyplrtp.supabase.co/storage/v1/object/public/reports/mulya_sep2026.pdf', 'c9b4f703-8907-447f-a652-b40dce05ac9c', '30bd5699-eb1f-4d8e-922a-a3b074fbe3f6', NOW()),
+    (gen_random_uuid(), 'PENJUALAN_PELAKU_USAHA', '2026-09-01', '2026-09-22', 'Laporan_Penjualan_MulyaStore_Sep2026.pdf', 'https://vjvwtlckhdhygpyplrtp.supabase.co/storage/v1/object/public/reports/mulya_sep2026.pdf', 'c9b4f703-8907-447f-a652-b40dce05ac9c', '30bd5699-eb1f-4d8e-922a-a3b074fbe3f6', NOW()),
     (gen_random_uuid(), 'TRANSAKSI_PLATFORM', '2026-09-01', '2026-09-22', 'Rekap_Transaksi_Platform_Q3_2026.xlsx', 'https://vjvwtlckhdhygpyplrtp.supabase.co/storage/v1/object/public/reports/platform_q3_2026.xlsx', 'c9b4f703-8907-447f-a652-b40dce05ac9c', NULL, NOW()),
-    (gen_random_uuid(), 'REKAP_UMKM', '2026-08-01', '2026-09-22', 'Laporan_Pertumbuhan_Mitra_UMKM_2026.pdf', 'https://vjvwtlckhdhygpyplrtp.supabase.co/storage/v1/object/public/reports/mitra_umkm_2026.pdf', 'c9b4f703-8907-447f-a652-b40dce05ac9c', NULL, NOW()),
-    (gen_random_uuid(), 'PENJUALAN_UMKM', '2026-09-01', '2026-09-22', 'Laporan_Penjualan_BatikDanar_Sep2026.pdf', 'https://vjvwtlckhdhygpyplrtp.supabase.co/storage/v1/object/public/reports/batik_sep2026.pdf', 'c9b4f703-8907-447f-a652-b40dce05ac9c', 'c35c1bff-7eb9-4977-be68-c706f1aa7ea4', NOW()),
-    (gen_random_uuid(), 'PENJUALAN_UMKM', '2026-09-01', '2026-09-22', 'Laporan_Penjualan_GayoCoffee_Sep2026.pdf', 'https://vjvwtlckhdhygpyplrtp.supabase.co/storage/v1/object/public/reports/gayo_sep2026.pdf', 'c9b4f703-8907-447f-a652-b40dce05ac9c', '521604ef-2b0e-4a0e-87f3-50bacb2477bc', NOW());
+    (gen_random_uuid(), 'REKAP_PELAKU_USAHA', '2026-08-01', '2026-09-22', 'Laporan_Pertumbuhan_Mitra_Pelaku_Usaha_2026.pdf', 'https://vjvwtlckhdhygpyplrtp.supabase.co/storage/v1/object/public/reports/mitra_pelaku_usaha_2026.pdf', 'c9b4f703-8907-447f-a652-b40dce05ac9c', NULL, NOW()),
+    (gen_random_uuid(), 'PENJUALAN_PELAKU_USAHA', '2026-09-01', '2026-09-22', 'Laporan_Penjualan_BatikDanar_Sep2026.pdf', 'https://vjvwtlckhdhygpyplrtp.supabase.co/storage/v1/object/public/reports/batik_sep2026.pdf', 'c9b4f703-8907-447f-a652-b40dce05ac9c', 'c35c1bff-7eb9-4977-be68-c706f1aa7ea4', NOW()),
+    (gen_random_uuid(), 'PENJUALAN_PELAKU_USAHA', '2026-09-01', '2026-09-22', 'Laporan_Penjualan_GayoCoffee_Sep2026.pdf', 'https://vjvwtlckhdhygpyplrtp.supabase.co/storage/v1/object/public/reports/gayo_sep2026.pdf', 'c9b4f703-8907-447f-a652-b40dce05ac9c', '521604ef-2b0e-4a0e-87f3-50bacb2477bc', NOW());
 END $$;
 
 -- Cek hasil data transaksi & laporan

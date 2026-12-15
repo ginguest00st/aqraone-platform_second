@@ -1,5 +1,5 @@
 -- ==============================================================================
--- SISTEM INFORMASI MARKETPLACE UMKM (AQRAPANA / AQRAONE)
+-- SISTEM INFORMASI MARKETPLACE PELAKU USAHA (AQRAPANA / AQRAONE)
 -- Database Migration: schema.sql
 -- Target: Supabase PostgreSQL
 -- ==============================================================================
@@ -10,13 +10,13 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- 2. CUSTOM ENUM TYPES
 DO $$ BEGIN
-    CREATE TYPE user_role AS ENUM ('ADMIN', 'UMKM', 'CUSTOMER');
+    CREATE TYPE user_role AS ENUM ('ADMIN', 'PELAKU_USAHA', 'CUSTOMER');
 EXCEPTION
     WHEN duplicate_object THEN null;
 END $$;
 
 DO $$ BEGIN
-    CREATE TYPE umkm_status AS ENUM ('PENDING', 'APPROVED', 'REJECTED', 'SUSPENDED');
+    CREATE TYPE pelaku_usaha_status AS ENUM ('PENDING', 'APPROVED', 'REJECTED', 'SUSPENDED');
 EXCEPTION
     WHEN duplicate_object THEN null;
 END $$;
@@ -72,14 +72,14 @@ CREATE TABLE IF NOT EXISTS public.profiles (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 4.2 Kategori UMKM (Bidang Usaha Toko)
-CREATE TABLE IF NOT EXISTS public.kategori_umkm (
+-- 4.2 Kategori Pelaku Usaha (Bidang Usaha Toko)
+CREATE TABLE IF NOT EXISTS public.kategori_pelaku_usaha (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     nama_kategori TEXT UNIQUE NOT NULL,
     deskripsi TEXT,
     icon TEXT,
     status general_status NOT NULL DEFAULT 'AKTIF',
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),x
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
@@ -94,19 +94,19 @@ CREATE TABLE IF NOT EXISTS public.kategori_produk (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 4.4 UMKM (Profil Toko & Legalitas)
-CREATE TABLE IF NOT EXISTS public.umkm (
+-- 4.4 Pelaku Usaha (Profil Toko & Legalitas)
+CREATE TABLE IF NOT EXISTS public.pelaku_usaha (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID UNIQUE NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
-    kode_umkm TEXT UNIQUE NOT NULL,
-    nama_umkm TEXT NOT NULL,
+    kode_pelaku_usaha TEXT UNIQUE NOT NULL,
+    nama_pelaku_usaha TEXT NOT NULL,
     nama_toko TEXT NOT NULL,
     email TEXT NOT NULL,
     no_hp TEXT NOT NULL,
     alamat TEXT NOT NULL,
     deskripsi TEXT,
-    kategori_umkm_id UUID REFERENCES public.kategori_umkm(id) ON DELETE SET NULL,
-    status_verifikasi umkm_status NOT NULL DEFAULT 'PENDING',
+    kategori_pelaku_usaha_id UUID REFERENCES public.kategori_pelaku_usaha(id) ON DELETE SET NULL,
+    status_verifikasi pelaku_usaha_status NOT NULL DEFAULT 'PENDING',
     catatan_verifikasi TEXT,
     logo_url TEXT,
     dokumen_url TEXT,
@@ -138,7 +138,7 @@ CREATE TABLE IF NOT EXISTS public.addresses (
 -- 5.1 Produk
 CREATE TABLE IF NOT EXISTS public.products (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    umkm_id UUID NOT NULL REFERENCES public.umkm(id) ON DELETE CASCADE,
+    pelaku_usaha_id UUID NOT NULL REFERENCES public.pelaku_usaha(id) ON DELETE CASCADE,
     kategori_produk_id UUID REFERENCES public.kategori_produk(id) ON DELETE SET NULL,
     nama_produk TEXT NOT NULL,
     deskripsi TEXT,
@@ -181,7 +181,7 @@ CREATE TABLE IF NOT EXISTS public.carts (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 6.2 Cart Items (Dapat menampung barang dari beberapa UMKM)
+-- 6.2 Cart Items (Dapat menampung barang dari beberapa Pelaku Usaha)
 CREATE TABLE IF NOT EXISTS public.cart_items (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     cart_id UUID NOT NULL REFERENCES public.carts(id) ON DELETE CASCADE,
@@ -213,13 +213,13 @@ CREATE TABLE IF NOT EXISTS public.payments (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 7.2 Pesanan (Order dipecah per UMKM, terhubung ke 1 Payment)
+-- 7.2 Pesanan (Order dipecah per Pelaku Usaha, terhubung ke 1 Payment)
 CREATE TABLE IF NOT EXISTS public.orders (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    order_number TEXT UNIQUE NOT NULL, -- e.g. 'ORD-20260917-UMKM1-001'
+    order_number TEXT UNIQUE NOT NULL, -- e.g. 'ORD-20260917-PU1-001'
     payment_id UUID NOT NULL REFERENCES public.payments(id) ON DELETE RESTRICT,
     customer_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
-    umkm_id UUID NOT NULL REFERENCES public.umkm(id) ON DELETE RESTRICT,
+    pelaku_usaha_id UUID NOT NULL REFERENCES public.pelaku_usaha(id) ON DELETE RESTRICT,
     alamat_id UUID NOT NULL REFERENCES public.addresses(id) ON DELETE RESTRICT,
     total_harga BIGINT NOT NULL CHECK (total_harga >= 0),
     ongkir BIGINT NOT NULL DEFAULT 0 CHECK (ongkir >= 0),
@@ -260,13 +260,13 @@ CREATE TABLE IF NOT EXISTS public.payment_callbacks (
 -- 8.1 Laporan Tergenerate
 CREATE TABLE IF NOT EXISTS public.reports (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    jenis_laporan TEXT NOT NULL, -- 'PENJUALAN_UMKM', 'TRANSAKSI_PLATFORM', 'REKAP_UMKM'
+    jenis_laporan TEXT NOT NULL, -- 'PENJUALAN_PELAKU_USAHA', 'TRANSAKSI_PLATFORM', 'REKAP_PELAKU_USAHA'
     periode_awal DATE NOT NULL,
     periode_akhir DATE NOT NULL,
     nama_file TEXT NOT NULL,
     file_url TEXT NOT NULL,
     generated_by UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
-    umkm_id UUID REFERENCES public.umkm(id) ON DELETE CASCADE, -- NULL jika laporan milik Admin
+    pelaku_usaha_id UUID REFERENCES public.pelaku_usaha(id) ON DELETE CASCADE, -- NULL jika laporan milik Admin
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -275,9 +275,9 @@ CREATE TABLE IF NOT EXISTS public.reports (
 -- 9. TRIGGERS FOR UPDATED_AT
 -- ==============================================================================
 CREATE OR REPLACE TRIGGER trg_profiles_updated_at BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
-CREATE OR REPLACE TRIGGER trg_kategori_umkm_updated_at BEFORE UPDATE ON public.kategori_umkm FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+CREATE OR REPLACE TRIGGER trg_kategori_pelaku_usaha_updated_at BEFORE UPDATE ON public.kategori_pelaku_usaha FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 CREATE OR REPLACE TRIGGER trg_kategori_produk_updated_at BEFORE UPDATE ON public.kategori_produk FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
-CREATE OR REPLACE TRIGGER trg_umkm_updated_at BEFORE UPDATE ON public.umkm FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+CREATE OR REPLACE TRIGGER trg_pelaku_usaha_updated_at BEFORE UPDATE ON public.pelaku_usaha FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 CREATE OR REPLACE TRIGGER trg_addresses_updated_at BEFORE UPDATE ON public.addresses FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 CREATE OR REPLACE TRIGGER trg_products_updated_at BEFORE UPDATE ON public.products FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 CREATE OR REPLACE TRIGGER trg_product_variants_updated_at BEFORE UPDATE ON public.product_variants FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
@@ -297,22 +297,33 @@ RETURNS TRIGGER
 SECURITY DEFINER
 SET search_path = public
 AS $$
+DECLARE
+    requested_role TEXT;
+    safe_role user_role;
 BEGIN
-    INSERT INTO public.profiles (id, email, nama, role)
+    requested_role := UPPER(TRIM(COALESCE(NEW.raw_user_meta_data->>'role', 'CUSTOMER')));
+    safe_role := CASE
+        WHEN requested_role IN ('CUSTOMER', 'PELAKU_USAHA') THEN requested_role::user_role
+        ELSE 'CUSTOMER'::user_role
+    END;
+
+    INSERT INTO public.profiles (id, email, nama, role, no_hp)
     VALUES (
         NEW.id,
         NEW.email,
         COALESCE(NEW.raw_user_meta_data->>'nama', NEW.raw_user_meta_data->>'name', 'Pengguna Baru'),
-        COALESCE((NEW.raw_user_meta_data->>'role')::user_role, 'CUSTOMER'::user_role)
+        safe_role,
+        NULLIF(TRIM(NEW.raw_user_meta_data->>'no_hp'), '')
     );
     RETURN NEW;
 EXCEPTION WHEN OTHERS THEN
-    INSERT INTO public.profiles (id, email, nama, role)
+    INSERT INTO public.profiles (id, email, nama, role, no_hp)
     VALUES (
         NEW.id,
         NEW.email,
         COALESCE(NEW.raw_user_meta_data->>'nama', NEW.raw_user_meta_data->>'name', 'Pengguna Baru'),
-        'CUSTOMER'::user_role
+        'CUSTOMER'::user_role,
+        NULLIF(TRIM(NEW.raw_user_meta_data->>'no_hp'), '')
     );
     RETURN NEW;
 END;
@@ -342,16 +353,16 @@ CREATE TRIGGER trg_auto_confirm_user
 -- ==============================================================================
 -- 11. INDEXES FOR PERFORMANCE
 -- ==============================================================================
-CREATE INDEX IF NOT EXISTS idx_umkm_user_id ON public.umkm(user_id);
-CREATE INDEX IF NOT EXISTS idx_umkm_status ON public.umkm(status_verifikasi);
-CREATE INDEX IF NOT EXISTS idx_products_umkm_id ON public.products(umkm_id);
+CREATE INDEX IF NOT EXISTS idx_pelaku_usaha_user_id ON public.pelaku_usaha(user_id);
+CREATE INDEX IF NOT EXISTS idx_pelaku_usaha_status ON public.pelaku_usaha(status_verifikasi);
+CREATE INDEX IF NOT EXISTS idx_products_pelaku_usaha_id ON public.products(pelaku_usaha_id);
 CREATE INDEX IF NOT EXISTS idx_products_kategori ON public.products(kategori_produk_id);
 CREATE INDEX IF NOT EXISTS idx_variants_product_id ON public.product_variants(product_id);
 CREATE INDEX IF NOT EXISTS idx_stocks_variant_id ON public.stock_levels(varian_id);
 CREATE INDEX IF NOT EXISTS idx_cart_items_cart_id ON public.cart_items(cart_id);
 CREATE INDEX IF NOT EXISTS idx_orders_payment_id ON public.orders(payment_id);
 CREATE INDEX IF NOT EXISTS idx_orders_customer_id ON public.orders(customer_id);
-CREATE INDEX IF NOT EXISTS idx_orders_umkm_id ON public.orders(umkm_id);
+CREATE INDEX IF NOT EXISTS idx_orders_pelaku_usaha_id ON public.orders(pelaku_usaha_id);
 CREATE INDEX IF NOT EXISTS idx_order_items_order_id ON public.order_items(order_id);
 CREATE INDEX IF NOT EXISTS idx_payments_reference ON public.payments(payment_reference);
 CREATE INDEX IF NOT EXISTS idx_payments_status ON public.payments(payment_status);
@@ -362,9 +373,9 @@ CREATE INDEX IF NOT EXISTS idx_payments_status ON public.payments(payment_status
 
 -- Aktifkan RLS di seluruh tabel
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.kategori_umkm ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kategori_pelaku_usaha ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.kategori_produk ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.umkm ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.pelaku_usaha ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.addresses ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.product_variants ENABLE ROW LEVEL SECURITY;
@@ -393,9 +404,13 @@ CREATE POLICY "Public profiles are viewable by owner or admin"
     USING (auth.uid() = id OR public.is_admin());
 
 DROP POLICY IF EXISTS "Enable insert for authenticated users and service role" ON public.profiles;
-CREATE POLICY "Enable insert for authenticated users and service role"
+DROP POLICY IF EXISTS "Users can insert own non-admin profile or admin can insert" ON public.profiles;
+CREATE POLICY "Users can insert own non-admin profile or admin can insert"
     ON public.profiles FOR INSERT
-    WITH CHECK (TRUE);
+    WITH CHECK (
+        public.is_admin()
+        OR (auth.uid() = id AND role IN ('CUSTOMER', 'PELAKU_USAHA'))
+    );
 
 DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
 DROP POLICY IF EXISTS "Users can update own profile or admin" ON public.profiles;
@@ -409,14 +424,14 @@ CREATE POLICY "Admin can delete user profile"
     USING (public.is_admin());
 
 
--- 12.2 Kategori UMKM & Produk
-DROP POLICY IF EXISTS "Anyone can view active categories" ON public.kategori_umkm;
+-- 12.2 Kategori Pelaku Usaha & Produk
+DROP POLICY IF EXISTS "Anyone can view active categories" ON public.kategori_pelaku_usaha;
 CREATE POLICY "Anyone can view active categories"
-    ON public.kategori_umkm FOR SELECT USING (status = 'AKTIF' OR public.is_admin());
+    ON public.kategori_pelaku_usaha FOR SELECT USING (status = 'AKTIF' OR public.is_admin());
 
-DROP POLICY IF EXISTS "Admin manages kategori umkm" ON public.kategori_umkm;
-CREATE POLICY "Admin manages kategori umkm"
-    ON public.kategori_umkm FOR ALL USING (public.is_admin());
+DROP POLICY IF EXISTS "Admin manages kategori pelaku usaha" ON public.kategori_pelaku_usaha;
+CREATE POLICY "Admin manages kategori pelaku usaha"
+    ON public.kategori_pelaku_usaha FOR ALL USING (public.is_admin());
 
 DROP POLICY IF EXISTS "Anyone can view active product categories" ON public.kategori_produk;
 CREATE POLICY "Anyone can view active product categories"
@@ -426,20 +441,20 @@ DROP POLICY IF EXISTS "Admin manages kategori produk" ON public.kategori_produk;
 CREATE POLICY "Admin manages kategori produk"
     ON public.kategori_produk FOR ALL USING (public.is_admin());
 
--- 12.3 UMKM
-DROP POLICY IF EXISTS "Anyone can view approved UMKM" ON public.umkm;
-CREATE POLICY "Anyone can view approved UMKM"
-    ON public.umkm FOR SELECT
+-- 12.3 Pelaku Usaha
+DROP POLICY IF EXISTS "Anyone can view approved Pelaku Usaha" ON public.pelaku_usaha;
+CREATE POLICY "Anyone can view approved Pelaku Usaha"
+    ON public.pelaku_usaha FOR SELECT
     USING (status_verifikasi = 'APPROVED' OR user_id = auth.uid() OR public.is_admin());
 
-DROP POLICY IF EXISTS "UMKM user can insert own store profile" ON public.umkm;
-CREATE POLICY "UMKM user can insert own store profile"
-    ON public.umkm FOR INSERT
+DROP POLICY IF EXISTS "Pelaku Usaha user can insert own store profile" ON public.pelaku_usaha;
+CREATE POLICY "Pelaku Usaha user can insert own store profile"
+    ON public.pelaku_usaha FOR INSERT
     WITH CHECK (auth.uid() = user_id);
 
-DROP POLICY IF EXISTS "UMKM owner can update own store" ON public.umkm;
-CREATE POLICY "UMKM owner can update own store"
-    ON public.umkm FOR UPDATE
+DROP POLICY IF EXISTS "Pelaku Usaha owner can update own store" ON public.pelaku_usaha;
+CREATE POLICY "Pelaku Usaha owner can update own store"
+    ON public.pelaku_usaha FOR UPDATE
     USING (auth.uid() = user_id OR public.is_admin());
 
 -- 12.4 Addresses
@@ -453,14 +468,14 @@ DROP POLICY IF EXISTS "Public can view active products" ON public.products;
 CREATE POLICY "Public can view active products"
     ON public.products FOR SELECT
     USING (status = 'AKTIF' OR EXISTS (
-        SELECT 1 FROM public.umkm WHERE umkm.id = products.umkm_id AND umkm.user_id = auth.uid()
+        SELECT 1 FROM public.pelaku_usaha WHERE pelaku_usaha.id = products.pelaku_usaha_id AND pelaku_usaha.user_id = auth.uid()
     ) OR public.is_admin());
 
-DROP POLICY IF EXISTS "UMKM can manage own products" ON public.products;
-CREATE POLICY "UMKM can manage own products"
+DROP POLICY IF EXISTS "Pelaku Usaha can manage own products" ON public.products;
+CREATE POLICY "Pelaku Usaha can manage own products"
     ON public.products FOR ALL
     USING (EXISTS (
-        SELECT 1 FROM public.umkm WHERE umkm.id = products.umkm_id AND umkm.user_id = auth.uid()
+        SELECT 1 FROM public.pelaku_usaha WHERE pelaku_usaha.id = products.pelaku_usaha_id AND pelaku_usaha.user_id = auth.uid()
     ) OR public.is_admin());
 
 -- 12.6 Product Variants & Stock Levels
@@ -468,12 +483,12 @@ DROP POLICY IF EXISTS "Public can view variants of active products" ON public.pr
 CREATE POLICY "Public can view variants of active products"
     ON public.product_variants FOR SELECT USING (TRUE);
 
-DROP POLICY IF EXISTS "UMKM can manage own variants" ON public.product_variants;
-CREATE POLICY "UMKM can manage own variants"
+DROP POLICY IF EXISTS "Pelaku Usaha can manage own variants" ON public.product_variants;
+CREATE POLICY "Pelaku Usaha can manage own variants"
     ON public.product_variants FOR ALL
     USING (EXISTS (
         SELECT 1 FROM public.products p
-        JOIN public.umkm u ON u.id = p.umkm_id
+        JOIN public.pelaku_usaha u ON u.id = p.pelaku_usaha_id
         WHERE p.id = product_variants.product_id AND u.user_id = auth.uid()
     ) OR public.is_admin());
 
@@ -481,13 +496,13 @@ DROP POLICY IF EXISTS "Public can view stock levels" ON public.stock_levels;
 CREATE POLICY "Public can view stock levels"
     ON public.stock_levels FOR SELECT USING (TRUE);
 
-DROP POLICY IF EXISTS "UMKM can manage own stock levels" ON public.stock_levels;
-CREATE POLICY "UMKM can manage own stock levels"
+DROP POLICY IF EXISTS "Pelaku Usaha can manage own stock levels" ON public.stock_levels;
+CREATE POLICY "Pelaku Usaha can manage own stock levels"
     ON public.stock_levels FOR ALL
     USING (EXISTS (
         SELECT 1 FROM public.product_variants pv
         JOIN public.products p ON p.id = pv.product_id
-        JOIN public.umkm u ON u.id = p.umkm_id
+        JOIN public.pelaku_usaha u ON u.id = p.pelaku_usaha_id
         WHERE pv.id = stock_levels.varian_id AND u.user_id = auth.uid()
     ) OR public.is_admin());
 
@@ -514,14 +529,14 @@ DROP POLICY IF EXISTS "Customer can view own orders" ON public.orders;
 CREATE POLICY "Customer can view own orders"
     ON public.orders FOR SELECT
     USING (auth.uid() = customer_id OR public.is_admin() OR EXISTS (
-        SELECT 1 FROM public.umkm u WHERE u.id = orders.umkm_id AND u.user_id = auth.uid()
+        SELECT 1 FROM public.pelaku_usaha u WHERE u.id = orders.pelaku_usaha_id AND u.user_id = auth.uid()
     ));
 
-DROP POLICY IF EXISTS "UMKM can update order status of own store" ON public.orders;
-CREATE POLICY "UMKM can update order status of own store"
+DROP POLICY IF EXISTS "Pelaku Usaha can update order status of own store" ON public.orders;
+CREATE POLICY "Pelaku Usaha can update order status of own store"
     ON public.orders FOR UPDATE
     USING (EXISTS (
-        SELECT 1 FROM public.umkm u WHERE u.id = orders.umkm_id AND u.user_id = auth.uid()
+        SELECT 1 FROM public.pelaku_usaha u WHERE u.id = orders.pelaku_usaha_id AND u.user_id = auth.uid()
     ) OR public.is_admin());
 
 -- 12.10 Order Items
@@ -531,7 +546,7 @@ CREATE POLICY "Users can view relevant order items"
     USING (EXISTS (
         SELECT 1 FROM public.orders o WHERE o.id = order_items.order_id AND (
             o.customer_id = auth.uid() OR public.is_admin() OR EXISTS (
-                SELECT 1 FROM public.umkm u WHERE u.id = o.umkm_id AND u.user_id = auth.uid()
+                SELECT 1 FROM public.pelaku_usaha u WHERE u.id = o.pelaku_usaha_id AND u.user_id = auth.uid()
             )
         )
     ));
@@ -545,8 +560,8 @@ CREATE POLICY "Only admin can view callbacks"
 DROP POLICY IF EXISTS "View reports based on ownership" ON public.reports;
 CREATE POLICY "View reports based on ownership"
     ON public.reports FOR SELECT
-    USING (public.is_admin() OR (umkm_id IS NOT NULL AND EXISTS (
-        SELECT 1 FROM public.umkm u WHERE u.id = reports.umkm_id AND u.user_id = auth.uid()
+    USING (public.is_admin() OR (pelaku_usaha_id IS NOT NULL AND EXISTS (
+        SELECT 1 FROM public.pelaku_usaha u WHERE u.id = reports.pelaku_usaha_id AND u.user_id = auth.uid()
     )));
 
 -- ==============================================================================
@@ -568,27 +583,27 @@ CREATE OR REPLACE TRIGGER trg_prevent_role_change
     BEFORE UPDATE ON public.profiles
     FOR EACH ROW EXECUTE FUNCTION public.prevent_role_change();
 
--- 13.2 Cegah pemilik UMKM mengubah status_verifikasi sendiri
-CREATE OR REPLACE FUNCTION public.prevent_umkm_status_change()
+-- 13.2 Cegah pemilik Pelaku Usaha mengubah status_verifikasi sendiri
+CREATE OR REPLACE FUNCTION public.prevent_pelaku_usaha_status_change()
 RETURNS TRIGGER AS $$
 BEGIN
     IF NEW.status_verifikasi IS DISTINCT FROM OLD.status_verifikasi AND NOT public.is_admin() THEN
-        RAISE EXCEPTION 'Keamanan: Hanya admin yang berhak memverifikasi atau mengubah status toko UMKM!';
+        RAISE EXCEPTION 'Keamanan: Hanya admin yang berhak memverifikasi atau mengubah status toko Pelaku Usaha!';
     END IF;
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
-CREATE OR REPLACE TRIGGER trg_prevent_umkm_status_change
-    BEFORE UPDATE ON public.umkm
-    FOR EACH ROW EXECUTE FUNCTION public.prevent_umkm_status_change();
+CREATE OR REPLACE TRIGGER trg_prevent_pelaku_usaha_status_change
+    BEFORE UPDATE ON public.pelaku_usaha
+    FOR EACH ROW EXECUTE FUNCTION public.prevent_pelaku_usaha_status_change();
 
 -- ==============================================================================
 -- 14. SEED DATA AWAL (MASTER KATEGORI)
 -- ==============================================================================
 
--- 14.1 Kategori UMKM (Bidang Usaha Toko)
-INSERT INTO public.kategori_umkm (nama_kategori, deskripsi, icon, status)
+-- 14.1 Kategori Pelaku Usaha (Bidang Usaha Toko)
+INSERT INTO public.kategori_pelaku_usaha (nama_kategori, deskripsi, icon, status)
 VALUES
     ('Kuliner', 'Usaha makanan dan minuman olahan siap saji', '🍱', 'AKTIF'),
     ('Fashion & Pakaian', 'Pakaian, tekstil, batik, dan busana muslim', '👗', 'AKTIF'),
@@ -612,4 +627,3 @@ VALUES
     ('Produk Olahan Lokal', 'Sambal kemasan, abon, dodol, dan bumbu instan', '🌶️', 'AKTIF'),
     ('Souvenir & Cinderamata', 'Gantungan kunci, plakat, dan merchandise wisata', '🛍️', 'AKTIF')
 ON CONFLICT (nama_kategori) DO NOTHING;
-

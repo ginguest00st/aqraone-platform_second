@@ -1,6 +1,6 @@
 import React from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger" | "outline-gold";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "outline" | "outline-gold";
 type Size = "sm" | "md" | "lg";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -19,6 +19,8 @@ const variantClasses: Record<Variant, string> = {
     "bg-transparent text-[#7C7770] font-medium hover:bg-[#F5F4F1] hover:text-[#1A1714]",
   danger:
     "bg-[#C0392B] text-white font-semibold hover:bg-red-800 shadow-sm active:scale-[0.98]",
+  outline:
+    "border border-[#E8E6E1] bg-white text-[#1A1714] font-medium hover:bg-[#FAFAF8] active:scale-[0.98]",
   "outline-gold":
     "border-2 border-[#C9A227] text-[#C9A227] font-semibold bg-transparent hover:bg-[#FDF6E3] active:scale-[0.98]",
 };

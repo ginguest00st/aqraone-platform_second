@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router";
 import Sidebar from "../../components/ui/Sidebar";
-import { UMKM_SIDEBAR_ITEMS as sidebarItems } from "./UMKMSidebarItems";
+import { PELAKU_USAHA_SIDEBAR_ITEMS as sidebarItems } from "./PelakuUsahaSidebarItems";
 import Timeline from "../../components/ui/Timeline";
 import { StatusBadge } from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { formatRp } from "../../components/ui/ProductCard";
 import { orderService, Order } from "../../services/order.service";
 
-const umkmLogo = (
+const pelakuUsahaLogo = (
   <div className="flex items-center gap-2.5">
     <div className="w-8 h-8 bg-[#C9A227] rounded-[9px] flex items-center justify-center shadow-[0_2px_8px_rgba(201,162,39,0.35)]">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -18,12 +18,12 @@ const umkmLogo = (
     </div>
     <div>
       <p className="font-bold text-[13px] text-white">Aqra<span className="text-[#C9A227]">One</span></p>
-      <p className="text-[10px] text-white/40 tracking-wide">UMKM Panel</p>
+      <p className="text-[10px] text-white/40 tracking-wide">Pelaku Usaha Panel</p>
     </div>
   </div>
 );
 
-export default function UMKMOrderDetailPage() {
+export default function PelakuUsahaOrderDetailPage() {
   const { id: orderId } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [order, setOrder] = useState<Order | null>(() => {
@@ -76,12 +76,12 @@ export default function UMKMOrderDetailPage() {
   if (notFound) {
     return (
       <div className="flex h-screen bg-[#F8F8F6] overflow-hidden">
-        <Sidebar items={sidebarItems} logo={umkmLogo} />
+        <Sidebar items={sidebarItems} logo={pelakuUsahaLogo} />
         <div className="flex-1 flex flex-col items-center justify-center gap-4">
           <p className="text-5xl">📭</p>
           <p className="text-[18px] font-bold text-[#1A1714]">Pesanan tidak ditemukan</p>
           <p className="text-[13px] text-[#7C7770]">ID: {orderId}</p>
-          <Button variant="primary" size="md" onClick={() => navigate("/umkm/transactions")}>
+          <Button variant="primary" size="md" onClick={() => navigate("/pelaku-usaha/transactions")}>
             Kembali ke Transaksi
           </Button>
         </div>
@@ -92,7 +92,7 @@ export default function UMKMOrderDetailPage() {
   if (!order) {
     return (
       <div className="flex h-screen bg-[#F8F8F6] overflow-hidden">
-        <Sidebar items={sidebarItems} logo={umkmLogo} />
+        <Sidebar items={sidebarItems} logo={pelakuUsahaLogo} />
         <div className="flex-1 flex items-center justify-center">
           <p className="text-[#7C7770]">Memuat data pesanan...</p>
         </div>
@@ -109,12 +109,12 @@ export default function UMKMOrderDetailPage() {
 
   return (
     <div className="flex h-screen bg-[#F8F8F6] overflow-hidden">
-      <Sidebar items={sidebarItems} logo={umkmLogo} />
+      <Sidebar items={sidebarItems} logo={pelakuUsahaLogo} />
       <div className="flex-1 flex flex-col overflow-hidden">
         <header className="bg-white border-b border-[#E8E6E1] px-6 py-4 flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2 mb-0.5">
-              <Link to="/umkm/transactions" className="text-[12px] text-[#7C7770] hover:text-[#C9A227] transition-colors">
+              <Link to="/pelaku-usaha/transactions" className="text-[12px] text-[#7C7770] hover:text-[#C9A227] transition-colors">
                 ← Transaksi
               </Link>
             </div>
@@ -174,7 +174,7 @@ export default function UMKMOrderDetailPage() {
                       <div className="flex-1 min-w-0">
                         <p className="font-semibold text-[#1A1714] text-sm truncate">{item.name}</p>
                         <p className="text-xs text-[#7C7770] mt-0.5">{item.variant} · ×{item.qty}</p>
-                        <p className="text-xs text-[#C9A227]">{item.umkm || order.umkm}</p>
+                        <p className="text-xs text-[#C9A227]">{item.pelakuUsaha || order.pelakuUsaha}</p>
                       </div>
                       <p className="font-bold text-[#1A1714] text-sm shrink-0">
                         {formatRp(item.subtotal || item.price * item.qty)}
@@ -251,7 +251,7 @@ export default function UMKMOrderDetailPage() {
                 <Timeline steps={timelineSteps} />
               </div>
 
-              {/* Tombol Aksi UMKM */}
+              {/* Tombol Aksi Pelaku Usaha */}
               <div className="bg-white rounded-2xl border border-[#E8E6E1] p-5 space-y-3 shadow-xs">
                 <h2 className="font-semibold text-[#1A1714] mb-1">Kelola Pesanan</h2>
                 {order.orderStatus === "BARU" && (
@@ -292,7 +292,7 @@ export default function UMKMOrderDetailPage() {
                     <p className="text-emerald-700 font-semibold text-sm">✅ Pesanan Selesai</p>
                   </div>
                 )}
-                <Link to="/umkm/transactions" className="block">
+                <Link to="/pelaku-usaha/transactions" className="block">
                   <Button variant="secondary" size="md" className="w-full justify-center mt-1">
                     Kembali ke Daftar
                   </Button>

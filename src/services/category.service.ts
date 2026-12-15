@@ -1,5 +1,5 @@
 import { supabase } from "../lib/supabase";
-import type { KategoriProduk, KategoriUmkm, GeneralStatus } from "../types/database.types";
+import type { KategoriProduk, KategoriPelakuUsaha, GeneralStatus } from "../types/database.types";
 
 export interface CategoryPayload {
   nama_kategori: string;
@@ -72,24 +72,24 @@ export const categoryService = {
     }
   },
 
-  // --- Kategori UMKM ---
-  async getKategoriUmkm(): Promise<{ data: KategoriUmkm[]; error: Error | null }> {
+  // --- Kategori Pelaku Usaha ---
+  async getKategoriPelakuUsaha(): Promise<{ data: KategoriPelakuUsaha[]; error: Error | null }> {
     try {
       const { data, error } = await supabase
-        .from("kategori_umkm")
+        .from("kategori_pelaku_usaha")
         .select("*")
         .order("nama_kategori", { ascending: true });
 
       if (error) throw error;
-      return { data: (data as KategoriUmkm[]) || [], error: null };
+      return { data: (data as KategoriPelakuUsaha[]) || [], error: null };
     } catch (err: unknown) {
       return { data: [], error: err as Error };
     }
   },
 
-  async createKategoriUmkm(payload: CategoryPayload): Promise<{ data: KategoriUmkm | null; error: Error | null }> {
+  async createKategoriPelakuUsaha(payload: CategoryPayload): Promise<{ data: KategoriPelakuUsaha | null; error: Error | null }> {
     try {
-      const { data, error } = await (supabase.from("kategori_umkm") as any)
+      const { data, error } = await (supabase.from("kategori_pelaku_usaha") as any)
         .insert([{
           nama_kategori: payload.nama_kategori.trim(),
           deskripsi: payload.deskripsi?.trim() || null,
@@ -100,31 +100,31 @@ export const categoryService = {
         .single();
 
       if (error) throw error;
-      return { data: data as KategoriUmkm, error: null };
+      return { data: data as KategoriPelakuUsaha, error: null };
     } catch (err: unknown) {
       return { data: null, error: err as Error };
     }
   },
 
-  async updateKategoriUmkm(id: string, payload: Partial<CategoryPayload>): Promise<{ data: KategoriUmkm | null; error: Error | null }> {
+  async updateKategoriPelakuUsaha(id: string, payload: Partial<CategoryPayload>): Promise<{ data: KategoriPelakuUsaha | null; error: Error | null }> {
     try {
-      const { data, error } = await (supabase.from("kategori_umkm") as any)
+      const { data, error } = await (supabase.from("kategori_pelaku_usaha") as any)
         .update(payload)
         .eq("id", id)
         .select()
         .single();
 
       if (error) throw error;
-      return { data: data as KategoriUmkm, error: null };
+      return { data: data as KategoriPelakuUsaha, error: null };
     } catch (err: unknown) {
       return { data: null, error: err as Error };
     }
   },
 
-  async deleteKategoriUmkm(id: string): Promise<{ error: Error | null }> {
+  async deleteKategoriPelakuUsaha(id: string): Promise<{ error: Error | null }> {
     try {
       const { error } = await supabase
-        .from("kategori_umkm")
+        .from("kategori_pelaku_usaha")
         .delete()
         .eq("id", id);
 

@@ -4,7 +4,7 @@ import { IconCheck } from "../../components/ui/Icons";
 import { useAuth } from "../../app/contexts/AuthContext";
 
 export default function RegisterPage() {
-  const [role, setRole]         = useState<"customer" | "umkm">("customer");
+  const [role, setRole]         = useState<"customer" | "pelaku_usaha">("customer");
   const [name, setName]         = useState("");
   const [email, setEmail]       = useState("");
   const [password, setPassword] = useState("");
@@ -16,12 +16,12 @@ export default function RegisterPage() {
   const navigate = useNavigate();
   const { register } = useAuth();
 
-  // If the user clicks on UMKM, we can either switch the tab state to UMKM and show a redirect button,
+  // If the user clicks on Pelaku Usaha, we can either switch the tab state to Pelaku Usaha and show a redirect button,
   // or we can redirect directly. Let's make it so clicking the tab behaves like a link, but to keep
   // the design, we'll intercept it.
-  const handleRoleChange = (r: "customer" | "umkm") => {
-    if (r === "umkm") {
-      navigate("/register/umkm");
+  const handleRoleChange = (r: "customer" | "pelaku_usaha") => {
+    if (r === "pelaku_usaha") {
+      navigate("/register/pelaku-usaha");
     } else {
       setRole(r);
     }
@@ -100,14 +100,14 @@ export default function RegisterPage() {
               Customer
             </button>
             <button
-              onClick={() => handleRoleChange("umkm")}
+              onClick={() => handleRoleChange("pelaku_usaha")}
               className={`flex-1 py-2 text-[13px] font-semibold rounded-[9px] transition-all ${
-                role === "umkm"
+                role === "pelaku_usaha"
                   ? "bg-white text-[#111827] shadow-sm border border-gray-200"
                   : "text-[#6B7280] hover:text-[#111827]"
               }`}
             >
-              UMKM
+              Pelaku Usaha
             </button>
           </div>
 
@@ -263,10 +263,10 @@ export default function RegisterPage() {
         <div className="absolute inset-0 flex flex-col justify-end p-16">
           <div className="max-w-md">
             <h2 className="text-[36px] font-bold text-white leading-[1.2] mb-5 font-display">
-              Bergabung dengan Ribuan UMKM Lainnya.
+              Bergabung dengan Ribuan Pelaku Usaha Lainnya.
             </h2>
             <p className="text-[15px] text-white/80 leading-relaxed mb-8">
-              Dapatkan akses ke ribuan produk UMKM dan mulai perjalanan belanja Anda bersama AqraOne.
+              Dapatkan akses ke ribuan produk Pelaku Usaha dan mulai perjalanan belanja Anda bersama AqraOne.
             </p>
             
             {/* Pagination Indicators */}

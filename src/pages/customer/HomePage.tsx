@@ -8,24 +8,24 @@ import {
   IconCart, IconPackage, IconUser, IconStar,
   IconMapPin, IconShield, IconStore,
 } from "../../components/ui/Icons";
-import { productService, type ProductWithUmkm } from "../../services/product.service";
-import { umkmService, type UmkmWithCategory } from "../../services/umkm.service";
+import { productService, type ProductWithPelakuUsaha } from "../../services/product.service";
+import { pelakuUsahaService, type PelakuUsahaWithCategory } from "../../services/pelakuUsaha.service";
 import { sanitizeProductImageUrl } from "../../lib/imageUtils";
 
 const allProducts = [
-  { id: "1",  name: "Keripik Pisang Original",  umkm: "Naraya Snack",    price: 25000,  rating: 4.8, stock: 120, image: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400&h=300&fit=crop&auto=format", badge: "hot" as const },
-  { id: "2",  name: "Batik Tulis Motif Parang", umkm: "Batik Nusantara", price: 185000, rating: 4.6, stock: 45,  image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=400&h=300&fit=crop&auto=format", badge: "new" as const },
-  { id: "3",  name: "Kopi Arabika Gayo Aceh",   umkm: "Gayo Coffee",     price: 75000,  rating: 4.9, stock: 80,  image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&h=300&fit=crop&auto=format", badge: "hot" as const },
-  { id: "4",  name: "Tas Anyam Rotan Premium",  umkm: "Rattan Craft",    price: 145000, rating: 4.7, stock: 30,  image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop&auto=format" },
-  { id: "5",  name: "Tempe Organik Homemade",   umkm: "Dapur Sehat",     price: 15000,  rating: 4.5, stock: 200, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop&auto=format", badge: "new" as const },
-  { id: "6",  name: "Gelang Perak Ukir Bali",   umkm: "Silver Bali",     price: 95000,  rating: 4.8, stock: 50,  image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=300&fit=crop&auto=format" },
-  { id: "7",  name: "Minyak Kelapa Murni 500ml",umkm: "Kopra Nusantara", price: 45000,  rating: 4.6, stock: 150, image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&h=300&fit=crop&auto=format" },
-  { id: "8",  name: "Tenun Ikat NTT Original",  umkm: "Tenun Flores",    price: 320000, rating: 4.9, stock: 20,  image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=300&fit=crop&auto=format", badge: "hot" as const },
-  { id: "9",  name: "Sambal Matah Khas Bali",   umkm: "Dapur Bali",      price: 35000,  rating: 4.7, stock: 90,  image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&h=300&fit=crop&auto=format" },
-  { id: "10", name: "Jamu Kunyit Asam Segar",   umkm: "Warisan Herbal",  price: 20000,  rating: 4.5, stock: 60,  image: "https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?w=400&h=300&fit=crop&auto=format", badge: "new" as const },
+  { id: "1",  name: "Keripik Pisang Original",  pelakuUsaha: "Naraya Snack",    price: 25000,  rating: 4.8, stock: 120, image: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400&h=300&fit=crop&auto=format", badge: "hot" as const },
+  { id: "2",  name: "Batik Tulis Motif Parang", pelakuUsaha: "Batik Nusantara", price: 185000, rating: 4.6, stock: 45,  image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=400&h=300&fit=crop&auto=format", badge: "new" as const },
+  { id: "3",  name: "Kopi Arabika Gayo Aceh",   pelakuUsaha: "Gayo Coffee",     price: 75000,  rating: 4.9, stock: 80,  image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&h=300&fit=crop&auto=format", badge: "hot" as const },
+  { id: "4",  name: "Tas Anyam Rotan Premium",  pelakuUsaha: "Rattan Craft",    price: 145000, rating: 4.7, stock: 30,  image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop&auto=format" },
+  { id: "5",  name: "Tempe Organik Homemade",   pelakuUsaha: "Dapur Sehat",     price: 15000,  rating: 4.5, stock: 200, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop&auto=format", badge: "new" as const },
+  { id: "6",  name: "Gelang Perak Ukir Bali",   pelakuUsaha: "Silver Bali",     price: 95000,  rating: 4.8, stock: 50,  image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=300&fit=crop&auto=format" },
+  { id: "7",  name: "Minyak Kelapa Murni 500ml",pelakuUsaha: "Kopra Nusantara", price: 45000,  rating: 4.6, stock: 150, image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&h=300&fit=crop&auto=format" },
+  { id: "8",  name: "Tenun Ikat NTT Original",  pelakuUsaha: "Tenun Flores",    price: 320000, rating: 4.9, stock: 20,  image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=300&fit=crop&auto=format", badge: "hot" as const },
+  { id: "9",  name: "Sambal Matah Khas Bali",   pelakuUsaha: "Dapur Bali",      price: 35000,  rating: 4.7, stock: 90,  image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&h=300&fit=crop&auto=format" },
+  { id: "10", name: "Jamu Kunyit Asam Segar",   pelakuUsaha: "Warisan Herbal",  price: 20000,  rating: 4.5, stock: 60,  image: "https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?w=400&h=300&fit=crop&auto=format", badge: "new" as const },
 ];
 
-const defaultUmkmSpotlight = [
+const defaultPelakuUsahaSpotlight = [
   { name: "Mulya Snack & Heritage", category: "Kuliner", rating: 4.9, products: 5, location: "Yogyakarta", image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=200&fit=crop&auto=format" },
   { name: "Batik Danar Solo", category: "Fashion", rating: 4.8, products: 4, location: "Surakarta", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=200&h=200&fit=crop&auto=format" },
   { name: "Gayo Mountain Coffee", category: "Kopi", rating: 4.9, products: 3, location: "Aceh Tengah", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=200&h=200&fit=crop&auto=format" },
@@ -49,8 +49,8 @@ function SectionLabel({ children }: { children: string }) {
 export default function HomePage() {
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState<Tab>("Terlaris");
-  const [dbProducts, setDbProducts] = useState<ProductWithUmkm[]>([]);
-  const [dbUmkm, setDbUmkm] = useState<UmkmWithCategory[]>([]);
+  const [dbProducts, setDbProducts] = useState<ProductWithPelakuUsaha[]>([]);
+  const [dbPelakuUsaha, setDbPelakuUsaha] = useState<PelakuUsahaWithCategory[]>([]);
   const [showPromoModal, setShowPromoModal] = useState(false);
   const navigate = useNavigate();
 
@@ -73,15 +73,15 @@ export default function HomePage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const [prodRes, umkmRes] = await Promise.all([
+        const [prodRes, pelakuUsahaRes] = await Promise.all([
           productService.getAllProducts(),
-          umkmService.getAllUmkm("APPROVED"),
+          pelakuUsahaService.getAllPelakuUsaha("APPROVED"),
         ]);
         if (prodRes.data && prodRes.data.length > 0) {
           setDbProducts(prodRes.data);
         }
-        if (umkmRes.data && umkmRes.data.length > 0) {
-          setDbUmkm(umkmRes.data);
+        if (pelakuUsahaRes.data && pelakuUsahaRes.data.length > 0) {
+          setDbPelakuUsaha(pelakuUsahaRes.data);
         }
       } catch (e) {
         console.error("Home data load error:", e);
@@ -103,7 +103,7 @@ export default function HomePage() {
         return {
           id: p.id,
           name: p.nama_produk,
-          umkm: p.umkm?.nama_toko || "UMKM Mitra",
+          pelakuUsaha: p.pelaku_usaha?.nama_toko || "Pelaku Usaha Mitra",
           price: minPrice,
           rating: 4.8,
           stock: totalStock,
@@ -113,20 +113,20 @@ export default function HomePage() {
       })
     : allProducts;
 
-  const displayedUmkm = dbUmkm.length > 0
-    ? dbUmkm.map((u) => {
+  const displayedPelakuUsaha = dbPelakuUsaha.length > 0
+    ? dbPelakuUsaha.map((u) => {
         const loc = u.alamat ? u.alamat.split(",")[1]?.trim() || u.alamat.split(",")[0] : "Indonesia";
         return {
           id: u.id,
           name: u.nama_toko,
-          category: u.kategori_umkm?.nama_kategori || "UMKM Mitra",
+          category: u.kategori_pelaku_usaha?.nama_kategori || "Pelaku Usaha Mitra",
           rating: 4.9,
-          products: dbProducts.filter((p) => p.umkm_id === u.id).length || 4,
+          products: dbProducts.filter((p) => p.pelaku_usaha_id === u.id).length || 4,
           location: loc,
           image: u.logo_url || "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=200&fit=crop",
         };
       })
-    : defaultUmkmSpotlight;
+    : defaultPelakuUsahaSpotlight;
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -141,7 +141,7 @@ export default function HomePage() {
       <section className="relative w-full" style={{ height: 520 }}>
         <img
           src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1800&h=600&fit=crop&auto=format&q=85"
-          alt="UMKM Indonesia"
+          alt="Pelaku Usaha Indonesia"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0" style={{
@@ -155,14 +155,14 @@ export default function HomePage() {
           <div className="max-w-[600px]">
             <span className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#EDD882] tracking-[0.14em] uppercase mb-5">
               <span className="w-6 h-px bg-[#EDD882]" />
-              Platform UMKM Digital #1 Indonesia
+              Platform Pelaku Usaha Digital #1 Indonesia
             </span>
             <h1 className="font-display text-[40px] md:text-[54px] text-white leading-[1.1] mb-5">
               Temukan Produk<br />
-              <span className="text-[#EDD882]">UMKM Lokal</span> Terbaik
+              <span className="text-[#EDD882]">Pelaku Usaha Lokal</span> Terbaik
             </h1>
             <p className="text-[15px] text-white/55 mb-8 leading-relaxed">
-              Belanja langsung dari 2.400+ UMKM terverifikasi<br className="hidden md:block" />
+              Belanja langsung dari 2.400+ Pelaku Usaha terverifikasi<br className="hidden md:block" />
               di seluruh Indonesia. Aman, terpercaya, berkualitas.
             </p>
 
@@ -175,7 +175,7 @@ export default function HomePage() {
               <input
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                placeholder="Cari produk, UMKM, atau kategori..."
+                placeholder="Cari produk, Pelaku Usaha, atau kategori..."
                 className="flex-1 px-4 py-[15px] text-[14px] outline-none text-[#1A1714] placeholder:text-[#C0BDB8] bg-transparent"
               />
               <button type="submit"
@@ -216,7 +216,7 @@ export default function HomePage() {
         <div className={`${W} py-0`}>
           <div className="grid grid-cols-3 md:grid-cols-6 divide-x divide-white/8">
             {[
-              { value: "2.400+",  label: "UMKM Aktif" },
+              { value: "2.400+",  label: "Pelaku Usaha Aktif" },
               { value: "48.000+", label: "Produk" },
               { value: "120K+",   label: "Transaksi" },
               { value: "34",      label: "Provinsi" },
@@ -346,20 +346,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── UMKM SPOTLIGHT ───────────────────────────── */}
+      {/* ── PELAKU USAHA SPOTLIGHT ───────────────────── */}
       <section className="w-full bg-white border-y border-[#E8E6E1]">
         <div className={`${W} py-14`}>
           <div className="flex items-end justify-between mb-8">
             <div>
-              <SectionLabel>UMKM Terpopuler</SectionLabel>
+              <SectionLabel>Pelaku Usaha Terpopuler</SectionLabel>
               <h2 className="font-display text-[26px] text-[#1A1714]">Toko yang Sedang Naik Daun</h2>
             </div>
             <Link to="/products" className="hidden md:flex items-center gap-1.5 text-[13px] text-[#C9A227] font-semibold hover:underline">
-              Semua UMKM <IconArrowRight className="w-4 h-4" />
+              Semua Pelaku Usaha <IconArrowRight className="w-4 h-4" />
             </Link>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {displayedUmkm.map(u => (
+            {displayedPelakuUsaha.map(u => (
               <Link key={u.name} to={`/products?q=${encodeURIComponent(u.name)}`}
                 className="group flex flex-col items-center text-center p-5 bg-[#FAFAF8] border border-[#EBEBEA] rounded-[20px] hover:border-[#C9A227] hover:shadow-[0_4px_20px_rgba(201,162,39,0.10)] transition-all"
               >
@@ -399,8 +399,8 @@ export default function HomePage() {
           <div className="grid md:grid-cols-4 gap-5">
             {[
               { icon: <IconShield className="w-6 h-6" />, title: "Pembayaran Aman", desc: "Transaksi dijamin via Finnet Payment Gateway bersertifikat Bank Indonesia" },
-              { icon: <IconStore className="w-6 h-6" />,  title: "UMKM Terverifikasi", desc: "Setiap penjual telah melalui proses verifikasi ketat" },
-              { icon: <IconStar className="w-6 h-6" />,   title: "Produk Berkualitas", desc: "48.000+ produk pilihan dari UMKM terbaik di 34 provinsi" },
+              { icon: <IconStore className="w-6 h-6" />,  title: "Pelaku Usaha Terverifikasi", desc: "Setiap penjual telah melalui proses verifikasi ketat" },
+              { icon: <IconStar className="w-6 h-6" />,   title: "Produk Berkualitas", desc: "48.000+ produk pilihan dari Pelaku Usaha terbaik di 34 provinsi" },
               { icon: <IconPackage className="w-6 h-6" />, title: "Pengiriman Cepat", desc: "Mitra ekspedisi terpercaya untuk pengiriman ke seluruh Indonesia" },
             ].map((f, i) => (
               <div key={f.title}
@@ -418,7 +418,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── CTA UMKM ─────────────────────────────────── */}
+      {/* ── CTA PELAKU USAHA ─────────────────────────── */}
       <section className="w-full relative overflow-hidden">
         <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #FDF3D0 0%, #FFFBF0 60%, #FDF3D0 100%)" }} />
         <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-30"
@@ -426,15 +426,15 @@ export default function HomePage() {
         />
         <div className={`${W} py-16 relative flex flex-col md:flex-row items-center justify-between gap-10`}>
           <div className="flex-1">
-            <SectionLabel>Punya UMKM?</SectionLabel>
+            <SectionLabel>Punya Usaha?</SectionLabel>
             <h2 className="font-display text-[30px] md:text-[40px] text-[#1A1714] leading-tight mt-1 mb-4">
               Daftarkan Tokomu &<br />Jangkau Lebih Banyak Pembeli
             </h2>
             <p className="text-[14px] text-[#7C7770] leading-relaxed max-w-md">
-              Bergabung bersama 2.400+ UMKM yang sudah berjualan di AqraOne. Gratis pendaftaran, mudah dikelola.
+              Bergabung bersama 2.400+ Pelaku Usaha yang sudah berjualan di AqraOne. Gratis pendaftaran, mudah dikelola.
             </p>
             <div className="flex items-center gap-6 mt-6">
-              {[["2.400+", "UMKM aktif"], ["48K+", "Pembeli"], ["Gratis", "Pendaftaran"]].map(([v, l]) => (
+              {[["2.400+", "Pelaku Usaha aktif"], ["48K+", "Pembeli"], ["Gratis", "Pendaftaran"]].map(([v, l]) => (
                 <div key={l}>
                   <p className="text-[18px] font-bold text-[#C9A227] font-display">{v}</p>
                   <p className="text-[11px] text-[#ABA9A4] font-medium">{l}</p>
@@ -443,10 +443,10 @@ export default function HomePage() {
             </div>
           </div>
           <div className="flex flex-col gap-3 shrink-0">
-            <Link to="/register/umkm"
+            <Link to="/register/pelaku-usaha"
               className="inline-flex items-center justify-center gap-2 px-9 py-4 bg-[#C9A227] text-white font-bold text-[14px] rounded-[14px] hover:bg-[#A07C10] transition-all shadow-[0_4px_20px_rgba(201,162,39,0.35)]"
             >
-              Daftarkan UMKM Gratis <IconArrowRight className="w-4 h-4" />
+              Daftarkan Pelaku Usaha Gratis <IconArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/products"
               className="inline-flex items-center justify-center px-9 py-4 border-2 border-[#1A1714]/20 text-[#1A1714] font-semibold text-[14px] rounded-[14px] hover:border-[#1A1714] transition-all"
@@ -469,7 +469,7 @@ export default function HomePage() {
                 <span className="font-bold text-[16px] text-white">Aqra<span className="text-[#C9A227]">One</span></span>
               </div>
               <p className="text-[12px] text-white/35 leading-relaxed mb-5">
-                Platform marketplace UMKM digital terpercaya, menghubungkan penjual dan pembeli di seluruh Indonesia.
+                Platform marketplace Pelaku Usaha digital terpercaya, menghubungkan penjual dan pembeli di seluruh Indonesia.
               </p>
               <div className="flex items-center gap-2">
                 {["IG", "FB", "TW", "YT"].map(s => (
@@ -480,8 +480,8 @@ export default function HomePage() {
               </div>
             </div>
             {[
-              { title: "Belanja",  links: ["Semua Produk", "Promo & Diskon", "UMKM Terpopuler", "Flash Sale"] },
-              { title: "UMKM",    links: ["Daftar UMKM", "Login Penjual", "Panduan Berjualan", "Statistik Toko"] },
+              { title: "Belanja",  links: ["Semua Produk", "Promo & Diskon", "Pelaku Usaha Terpopuler", "Flash Sale"] },
+              { title: "Pelaku Usaha", links: ["Daftar Pelaku Usaha", "Login Penjual", "Panduan Berjualan", "Statistik Toko"] },
               { title: "Bantuan", links: ["Pusat Bantuan", "Hubungi Kami", "Kebijakan Privasi", "Syarat & Ketentuan"] },
             ].map(col => (
               <div key={col.title}>
@@ -497,7 +497,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-            <p className="text-[11px] text-white/25">© 2026 AqraOne. Platform UMKM Digital Indonesia. All rights reserved.</p>
+            <p className="text-[11px] text-white/25">© 2026 AqraOne. Platform Pelaku Usaha Digital Indonesia. All rights reserved.</p>
             <div className="flex items-center gap-2">
               <div className="px-3 py-1.5 bg-white/8 rounded-[8px] text-[10px] font-medium text-white/35">Finnet Payment</div>
               <div className="px-3 py-1.5 bg-white/8 rounded-[8px] text-[10px] font-medium text-white/35">OJK Terdaftar</div>
@@ -532,7 +532,7 @@ export default function HomePage() {
         type="button"
         onClick={() => setShowPromoModal(true)}
         className="fixed bottom-20 md:bottom-8 right-4 md:right-8 z-30 flex items-center gap-2.5 px-4 py-2.5 bg-gradient-to-r from-[#1A1714] to-[#2E2720] text-[#EDD882] rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.3)] border border-[#C9A227]/40 hover:scale-105 active:scale-95 transition-all cursor-pointer group"
-        title="Lihat Promo Spesial UMKM"
+        title="Lihat Promo Spesial Pelaku Usaha"
       >
         <span className="text-base group-hover:rotate-12 transition-transform">🎁</span>
         <span className="text-xs font-bold text-white tracking-wide">

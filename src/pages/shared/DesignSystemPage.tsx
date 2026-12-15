@@ -123,7 +123,7 @@ export default function DesignSystemPage() {
         <Section title="StatCard">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <StatCard label="Total Produk" value="12.480" icon="📦" trend={{ value: "8%", up: true }} />
-            <StatCard label="Total UMKM" value="2.310" icon="🏪" iconBg="bg-blue-50" />
+            <StatCard label="Total Pelaku Usaha" value="2.310" icon="🏪" iconBg="bg-blue-50" />
             <StatCard label="Pendapatan" value="Rp382jt" icon="💰" trend={{ value: "18%", up: true }} />
             <StatCard label="Transaksi Gagal" value="108" icon="❌" iconBg="bg-red-50" trend={{ value: "3%", up: false }} />
           </div>
@@ -147,7 +147,7 @@ export default function DesignSystemPage() {
                     <Badge variant="gold">Terlaris</Badge>
                   </div>
                   <h3 className="font-semibold text-[#202020] text-sm mb-0.5">Produk Contoh {i}</h3>
-                  <p className="text-xs text-[#6B6B6B] mb-2">Nama UMKM · ⭐ 4.8 (120)</p>
+                  <p className="text-xs text-[#6B6B6B] mb-2">Nama Pelaku Usaha · ⭐ 4.8 (120)</p>
                   <p className="text-base font-bold text-[#D4AF37]">Rp125.000</p>
                 </div>
               </div>

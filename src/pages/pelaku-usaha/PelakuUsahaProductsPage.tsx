@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import Sidebar from "../../components/ui/Sidebar";
-import { UMKM_SIDEBAR_ITEMS as sidebarItems } from "./UMKMSidebarItems";
+import { PELAKU_USAHA_SIDEBAR_ITEMS as sidebarItems } from "./PelakuUsahaSidebarItems";
 import Table from "../../components/ui/Table";
 import Button from "../../components/ui/Button";
 import PanelHeader from "../../components/ui/PanelHeader";
 import { StatusBadge } from "../../components/ui/Badge";
 import Modal, { ConfirmModal } from "../../components/ui/Modal";
 import { useAuth } from "../../app/contexts/AuthContext";
-import { umkmService, type UmkmWithCategory } from "../../services/umkm.service";
+import { pelakuUsahaService, type PelakuUsahaWithCategory } from "../../services/pelakuUsaha.service";
 import { productService, type ProductDetail } from "../../services/product.service";
 import type { ProductStatus } from "../../types/database.types";
 import { sanitizeProductImageUrl, getProductFallbackImage } from "../../lib/imageUtils";
@@ -17,11 +17,11 @@ function formatRp(n: number) {
   return "Rp" + n.toLocaleString("id-ID");
 }
 
-export default function UMKMProductsPage() {
+export default function PelakuUsahaProductsPage() {
   const { user, profile, logout } = useAuth();
   const navigate = useNavigate();
 
-  const [umkm, setUmkm] = useState<UmkmWithCategory | null>(null);
+  const [pelakuUsaha, setPelakuUsaha] = useState<PelakuUsahaWithCategory | null>(null);
   const [products, setProducts] = useState<ProductDetail[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [loading, setLoading] = useState(true);
@@ -31,24 +31,24 @@ export default function UMKMProductsPage() {
   const [statusLoadingId, setStatusLoadingId] = useState<string | null>(null);
   const [fkBlockedProduct, setFkBlockedProduct] = useState<ProductDetail | null>(null);
 
-  // Load UMKM data & Products
+  // Load Pelaku Usaha data & Products
   const loadData = async () => {
     if (!user) return;
     setLoading(true);
     setErrorMsg(null);
 
     try {
-      // 1. Dapatkan profil toko UMKM pengguna saat ini
-      const { data: umkmData, error: umkmErr } = await umkmService.getUmkmByUserId(user.id);
-      if (umkmErr || !umkmData) {
-        setErrorMsg("Profil toko UMKM tidak ditemukan untuk akun ini. Pastikan Anda telah terdaftar sebagai UMKM.");
+      // 1. Dapatkan profil toko Pelaku Usaha pengguna saat ini
+      const { data: pelakuUsahaData, error: pelakuUsahaErr } = await pelakuUsahaService.getPelakuUsahaByUserId(user.id);
+      if (pelakuUsahaErr || !pelakuUsahaData) {
+        setErrorMsg("Profil toko Pelaku Usaha tidak ditemukan untuk akun ini. Pastikan Anda telah terdaftar sebagai Pelaku Usaha.");
         setLoading(false);
         return;
       }
 
-      setUmkm(umkmData);
+      setPelakuUsaha(pelakuUsahaData);
 
-      // 2. Dapatkan daftar produk milik UMKM ini
+      // 2. Dapatkan daftar produk milik Pelaku Usaha ini
       const { data: prodData, error: prodErr } = await productService.getAllProducts();
       if (prodErr) {
         setErrorMsg("Gagal memuat produk: " + prodErr.message);
@@ -232,7 +232,7 @@ export default function UMKMProductsPage() {
               <p className="font-bold text-[13px] text-white">
                 Aqra<span className="text-[#C9A227]">One</span>
               </p>
-              <p className="text-[10px] text-white/40 tracking-wide">UMKM Panel</p>
+              <p className="text-[10px] text-white/40 tracking-wide">Pelaku Usaha Panel</p>
             </div>
           </div>
         }
@@ -240,8 +240,8 @@ export default function UMKMProductsPage() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <PanelHeader
           title="Kelola Produk"
-          subtitle={`${umkm?.nama_toko || "Toko"} · ${products.length} produk terdaftar`}
-          avatarLabel={umkm?.nama_toko?.[0]?.toUpperCase() || profile?.nama?.[0]?.toUpperCase() || "U"}
+          subtitle={`${pelakuUsaha?.nama_toko || "Toko"} · ${products.length} produk terdaftar`}
+          avatarLabel={pelakuUsaha?.nama_toko?.[0]?.toUpperCase() || profile?.nama?.[0]?.toUpperCase() || "P"}
           avatarBg="bg-[#FDF6E3] border-2 border-[#C9A227]"
           avatarTextColor="text-[#C9A227]"
           notifCount={0}
@@ -249,14 +249,14 @@ export default function UMKMProductsPage() {
           onSearchChange={setSearchQuery}
           searchPlaceholder="Cari nama produk / kategori..."
           actions={
-            <Link to="/umkm/products/add">
+            <Link to="/pelaku-usaha/products/add">
               <Button variant="primary" size="sm">+ Tambah Produk</Button>
             </Link>
           }
         />
         <main className="flex-1 overflow-y-auto p-6 space-y-4">
           {/* Status Toko Warning Banner jika PENDING */}
-          {umkm && umkm.status_verifikasi === "PENDING" && (
+          {pelakuUsaha && pelakuUsaha.status_verifikasi === "PENDING" && (
             <div className="bg-amber-50 border border-amber-200 rounded-[14px] p-4 text-amber-800 text-xs flex items-start gap-3">
               <span className="text-base">⏳</span>
               <div>

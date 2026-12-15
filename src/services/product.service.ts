@@ -9,7 +9,7 @@ export interface VariantInput {
 }
 
 export interface ProductInput {
-  umkm_id: string;
+  pelaku_usaha_id: string;
   kategori_produk_id?: string | null;
   nama_produk: string;
   deskripsi?: string | null;
@@ -28,23 +28,23 @@ export interface ProductDetail extends Product {
   }>;
 }
 
-export interface ProductWithUmkm extends ProductDetail {
-  umkm?: {
+export interface ProductWithPelakuUsaha extends ProductDetail {
+  pelaku_usaha?: {
     id: string;
     nama_toko: string;
-    nama_umkm: string;
+    nama_pelaku_usaha: string;
   } | null;
 }
 
 export const productService = {
   // Ambil seluruh produk di platform (untuk Admin monitoring atau Marketplace)
-  async getAllProducts(kategoriId?: string, search?: string): Promise<{ data: ProductWithUmkm[]; error: Error | null }> {
+  async getAllProducts(kategoriId?: string, search?: string): Promise<{ data: ProductWithPelakuUsaha[]; error: Error | null }> {
     try {
       let query = supabase
         .from("products")
         .select(`
           *,
-          umkm (id, nama_toko, nama_umkm),
+          pelaku_usaha (id, nama_toko, nama_pelaku_usaha),
           kategori_produk (nama_kategori, icon),
           product_variants (
             *,
@@ -63,14 +63,14 @@ export const productService = {
 
       const { data, error } = await query;
       if (error) throw error;
-      return { data: (data as unknown as ProductWithUmkm[]) || [], error: null };
+      return { data: (data as unknown as ProductWithPelakuUsaha[]) || [], error: null };
     } catch (err: unknown) {
       return { data: [], error: err as Error };
     }
   },
 
-  // Ambil seluruh produk milik suatu toko UMKM
-  async getProductsByUmkm(umkmId: string): Promise<{ data: ProductDetail[]; error: Error | null }> {
+  // Ambil seluruh produk milik suatu toko Pelaku Usaha
+  async getProductsByPelakuUsaha(pelakuUsahaId: string): Promise<{ data: ProductDetail[]; error: Error | null }> {
     try {
       const { data, error } = await supabase
         .from("products")
@@ -82,7 +82,7 @@ export const productService = {
             stock_levels (*)
           )
         `)
-        .eq("umkm_id", umkmId)
+        .eq("pelaku_usaha_id", pelakuUsahaId)
         .order("created_at", { ascending: false });
 
       if (error) throw error;
@@ -98,7 +98,7 @@ export const productService = {
       // 1. Simpan induk produk
       const { data: prodData, error: prodErr } = await (supabase.from("products") as any)
         .insert([{
-          umkm_id: input.umkm_id,
+          pelaku_usaha_id: input.pelaku_usaha_id,
           kategori_produk_id: input.kategori_produk_id || null,
           nama_produk: input.nama_produk.trim(),
           deskripsi: input.deskripsi?.trim() || null,
@@ -174,7 +174,7 @@ export const productService = {
   // Update informasi dasar produk
   async updateProduct(
     productId: string,
-    updates: Partial<Omit<Product, "id" | "umkm_id" | "created_at" | "updated_at">>
+    updates: Partial<Omit<Product, "id" | "pelaku_usaha_id" | "created_at" | "updated_at">>
   ): Promise<{ data: Product | null; error: Error | null }> {
     try {
       const { data, error } = await (supabase.from("products") as any)

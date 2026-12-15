@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef, ChangeEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import Sidebar from "../../components/ui/Sidebar";
-import { UMKM_SIDEBAR_ITEMS as sidebarItems } from "./UMKMSidebarItems";
+import { PELAKU_USAHA_SIDEBAR_ITEMS as sidebarItems } from "./PelakuUsahaSidebarItems";
 import { Input, Select } from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
 import { useAuth } from "../../app/contexts/AuthContext";
-import { umkmService, type UmkmWithCategory } from "../../services/umkm.service";
+import { pelakuUsahaService, type PelakuUsahaWithCategory } from "../../services/pelakuUsaha.service";
 import { categoryService } from "../../services/category.service";
 import { productService, type VariantInput } from "../../services/product.service";
 import type { KategoriProduk, ProductStatus } from "../../types/database.types";
@@ -28,13 +28,13 @@ const SAMPLE_IMAGES = [
   "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&fit=crop&auto=format",
 ];
 
-export default function UMKMAddProductPage() {
+export default function PelakuUsahaAddProductPage() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const [umkm, setUmkm] = useState<UmkmWithCategory | null>(null);
+  const [pelakuUsaha, setPelakuUsaha] = useState<PelakuUsahaWithCategory | null>(null);
   const [categories, setCategories] = useState<KategoriProduk[]>([]);
   const [loadingInitial, setLoadingInitial] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -64,8 +64,8 @@ export default function UMKMAddProductPage() {
       if (!user) return;
       setLoadingInitial(true);
       try {
-        const { data: uData } = await umkmService.getUmkmByUserId(user.id);
-        if (uData) setUmkm(uData);
+        const { data: uData } = await pelakuUsahaService.getPelakuUsahaByUserId(user.id);
+        if (uData) setPelakuUsaha(uData);
 
         const { data: cData } = await categoryService.getKategoriProduk();
         if (cData && cData.length > 0) {
@@ -123,8 +123,8 @@ export default function UMKMAddProductPage() {
 
   const handleSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (!umkm) {
-      setErrorMessage("Profil toko UMKM tidak ditemukan.");
+    if (!pelakuUsaha) {
+      setErrorMessage("Profil toko Pelaku Usaha tidak ditemukan.");
       return;
     }
     if (!namaProduk.trim()) {
@@ -160,7 +160,7 @@ export default function UMKMAddProductPage() {
       }
 
       const { data, error } = await productService.createProduct({
-        umkm_id: umkm.id,
+        pelaku_usaha_id: pelakuUsaha.id,
         kategori_produk_id: kategoriId || null,
         nama_produk: namaProduk.trim(),
         deskripsi: deskripsi.trim() || null,
@@ -173,7 +173,7 @@ export default function UMKMAddProductPage() {
         throw error || new Error("Gagal menyimpan produk ke database.");
       }
 
-      navigate("/umkm/products");
+      navigate("/pelaku-usaha/products");
     } catch (err: unknown) {
       setErrorMessage((err as Error).message || "Terjadi kesalahan saat menyimpan produk.");
     } finally {
@@ -200,7 +200,7 @@ export default function UMKMAddProductPage() {
               <p className="font-bold text-[13px] text-white">
                 Aqra<span className="text-[#C9A227]">One</span>
               </p>
-              <p className="text-[10px] text-white/40 tracking-wide">UMKM Panel</p>
+              <p className="text-[10px] text-white/40 tracking-wide">Pelaku Usaha Panel</p>
             </div>
           </div>
         }
@@ -210,10 +210,10 @@ export default function UMKMAddProductPage() {
           <div>
             <h1 className="text-lg font-bold text-[#202020]">Tambah Produk</h1>
             <p className="text-xs text-[#6B6B6B]">
-              {umkm ? `Menambahkan produk untuk toko: ${umkm.nama_toko}` : "Lengkapi informasi produk dengan benar"}
+              {pelakuUsaha ? `Menambahkan produk untuk toko: ${pelakuUsaha.nama_toko}` : "Lengkapi informasi produk dengan benar"}
             </p>
           </div>
-          <Link to="/umkm/products">
+          <Link to="/pelaku-usaha/products">
             <Button variant="secondary" size="sm">
               ← Kembali
             </Button>
@@ -488,7 +488,7 @@ export default function UMKMAddProductPage() {
             <Button
               variant="secondary"
               size="lg"
-              onClick={() => navigate("/umkm/products")}
+              onClick={() => navigate("/pelaku-usaha/products")}
               className="flex-1 justify-center"
               disabled={submitting}
             >

@@ -9,7 +9,7 @@ import Modal from "../../components/ui/Modal";
 import { IconDashboard, IconAdmin, IconStore, IconShield, IconFolder, IconPackage, IconCreditCard, IconBarChart, IconLogout } from "../../components/ui/Icons";
 import PanelHeader from "../../components/ui/PanelHeader";
 import { useAuth } from "../../app/contexts/AuthContext";
-import { productService, type ProductWithUmkm } from "../../services/product.service";
+import { productService, type ProductWithPelakuUsaha } from "../../services/product.service";
 import { categoryService } from "../../services/category.service";
 import type { KategoriProduk, ProductStatus } from "../../types/database.types";
 import { sanitizeProductImageUrl, getProductFallbackImage } from "../../lib/imageUtils";
@@ -17,8 +17,8 @@ import { sanitizeProductImageUrl, getProductFallbackImage } from "../../lib/imag
 const sidebarItems = [
   { to: "/admin", label: "Dashboard", icon: <IconDashboard className="w-4 h-4" /> },
   { to: "/admin/admins", label: "Manajemen User", icon: <IconAdmin className="w-4 h-4" /> },
-  { to: "/admin/umkm", label: "UMKM", icon: <IconStore className="w-4 h-4" /> },
-  { to: "/admin/umkm/verify", label: "Verifikasi UMKM", icon: <IconShield className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha", label: "Pelaku Usaha", icon: <IconStore className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha/verify", label: "Verifikasi Pelaku Usaha", icon: <IconShield className="w-4 h-4" /> },
   { to: "/admin/categories", label: "Kategori", icon: <IconFolder className="w-4 h-4" /> },
   { to: "/admin/products", label: "Produk", icon: <IconPackage className="w-4 h-4" /> },
   { to: "/admin/transactions", label: "Transaksi", icon: <IconCreditCard className="w-4 h-4" /> },
@@ -30,7 +30,7 @@ function formatRp(n: number) { return "Rp" + n.toLocaleString("id-ID"); }
 
 export default function AdminProductMonitorPage() {
   const { profile, logout } = useAuth();
-  const [products, setProducts] = useState<ProductWithUmkm[]>([]);
+  const [products, setProducts] = useState<ProductWithPelakuUsaha[]>([]);
   const [categories, setCategories] = useState<KategoriProduk[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -39,7 +39,7 @@ export default function AdminProductMonitorPage() {
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [statusLoadingId, setStatusLoadingId] = useState<string | null>(null);
-  const [fkBlockedProduct, setFkBlockedProduct] = useState<ProductWithUmkm | null>(null);
+  const [fkBlockedProduct, setFkBlockedProduct] = useState<ProductWithPelakuUsaha | null>(null);
 
   const loadProducts = async () => {
     setLoading(true);
@@ -119,7 +119,7 @@ export default function AdminProductMonitorPage() {
     {
       key: "image",
       header: "Foto",
-      render: (r: ProductWithUmkm) => {
+      render: (r: ProductWithPelakuUsaha) => {
         const fallback = getProductFallbackImage(r.kategori_produk?.nama_kategori || r.nama_produk);
         return (
           <img
@@ -137,7 +137,7 @@ export default function AdminProductMonitorPage() {
     {
       key: "name",
       header: "Produk",
-      render: (r: ProductWithUmkm) => (
+      render: (r: ProductWithPelakuUsaha) => (
         <div>
           <span className="font-semibold text-[#1A1714] block">{r.nama_produk}</span>
           {r.product_variants?.length > 1 && (
@@ -147,25 +147,25 @@ export default function AdminProductMonitorPage() {
       ),
     },
     {
-      key: "umkm",
-      header: "UMKM",
-      render: (r: ProductWithUmkm) => (
+      key: "pelaku_usaha",
+      header: "Pelaku Usaha",
+      render: (r: ProductWithPelakuUsaha) => (
         <span className="text-[#C9A227] font-semibold text-[13px]">
-          {r.umkm?.nama_toko || "UMKM"}
+          {r.pelaku_usaha?.nama_toko || "Pelaku Usaha"}
         </span>
       ),
     },
     {
       key: "category",
       header: "Kategori",
-      render: (r: ProductWithUmkm) => (
+      render: (r: ProductWithPelakuUsaha) => (
         <span className="text-[13px] text-[#6B6B6B]">{r.kategori_produk?.nama_kategori || "-"}</span>
       ),
     },
     {
       key: "price",
       header: "Harga",
-      render: (r: ProductWithUmkm) => {
+      render: (r: ProductWithPelakuUsaha) => {
         const price = r.product_variants?.[0]?.harga ?? 0;
         return <span className="text-[13px] font-medium text-[#202020]">{formatRp(price)}</span>;
       },
@@ -173,7 +173,7 @@ export default function AdminProductMonitorPage() {
     {
       key: "stock",
       header: "Stok",
-      render: (r: ProductWithUmkm) => {
+      render: (r: ProductWithPelakuUsaha) => {
         const totalStock = r.product_variants?.reduce((sum, v) => sum + (v.stock_levels?.sisa_stok ?? 0), 0) ?? 0;
         return (
           <span className={totalStock === 0 ? "text-[#D9534F] font-bold text-[13px]" : "text-[13px] text-[#202020]"}>
@@ -185,12 +185,12 @@ export default function AdminProductMonitorPage() {
     {
       key: "status",
       header: "Status",
-      render: (r: ProductWithUmkm) => <StatusBadge status={r.status as "AKTIF" | "NONAKTIF"} type="verify" />,
+      render: (r: ProductWithPelakuUsaha) => <StatusBadge status={r.status as "AKTIF" | "NONAKTIF"} type="verify" />,
     },
     {
       key: "action",
       header: "Aksi",
-      render: (r: ProductWithUmkm) => (
+      render: (r: ProductWithPelakuUsaha) => (
         <div className="flex items-center gap-1.5">
           <Button
             size="sm"
@@ -238,7 +238,7 @@ export default function AdminProductMonitorPage() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <PanelHeader
           title="Monitoring Produk"
-          subtitle={`Semua produk UMKM di platform · ${products.length} produk terdaftar`}
+          subtitle={`Semua produk Pelaku Usaha di platform · ${products.length} produk terdaftar`}
           avatarLabel={profile?.nama?.[0]?.toUpperCase() || "A"}
           notifCount={0}
         />
@@ -272,7 +272,7 @@ export default function AdminProductMonitorPage() {
             {loading ? (
               <div className="py-16 text-center text-sm text-[#8A8780] flex flex-col items-center justify-center gap-3">
                 <div className="w-8 h-8 border-3 border-[#C9A227] border-t-transparent rounded-full animate-spin" />
-                <p>Memuat produk UMKM dari Supabase...</p>
+                <p>Memuat produk Pelaku Usaha dari Supabase...</p>
               </div>
             ) : (
               <Table columns={columns} data={filtered} emptyMessage="Tidak ada produk yang ditemukan." />

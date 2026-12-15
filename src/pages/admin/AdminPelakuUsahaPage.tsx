@@ -9,15 +9,15 @@ import {
   IconDashboard, IconAdmin, IconStore, IconShield, IconFolder,
   IconPackage, IconCreditCard, IconBarChart, IconLogout,
 } from "../../components/ui/Icons";
-import { umkmService, UmkmWithCategory } from "../../services/umkm.service";
-import type { UmkmStatus } from "../../types/database.types";
+import { pelakuUsahaService, PelakuUsahaWithCategory } from "../../services/pelakuUsaha.service";
+import type { PelakuUsahaStatus } from "../../types/database.types";
 import { useAuth } from "../../app/contexts/AuthContext";
 
 const sidebarItems = [
   { to: "/admin", label: "Dashboard", icon: <IconDashboard className="w-4 h-4" /> },
   { to: "/admin/admins", label: "Manajemen User", icon: <IconAdmin className="w-4 h-4" /> },
-  { to: "/admin/umkm", label: "UMKM", icon: <IconStore className="w-4 h-4" /> },
-  { to: "/admin/umkm/verify", label: "Verifikasi UMKM", icon: <IconShield className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha", label: "Pelaku Usaha", icon: <IconStore className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha/verify", label: "Verifikasi Pelaku Usaha", icon: <IconShield className="w-4 h-4" /> },
   { to: "/admin/categories", label: "Kategori", icon: <IconFolder className="w-4 h-4" /> },
   { to: "/admin/products", label: "Produk", icon: <IconPackage className="w-4 h-4" /> },
   { to: "/admin/transactions", label: "Transaksi", icon: <IconCreditCard className="w-4 h-4" /> },
@@ -33,47 +33,47 @@ const filters: Array<{ key: string; label: string }> = [
   { key: "SUSPENDED", label: "Dibekukan" },
 ];
 
-export default function AdminUMKMPage() {
+export default function AdminPelakuUsahaPage() {
   const { user } = useAuth();
   const [activeFilter, setActiveFilter] = useState<string>("ALL");
   const [search, setSearch] = useState("");
-  const [umkmList, setUmkmList] = useState<UmkmWithCategory[]>([]);
+  const [pelakuUsahaList, setPelakuUsahaList] = useState<PelakuUsahaWithCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const loadUmkm = async () => {
+  const loadPelakuUsaha = async () => {
     setLoading(true);
     setErrorMsg(null);
-    const { data, error } = await umkmService.getAllUmkm(activeFilter, search);
+    const { data, error } = await pelakuUsahaService.getAllPelakuUsaha(activeFilter, search);
     if (error) {
-      setErrorMsg("Gagal memuat data UMKM: " + error.message);
+      setErrorMsg("Gagal memuat data Pelaku Usaha: " + error.message);
     } else {
-      setUmkmList(data);
+      setPelakuUsahaList(data);
     }
     setLoading(false);
   };
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      loadUmkm();
+      loadPelakuUsaha();
     }, 300);
     return () => clearTimeout(timer);
   }, [activeFilter, search]);
 
-  const toggleSuspend = async (u: UmkmWithCategory) => {
+  const toggleSuspend = async (u: PelakuUsahaWithCategory) => {
     if (!user?.id) return;
-    const nextStatus: UmkmStatus = u.status_verifikasi === "SUSPENDED" ? "APPROVED" : "SUSPENDED";
+    const nextStatus: PelakuUsahaStatus = u.status_verifikasi === "SUSPENDED" ? "APPROVED" : "SUSPENDED";
     const confirmMsg = nextStatus === "SUSPENDED"
       ? `Bekukan sementara akun toko ${u.nama_toko}?`
       : `Aktifkan kembali akun toko ${u.nama_toko}?`;
 
     if (!window.confirm(confirmMsg)) return;
 
-    const { error } = await umkmService.verifyUmkm(u.id, nextStatus, user.id);
+    const { error } = await pelakuUsahaService.verifyPelakuUsaha(u.id, nextStatus, user.id);
     if (error) {
       alert("Gagal mengubah status toko: " + error.message);
     } else {
-      await loadUmkm();
+      await loadPelakuUsaha();
     }
   };
 
@@ -81,7 +81,7 @@ export default function AdminUMKMPage() {
     {
       key: "logo",
       header: "Logo",
-      render: (r: UmkmWithCategory) => (
+      render: (r: PelakuUsahaWithCategory) => (
         r.logo_url ? (
           <img src={r.logo_url} alt="" className="w-10 h-10 rounded-xl object-cover" />
         ) : (
@@ -94,19 +94,19 @@ export default function AdminUMKMPage() {
     {
       key: "nama_toko",
       header: "Nama Toko & Kode",
-      render: (r: UmkmWithCategory) => (
+      render: (r: PelakuUsahaWithCategory) => (
         <div>
           <span className="font-semibold text-[#202020] block">{r.nama_toko}</span>
-          <span className="text-[11px] font-mono text-[#D4AF37]">{r.kode_umkm}</span>
+          <span className="text-[11px] font-mono text-[#D4AF37]">{r.kode_pelaku_usaha}</span>
         </div>
       ),
     },
     {
-      key: "nama_umkm",
+      key: "nama_pelaku_usaha",
       header: "Pemilik",
-      render: (r: UmkmWithCategory) => (
+      render: (r: PelakuUsahaWithCategory) => (
         <div>
-          <span className="text-sm text-[#202020] block">{r.nama_umkm}</span>
+          <span className="text-sm text-[#202020] block">{r.nama_pelaku_usaha}</span>
           <span className="text-xs text-[#7C7770]">{r.no_hp}</span>
         </div>
       ),
@@ -114,21 +114,21 @@ export default function AdminUMKMPage() {
     {
       key: "kategori",
       header: "Kategori Usaha",
-      render: (r: UmkmWithCategory) => (
+      render: (r: PelakuUsahaWithCategory) => (
         <span className="text-xs font-medium text-[#4B5563]">
-          {r.kategori_umkm?.nama_kategori || "Umum"}
+          {r.kategori_pelaku_usaha?.nama_kategori || "Umum"}
         </span>
       ),
     },
     {
       key: "status",
       header: "Status Verifikasi",
-      render: (r: UmkmWithCategory) => <StatusBadge status={r.status_verifikasi} type="verify" />,
+      render: (r: PelakuUsahaWithCategory) => <StatusBadge status={r.status_verifikasi} type="verify" />,
     },
     {
       key: "created_at",
       header: "Tanggal Daftar",
-      render: (r: UmkmWithCategory) => (
+      render: (r: PelakuUsahaWithCategory) => (
         <span className="text-xs text-[#6B6B6B]">
           {new Date(r.created_at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}
         </span>
@@ -137,7 +137,7 @@ export default function AdminUMKMPage() {
     {
       key: "action",
       header: "Aksi",
-      render: (r: UmkmWithCategory) => (
+      render: (r: PelakuUsahaWithCategory) => (
         <div className="flex gap-1.5">
           {r.status_verifikasi === "APPROVED" && (
             <Button size="sm" variant="danger" onClick={() => toggleSuspend(r)}>
@@ -150,7 +150,7 @@ export default function AdminUMKMPage() {
             </Button>
           )}
           {r.status_verifikasi === "PENDING" && (
-            <a href="/admin/umkm/verify" className="px-2.5 py-1 text-xs bg-[#D4AF37] text-white rounded-lg font-medium hover:bg-[#B8860B] transition-colors">
+            <a href="/admin/pelaku-usaha/verify" className="px-2.5 py-1 text-xs bg-[#D4AF37] text-white rounded-lg font-medium hover:bg-[#B8860B] transition-colors">
               Review
             </a>
           )}
@@ -181,8 +181,8 @@ export default function AdminUMKMPage() {
 
       <div className="flex-1 flex flex-col overflow-hidden">
         <PanelHeader
-          title="Daftar UMKM Terdaftar"
-          subtitle={`${umkmList.length} total mitra UMKM di platform`}
+          title="Daftar Pelaku Usaha Terdaftar"
+          subtitle={`${pelakuUsahaList.length} total mitra Pelaku Usaha di platform`}
           avatarLabel={user?.name ? user.name.slice(0, 2).toUpperCase() : "AD"}
           notifCount={0}
         />
@@ -226,9 +226,9 @@ export default function AdminUMKMPage() {
           <div className="bg-white rounded-[18px] border border-[#E8E6E1] p-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
             <Table
               columns={columns}
-              data={umkmList}
+              data={pelakuUsahaList}
               loading={loading}
-              emptyMessage="Tidak ada data UMKM yang cocok dengan filter atau pencarian Anda."
+              emptyMessage="Tidak ada data Pelaku Usaha yang cocok dengan filter atau pencarian Anda."
             />
           </div>
         </main>

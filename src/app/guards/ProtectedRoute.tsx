@@ -39,8 +39,8 @@ export default function ProtectedRoute({ allowedRoles, children }: ProtectedRout
     if (currentRole === "ADMIN") {
       return <Navigate to="/admin" replace />;
     }
-    if (currentRole === "UMKM") {
-      return <Navigate to="/umkm/dashboard" replace />;
+    if (currentRole === "PELAKU_USAHA") {
+      return <Navigate to="/pelaku-usaha/dashboard" replace />;
     }
     // Default untuk CUSTOMER
     return <Navigate to="/" replace />;

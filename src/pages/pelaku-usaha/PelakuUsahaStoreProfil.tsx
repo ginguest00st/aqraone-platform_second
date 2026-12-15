@@ -1,19 +1,19 @@
 import { useState, useEffect } from "react";
 import Sidebar from "../../components/ui/Sidebar";
-import { UMKM_SIDEBAR_ITEMS as sidebarItems } from "./UMKMSidebarItems";
+import { PELAKU_USAHA_SIDEBAR_ITEMS as sidebarItems } from "./PelakuUsahaSidebarItems";
 import { Input, Select } from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
 import PanelHeader from "../../components/ui/PanelHeader";
 import { useAuth } from "../../app/contexts/AuthContext";
-import { umkmService, type UmkmWithCategory } from "../../services/umkm.service";
+import { pelakuUsahaService, type PelakuUsahaWithCategory } from "../../services/pelakuUsaha.service";
 import { categoryService } from "../../services/category.service";
-import type { KategoriUmkm } from "../../types/database.types";
+import type { KategoriPelakuUsaha } from "../../types/database.types";
 
-export default function UMKMStoreProfil() {
+export default function PelakuUsahaStoreProfil() {
   const { user, profile, logout } = useAuth();
 
-  const [umkm, setUmkm] = useState<UmkmWithCategory | null>(null);
-  const [categories, setCategories] = useState<KategoriUmkm[]>([]);
+  const [pelakuUsaha, setPelakuUsaha] = useState<PelakuUsahaWithCategory | null>(null);
+  const [categories, setCategories] = useState<KategoriPelakuUsaha[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [edit, setEdit] = useState(false);
@@ -21,11 +21,11 @@ export default function UMKMStoreProfil() {
 
   const [form, setForm] = useState({
     nama_toko: "",
-    nama_umkm: "",
+    nama_pelaku_usaha: "",
     no_hp: "",
     email: "",
     alamat: "",
-    kategori_umkm_id: "",
+    kategori_pelaku_usaha_id: "",
     deskripsi: "",
   });
 
@@ -33,25 +33,25 @@ export default function UMKMStoreProfil() {
     if (!user) return;
     setLoading(true);
     try {
-      // 1. Ambil data profil UMKM
-      const { data: uData, error: uErr } = await umkmService.getUmkmByUserId(user.id);
+      // 1. Ambil data profil Pelaku Usaha
+      const { data: uData, error: uErr } = await pelakuUsahaService.getPelakuUsahaByUserId(user.id);
       if (uErr) throw uErr;
 
       if (uData) {
-        setUmkm(uData);
+        setPelakuUsaha(uData);
         setForm({
           nama_toko: uData.nama_toko || "",
-          nama_umkm: uData.nama_umkm || "",
+          nama_pelaku_usaha: uData.nama_pelaku_usaha || "",
           no_hp: uData.no_hp || "",
           email: uData.email || "",
           alamat: uData.alamat || "",
-          kategori_umkm_id: uData.kategori_umkm_id || "",
+          kategori_pelaku_usaha_id: uData.kategori_pelaku_usaha_id || "",
           deskripsi: uData.deskripsi || "",
         });
       }
 
-      // 2. Ambil master kategori UMKM
-      const { data: cData } = await categoryService.getKategoriUmkm();
+      // 2. Ambil master kategori Pelaku Usaha
+      const { data: cData } = await categoryService.getKategoriPelakuUsaha();
       if (cData) setCategories(cData);
     } catch (err: unknown) {
       setFeedback({ type: "error", message: (err as Error).message || "Gagal memuat profil toko" });
@@ -68,18 +68,18 @@ export default function UMKMStoreProfil() {
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const handleSave = async () => {
-    if (!umkm) return;
+    if (!pelakuUsaha) return;
     setSaving(true);
     setFeedback(null);
 
     try {
-      const { data, error } = await umkmService.updateUmkm(umkm.id, {
+      const { data, error } = await pelakuUsahaService.updatePelakuUsaha(pelakuUsaha.id, {
         nama_toko: form.nama_toko.trim(),
-        nama_umkm: form.nama_umkm.trim(),
+        nama_pelaku_usaha: form.nama_pelaku_usaha.trim(),
         no_hp: form.no_hp.trim(),
         email: form.email.trim(),
         alamat: form.alamat.trim(),
-        kategori_umkm_id: form.kategori_umkm_id || null,
+        kategori_pelaku_usaha_id: form.kategori_pelaku_usaha_id || null,
         deskripsi: form.deskripsi.trim() || null,
       });
 
@@ -87,17 +87,20 @@ export default function UMKMStoreProfil() {
         throw error || new Error("Gagal memperbarui profil toko");
       }
 
-      const selectedCategory = categories.find((c) => c.id === form.kategori_umkm_id);
-      setUmkm((prev) =>
+      const selectedCategory = categories.find((c) => c.id === form.kategori_pelaku_usaha_id);
+      setPelakuUsaha((prev) =>
         prev
           ? {
               ...prev,
               ...data,
-              kategori_umkm: selectedCategory
-                ? { id: selectedCategory.id, nama_kategori: selectedCategory.nama_kategori }
-                : (form.kategori_umkm_id ? prev.kategori_umkm : null),
+              kategori_pelaku_usaha: selectedCategory
+                ? {
+                    nama_kategori: selectedCategory.nama_kategori,
+                    icon: selectedCategory.icon ?? null,
+                  }
+                : (form.kategori_pelaku_usaha_id ? prev.kategori_pelaku_usaha : null),
             }
-          : (data as unknown as UmkmWithCategory)
+          : (data as unknown as PelakuUsahaWithCategory)
       );
       setEdit(false);
       setFeedback({ type: "success", message: "Profil toko berhasil diperbarui di Supabase!" });
@@ -109,8 +112,8 @@ export default function UMKMStoreProfil() {
   };
 
   const getStatusBadge = () => {
-    if (!umkm) return null;
-    switch (umkm.status_verifikasi) {
+    if (!pelakuUsaha) return null;
+    switch (pelakuUsaha.status_verifikasi) {
       case "APPROVED":
         return <span className="text-xs bg-[#2E8B57] text-white px-2.5 py-0.5 rounded-full font-semibold">✓ Terverifikasi</span>;
       case "PENDING":
@@ -143,7 +146,7 @@ export default function UMKMStoreProfil() {
               <p className="font-bold text-[13px] text-white">
                 Aqra<span className="text-[#C9A227]">One</span>
               </p>
-              <p className="text-[10px] text-white/40 tracking-wide">UMKM Panel</p>
+              <p className="text-[10px] text-white/40 tracking-wide">Pelaku Usaha Panel</p>
             </div>
           </div>
         }
@@ -151,8 +154,8 @@ export default function UMKMStoreProfil() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <PanelHeader
           title="Profil Toko"
-          subtitle={`${umkm?.nama_toko || "Toko"} · Kelola informasi & identitas toko`}
-          avatarLabel={umkm?.nama_toko?.[0]?.toUpperCase() || profile?.nama?.[0]?.toUpperCase() || "U"}
+          subtitle={`${pelakuUsaha?.nama_toko || "Toko"} · Kelola informasi & identitas toko`}
+          avatarLabel={pelakuUsaha?.nama_toko?.[0]?.toUpperCase() || profile?.nama?.[0]?.toUpperCase() || "P"}
           avatarBg="bg-[#FDF6E3] border-2 border-[#C9A227]"
           avatarTextColor="text-[#C9A227]"
           notifCount={0}
@@ -175,12 +178,12 @@ export default function UMKMStoreProfil() {
           )}
 
           {/* Catatan Verifikasi Jika Ditolak Admin */}
-          {umkm?.catatan_verifikasi && (
+          {pelakuUsaha?.catatan_verifikasi && (
             <div className="bg-rose-50 border border-rose-200 rounded-[18px] p-4 text-rose-800 text-xs flex items-start gap-3">
               <span className="text-base">📝</span>
               <div>
                 <p className="font-bold text-rose-900">Catatan dari Admin Verifikator:</p>
-                <p className="mt-0.5 text-rose-700">{umkm.catatan_verifikasi}</p>
+                <p className="mt-0.5 text-rose-700">{pelakuUsaha.catatan_verifikasi}</p>
               </div>
             </div>
           )}
@@ -200,7 +203,7 @@ export default function UMKMStoreProfil() {
                     <div className="w-20 h-20 rounded-[18px] border-4 border-white shadow-lg overflow-hidden bg-white shrink-0 -mt-10 z-10">
                       <img
                         src={
-                          umkm?.logo_url ||
+                          pelakuUsaha?.logo_url ||
                           "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=120&h=120&fit=crop&auto=format"
                         }
                         alt=""
@@ -210,12 +213,12 @@ export default function UMKMStoreProfil() {
 
                     <div className="pt-2">
                       <div className="flex items-center gap-2.5 flex-wrap">
-                        <h2 className="text-xl font-bold text-[#1A1714]">{umkm?.nama_toko || "Toko Belum Dinamai"}</h2>
+                        <h2 className="text-xl font-bold text-[#1A1714]">{pelakuUsaha?.nama_toko || "Toko Belum Dinamai"}</h2>
                         {getStatusBadge()}
                       </div>
                       <p className="text-xs text-[#6B6B6B] mt-1">
-                        Kode: <span className="font-mono font-medium text-[#1A1714]">{umkm?.kode_umkm}</span> · Kategori:{" "}
-                        <span className="font-medium text-[#C9A227]">{umkm?.kategori_umkm?.nama_kategori || "Belum dipilih"}</span>
+                        Kode: <span className="font-mono font-medium text-[#1A1714]">{pelakuUsaha?.kode_pelaku_usaha}</span> · Kategori:{" "}
+                        <span className="font-medium text-[#C9A227]">{pelakuUsaha?.kategori_pelaku_usaha?.nama_kategori || "Belum dipilih"}</span>
                       </p>
                     </div>
                   </div>
@@ -260,8 +263,8 @@ export default function UMKMStoreProfil() {
                 />
                 <Input
                   label="Nama Pemilik / Badan Usaha"
-                  value={form.nama_umkm}
-                  onChange={update("nama_umkm")}
+                  value={form.nama_pelaku_usaha}
+                  onChange={update("nama_pelaku_usaha")}
                   disabled={!edit}
                   placeholder="Nama legal atau pemilik"
                 />
@@ -288,7 +291,7 @@ export default function UMKMStoreProfil() {
                   placeholder="Alamat operasional toko atau tempat produksi"
                 />
                 <Select
-                  label="Bidang Kategori UMKM"
+                  label="Bidang Kategori Pelaku Usaha"
                   options={
                     categories.length > 0
                       ? categories.map((c) => ({
@@ -297,8 +300,8 @@ export default function UMKMStoreProfil() {
                         }))
                       : [{ value: "", label: "Pilih Kategori" }]
                   }
-                  value={form.kategori_umkm_id}
-                  onChange={update("kategori_umkm_id")}
+                  value={form.kategori_pelaku_usaha_id}
+                  onChange={update("kategori_pelaku_usaha_id")}
                   disabled={!edit}
                 />
                 <Input

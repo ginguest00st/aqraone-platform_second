@@ -12,14 +12,14 @@ export const AVAILABLE_VOUCHERS: Record<string, Voucher> = {
   AQRAJUARA: {
     code: "AQRAJUARA",
     title: "Voucher Pengguna Baru 30%",
-    description: "Diskon 30% hingga Rp50.000 khusus produk UMKM Nusantara.",
+    description: "Diskon 30% hingga Rp50.000 khusus produk Pelaku Usaha Nusantara.",
     type: "percentage",
     value: 30,
     maxDiscount: 50000,
     minSpend: 0,
   },
-  BANGGAUMKM: {
-    code: "BANGGAUMKM",
+  BANGGAUSAHA: {
+    code: "BANGGAUSAHA",
     title: "Potongan Langsung Rp20.000",
     description: "Potongan Rp20.000 dengan minimum belanja Rp75.000.",
     type: "fixed",

@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router";
 import Navbar from "../../components/ui/Navbar";
 import ProductCard from "../../components/ui/ProductCard";
 import { Checkbox } from "../../components/ui/Input";
-import { productService, type ProductWithUmkm } from "../../services/product.service";
+import { productService, type ProductWithPelakuUsaha } from "../../services/product.service";
 import { categoryService } from "../../services/category.service";
 import { sanitizeProductImageUrl } from "../../lib/imageUtils";
 
@@ -19,7 +19,7 @@ export default function ProductSearchPage() {
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [terlaris, setTerlaris] = useState(false);
-  const [rawProducts, setRawProducts] = useState<ProductWithUmkm[]>([]);
+  const [rawProducts, setRawProducts] = useState<ProductWithPelakuUsaha[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -58,7 +58,7 @@ export default function ProductSearchPage() {
     return {
       id: p.id,
       name: p.nama_produk,
-      umkm: p.umkm?.nama_toko || "UMKM Mitra",
+      pelakuUsaha: p.pelaku_usaha?.nama_toko || "Pelaku Usaha Mitra",
       categoryName: p.kategori_produk?.nama_kategori || "",
       price: minP,
       rating: 4.8,

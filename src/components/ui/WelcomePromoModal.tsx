@@ -129,7 +129,7 @@ export default function WelcomePromoModal({
 
           {/* Heading */}
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight font-display">
-            Diskon <span className="text-[#EDD882]">30%</span> Belanja Produk UMKM Nusantara!
+            Diskon <span className="text-[#EDD882]">30%</span> Belanja Produk Pelaku Usaha Nusantara!
           </h2>
 
           <p className="text-[13px] text-white/70 mt-2.5 leading-relaxed">
@@ -186,7 +186,7 @@ export default function WelcomePromoModal({
             <div className="bg-white p-3 rounded-xl border border-[#E8E6E1] text-center shadow-xs">
               <span className="text-xl block mb-1">🚚</span>
               <p className="text-[11px] font-bold text-[#1A1714]">Gratis Ongkir</p>
-              <p className="text-[10px] text-[#7C7770]">Semua UMKM</p>
+              <p className="text-[10px] text-[#7C7770]">Semua Pelaku Usaha</p>
             </div>
             <div className="bg-white p-3 rounded-xl border border-[#E8E6E1] text-center shadow-xs">
               <span className="text-xl block mb-1">🛡️</span>

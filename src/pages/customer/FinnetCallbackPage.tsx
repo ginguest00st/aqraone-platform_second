@@ -12,19 +12,19 @@ export default function FinnetCallbackPage() {
     { label: "Proses Pembayaran", desc: `Menunggu pembayaran diselesaikan di ${order?.paymentMethod || "Finnet"}`, date: order ? `${order.date} · ${order.time}` : "15 Sep 2026 · 14:30:45", status: "done" as const },
     { label: "Konfirmasi Diterima", desc: "Notifikasi resmi dari gateway pembayaran telah diterima sistem", date: order ? `${order.date} · ${order.time}` : "15 Sep 2026 · 14:31:02", status: "done" as const },
     { label: "Pembayaran Terverifikasi", desc: "Dana pembayaran berhasil divalidasi lunas", date: order ? `${order.date} · ${order.time}` : "15 Sep 2026 · 14:31:03", status: "active" as const },
-    { label: "Pesanan Diteruskan ke Toko", desc: `Status pesanan otomatis diteruskan ke penjual ${order?.umkm || "UMKM"}`, date: "—", status: "pending" as const },
+    { label: "Pesanan Diteruskan ke Toko", desc: `Status pesanan otomatis diteruskan ke penjual ${order?.pelakuUsaha || "Pelaku Usaha"}`, date: "—", status: "pending" as const },
   ];
 
   const callbackData = [
     { label: "ID Transaksi", value: order?.id || "TRX-20260923-001" },
     { label: "Nomor Invoice", value: order?.invoiceNo || "INV/20260923/AQRA/001" },
-    { label: "Toko UMKM Tujuan", value: order?.umkm || "Batik Danar Solo" },
+    { label: "Toko Pelaku Usaha Tujuan", value: order?.pelakuUsaha || "Batik Danar Solo" },
     { label: "Nomor Referensi Gateway", value: order?.paymentRef || "FIN-20260923-9823741" },
     { label: "Metode Pembayaran", value: order?.paymentMethod || "Finnet Finpay" },
     { label: "Status Pembayaran", value: "LUNAS (PAID)" },
     { label: "Status Notifikasi", value: "BERHASIL DITERIMA" },
     { label: "Waktu Konfirmasi", value: order ? `${order.date} · ${order.time}` : "23 Sep 2026 · 14:31:02 WIB" },
-    { label: "Keterangan Respons", value: "00 - Transaksi Berhasil & Diteruskan ke UMKM" },
+    { label: "Keterangan Respons", value: "00 - Transaksi Berhasil & Diteruskan ke Pelaku Usaha" },
   ];
 
   return (
@@ -64,7 +64,7 @@ export default function FinnetCallbackPage() {
             <div className="mt-5 p-4 bg-[#FFF5D6] rounded-xl border border-[#F4D77D]">
               <p className="text-xs font-semibold text-[#B8860B] mb-1">💡 Otomatisasi Sistem</p>
               <p className="text-xs text-[#B8860B]">
-                Pesanan telah otomatis diteruskan ke dashboard toko <strong>{order?.umkm || "UMKM"}</strong>. Penjual dapat langsung memverifikasi dan menyiapkan pesanan Anda.
+                Pesanan telah otomatis diteruskan ke dashboard toko <strong>{order?.pelakuUsaha || "Pelaku Usaha"}</strong>. Penjual dapat langsung memverifikasi dan menyiapkan pesanan Anda.
               </p>
             </div>
           </div>

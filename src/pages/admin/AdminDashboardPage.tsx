@@ -10,16 +10,16 @@ import {
   IconBell, IconSearch, IconCheck, IconArrowRight,
 } from "../../components/ui/Icons";
 import { useAuth } from "../../app/contexts/AuthContext";
-import { umkmService, type UmkmWithCategory } from "../../services/umkm.service";
-import { productService, type ProductWithUmkm } from "../../services/product.service";
+import { pelakuUsahaService, type PelakuUsahaWithCategory } from "../../services/pelakuUsaha.service";
+import { productService, type ProductWithPelakuUsaha } from "../../services/product.service";
 import { userService } from "../../services/user.service";
 import { supabase } from "../../lib/supabase";
 
 const sidebarItems = [
   { to: "/admin", label: "Dashboard", icon: <IconDashboard className="w-4 h-4" /> },
   { to: "/admin/admins", label: "Manajemen User", icon: <IconAdmin className="w-4 h-4" /> },
-  { to: "/admin/umkm", label: "UMKM", icon: <IconStore className="w-4 h-4" /> },
-  { to: "/admin/umkm/verify", label: "Verifikasi UMKM", icon: <IconShield className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha", label: "Pelaku Usaha", icon: <IconStore className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha/verify", label: "Verifikasi Pelaku Usaha", icon: <IconShield className="w-4 h-4" /> },
   { to: "/admin/categories", label: "Kategori", icon: <IconFolder className="w-4 h-4" /> },
   { to: "/admin/products", label: "Produk", icon: <IconPackage className="w-4 h-4" /> },
   { to: "/admin/transactions", label: "Transaksi", icon: <IconCreditCard className="w-4 h-4" /> },
@@ -37,7 +37,7 @@ const monthlyTransactions = [
   { month: "Sep", count: 2450, revenue: 88000000 },
 ];
 
-const umkmGrowth = [
+const pelakuUsahaGrowth = [
   { month: "Apr", count: 10 },
   { month: "Mei", count: 18 },
   { month: "Jun", count: 25 },
@@ -71,9 +71,9 @@ const tooltipStyle = {
 
 export default function AdminDashboardPage() {
   const { profile, logout } = useAuth();
-  const [allUmkm, setAllUmkm] = useState<UmkmWithCategory[]>([]);
-  const [allProducts, setAllProducts] = useState<ProductWithUmkm[]>([]);
-  const [pendingList, setPendingList] = useState<UmkmWithCategory[]>([]);
+  const [allPelakuUsaha, setAllPelakuUsaha] = useState<PelakuUsahaWithCategory[]>([]);
+  const [allProducts, setAllProducts] = useState<ProductWithPelakuUsaha[]>([]);
+  const [pendingList, setPendingList] = useState<PelakuUsahaWithCategory[]>([]);
   const [totalCustomer, setTotalCustomer] = useState(0);
   const [totalTransactions, setTotalTransactions] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -81,15 +81,15 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     async function loadAdminData() {
       try {
-        const [umkmRes, prodRes, pendingRes, statsRes, ordRes] = await Promise.all([
-          umkmService.getAllUmkm(),
+        const [pelakuUsahaRes, prodRes, pendingRes, statsRes, ordRes] = await Promise.all([
+          pelakuUsahaService.getAllPelakuUsaha(),
           productService.getAllProducts(),
-          umkmService.getPendingUmkm(),
+          pelakuUsahaService.getPendingPelakuUsaha(),
           userService.getUserStats(),
           supabase.from("orders").select("*", { count: "exact", head: true }),
         ]);
 
-        if (umkmRes.data) setAllUmkm(umkmRes.data);
+        if (pelakuUsahaRes.data) setAllPelakuUsaha(pelakuUsahaRes.data);
         if (prodRes.data) setAllProducts(prodRes.data);
         if (pendingRes.data) setPendingList(pendingRes.data);
         if (statsRes.data) setTotalCustomer(statsRes.data.customer);
@@ -105,8 +105,8 @@ export default function AdminDashboardPage() {
     loadAdminData();
   }, []);
 
-  const totalUmkm = allUmkm.length;
-  const approvedUmkm = allUmkm.filter((u) => u.status_verifikasi === "APPROVED").length;
+  const totalPelakuUsaha = allPelakuUsaha.length;
+  const approvedPelakuUsaha = allPelakuUsaha.filter((u) => u.status_verifikasi === "APPROVED").length;
   const pendingCount = pendingList.length;
   const totalProducts = allProducts.length;
 
@@ -182,16 +182,16 @@ export default function AdminDashboardPage() {
                 Selamat Datang, {profile?.nama || "Admin Aqrapana"} 👋
               </h2>
               <p className="text-[14px] text-white/70 max-w-lg">
-                Berikut adalah ringkasan ekosistem marketplace AqraOne yang terhubung langsung ke Supabase. Pantau verifikasi toko UMKM, kelola master kategori, dan awasi produk.
+                Berikut adalah ringkasan ekosistem marketplace AqraOne yang terhubung langsung ke Supabase. Pantau verifikasi toko Pelaku Usaha, kelola master kategori, dan awasi produk.
               </p>
             </div>
           </div>
 
           {/* Stat Cards */}
           <div data-figma-layer="StatGrid" className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
-            <StatCard label="Total UMKM" value={loading ? "..." : String(totalUmkm)} icon="🏪" accent />
+            <StatCard label="Total Pelaku Usaha" value={loading ? "..." : String(totalPelakuUsaha)} icon="🏪" accent />
             <StatCard label="Total Customer" value={loading ? "..." : String(totalCustomer)} icon="👥" iconBg="bg-blue-50" />
-            <StatCard label="UMKM Aktif" value={loading ? "..." : String(approvedUmkm)} icon="✅" iconBg="bg-emerald-50" />
+            <StatCard label="Pelaku Usaha Aktif" value={loading ? "..." : String(approvedPelakuUsaha)} icon="✅" iconBg="bg-emerald-50" />
             <StatCard label="Menunggu Verif" value={loading ? "..." : String(pendingCount)} icon="⏳" iconBg="bg-amber-50" />
             <StatCard label="Total Produk" value={loading ? "..." : String(totalProducts)} icon="📦" />
             <StatCard label="Total Transaksi" value={loading ? "..." : String(totalTransactions)} icon="💳" />
@@ -201,12 +201,12 @@ export default function AdminDashboardPage() {
           <div data-figma-layer="PendingVerifications" className="bg-white rounded-[18px] border border-[#E8E6E1] p-5" style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
             <div className="flex items-center justify-between mb-5">
               <div>
-                <h3 className="font-semibold text-[14px] text-[#1A1714]">UMKM Menunggu Verifikasi</h3>
+                <h3 className="font-semibold text-[14px] text-[#1A1714]">Pelaku Usaha Menunggu Verifikasi</h3>
                 <p className="text-[11px] text-[#ABA9A4]">
                   {pendingCount === 0 ? "Tidak ada permohonan tertunda" : `${pendingCount} permohonan baru butuh review`}
                 </p>
               </div>
-              <Link to="/admin/umkm/verify" className="text-[12px] text-[#C9A227] font-semibold hover:underline flex items-center gap-1">
+              <Link to="/admin/pelaku-usaha/verify" className="text-[12px] text-[#C9A227] font-semibold hover:underline flex items-center gap-1">
                 Buka Panel Verifikasi <IconArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -216,13 +216,13 @@ export default function AdminDashboardPage() {
                 {pendingList.slice(0, 3).map((u) => (
                   <div key={u.id} data-figma-layer="VerifCard" className="flex items-center gap-3 p-4 bg-[#FAFAF8] border border-[#E8E6E1] rounded-[14px] hover:border-[#C9A227] hover:bg-[#FDF6E3] transition-all group">
                     <div className="w-10 h-10 bg-[#1A1714] rounded-[12px] flex items-center justify-center text-white font-bold text-[11px] shrink-0 group-hover:bg-[#C9A227] transition-colors">
-                      {u.nama_toko?.[0]?.toUpperCase() || "U"}
+                      {u.nama_toko?.[0]?.toUpperCase() || "P"}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-[13px] font-semibold text-[#1A1714] truncate">{u.nama_toko}</p>
-                      <p className="text-[11px] text-[#ABA9A4] truncate">{u.kategori_umkm?.nama_kategori || "Umum"} · {new Date(u.created_at).toLocaleDateString("id-ID")}</p>
+                      <p className="text-[11px] text-[#ABA9A4] truncate">{u.kategori_pelaku_usaha?.nama_kategori || "Umum"} · {new Date(u.created_at).toLocaleDateString("id-ID")}</p>
                     </div>
-                    <Link to="/admin/umkm/verify" className="w-7 h-7 rounded-[8px] bg-[#FDF6E3] border border-[#EDD882] flex items-center justify-center text-[#C9A227] hover:bg-[#C9A227] hover:text-white hover:border-[#C9A227] transition-all shrink-0">
+                    <Link to="/admin/pelaku-usaha/verify" className="w-7 h-7 rounded-[8px] bg-[#FDF6E3] border border-[#EDD882] flex items-center justify-center text-[#C9A227] hover:bg-[#C9A227] hover:text-white hover:border-[#C9A227] transition-all shrink-0">
                       <IconCheck className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -230,7 +230,7 @@ export default function AdminDashboardPage() {
               </div>
             ) : (
               <div className="py-6 text-center text-xs text-[#8A8780] bg-[#FAFAF8] rounded-xl border border-dashed border-[#E8E6E1]">
-                Semua pendaftaran UMKM telah diproses. Tidak ada permohonan yang menunggu persetujuan.
+                Semua pendaftaran Pelaku Usaha telah diproses. Tidak ada permohonan yang menunggu persetujuan.
               </div>
             )}
           </div>
@@ -282,20 +282,20 @@ export default function AdminDashboardPage() {
 
           {/* Charts row 2 */}
           <div className="grid md:grid-cols-2 gap-4">
-            <div data-figma-layer="ChartUMKMGrowth" className="bg-white rounded-[18px] border border-[#E8E6E1] p-5" style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
+            <div data-figma-layer="ChartPelakuUsahaGrowth" className="bg-white rounded-[18px] border border-[#E8E6E1] p-5" style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
               <div className="flex items-center justify-between mb-5">
                 <div>
-                  <h3 className="font-semibold text-[14px] text-[#1A1714]">Pertumbuhan UMKM</h3>
+                  <h3 className="font-semibold text-[14px] text-[#1A1714]">Pertumbuhan Pelaku Usaha</h3>
                   <p className="text-[11px] text-[#ABA9A4]">Tren Pendaftaran Mitra</p>
                 </div>
               </div>
               <ResponsiveContainer width="100%" height={170}>
-                <LineChart data={umkmGrowth}>
+                <LineChart data={pelakuUsahaGrowth}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#F0EEE9" vertical={false} />
                   <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#ABA9A4" }} axisLine={false} tickLine={false} />
                   <YAxis domain={[0, 60]} tick={{ fontSize: 11, fill: "#ABA9A4" }} axisLine={false} tickLine={false} />
                   <Tooltip contentStyle={tooltipStyle} />
-                  <Line type="monotone" dataKey="count" stroke="#C9A227" strokeWidth={2.5} dot={{ fill: "#C9A227", r: 4, strokeWidth: 0 }} activeDot={{ r: 6 }} name="Mitra UMKM" />
+                  <Line type="monotone" dataKey="count" stroke="#C9A227" strokeWidth={2.5} dot={{ fill: "#C9A227", r: 4, strokeWidth: 0 }} activeDot={{ r: 6 }} name="Mitra Pelaku Usaha" />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -303,7 +303,7 @@ export default function AdminDashboardPage() {
             <div data-figma-layer="ChartTopProducts" className="bg-white rounded-[18px] border border-[#E8E6E1] p-5" style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
               <div className="mb-5">
                 <h3 className="font-semibold text-[14px] text-[#1A1714]">Kategori Terpopuler</h3>
-                <p className="text-[11px] text-[#ABA9A4]">Berdasarkan sebaran produk UMKM</p>
+                <p className="text-[11px] text-[#ABA9A4]">Berdasarkan sebaran produk Pelaku Usaha</p>
               </div>
               <div className="flex items-center gap-6">
                 <ResponsiveContainer width={150} height={150}>

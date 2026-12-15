@@ -17,7 +17,7 @@ export default function NotFoundPage() {
           Halaman Utama
         </Link>
       </div>
-      <div className="mt-16 text-xs text-[#6B6B6B]">AqraOne © 2026 — Platform UMKM Premium Indonesia</div>
+      <div className="mt-16 text-xs text-[#6B6B6B]">AqraOne © 2026 — Platform Pelaku Usaha Premium Indonesia</div>
     </div>
   );
 }

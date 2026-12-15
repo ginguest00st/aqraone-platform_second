@@ -230,10 +230,10 @@ export default function CustomerProfilePage() {
                         />
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-[#202020] truncate">
-                            {ord.items[0]?.name || "Produk UMKM"}
+                            {ord.items[0]?.name || "Produk Pelaku Usaha"}
                             {ord.items.length > 1 && ` +${ord.items.length - 1} lainnya`}
                           </p>
-                          <p className="text-[11px] text-[#8A8780]">{ord.id} · {ord.umkm}</p>
+                          <p className="text-[11px] text-[#8A8780]">{ord.id} · {ord.pelakuUsaha}</p>
                         </div>
                       </div>
                       <div className="text-right shrink-0">

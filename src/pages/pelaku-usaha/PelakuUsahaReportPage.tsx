@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import Sidebar from "../../components/ui/Sidebar";
-import { UMKM_SIDEBAR_ITEMS as sidebarItems } from "./UMKMSidebarItems";
+import { PELAKU_USAHA_SIDEBAR_ITEMS as sidebarItems } from "./PelakuUsahaSidebarItems";
 import StatCard from "../../components/ui/StatCard";
 import Button from "../../components/ui/Button";
 import PanelHeader from "../../components/ui/PanelHeader";
@@ -30,7 +30,7 @@ const topProducts = [
 
 function formatRp(n: number) { return "Rp" + n.toLocaleString("id-ID"); }
 
-export default function UMKMReportPage() {
+export default function PelakuUsahaReportPage() {
   return (
     <div className="flex h-screen bg-[#FAFAF8] overflow-hidden">
       <Sidebar items={sidebarItems} logo={
@@ -43,7 +43,7 @@ export default function UMKMReportPage() {
           </div>
           <div>
             <p className="font-bold text-[13px] text-white">Aqra<span className="text-[#C9A227]">One</span></p>
-            <p className="text-[10px] text-white/40 tracking-wide">UMKM Panel</p>
+            <p className="text-[10px] text-white/40 tracking-wide">Pelaku Usaha Panel</p>
           </div>
         </div>
       } />

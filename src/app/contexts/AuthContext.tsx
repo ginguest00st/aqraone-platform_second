@@ -11,11 +11,13 @@ export interface User {
   profile?: Profile | null;
 }
 
+export type PublicRegisterRole = "CUSTOMER" | "PELAKU_USAHA";
+
 export interface RegisterParams {
   email: string;
   password: string;
   nama: string;
-  role: UserRole;
+  role: PublicRegisterRole;
   no_hp?: string;
 }
 
@@ -49,12 +51,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const profileData = data as unknown as Profile | null;
 
       if (error || !profileData) {
-        // Fallback dari user_metadata jika row profiles belum siap
-        const fallbackRole = (userMeta?.role as UserRole) || "CUSTOMER";
-        let fallbackName = (userMeta?.nama as string) || (userMeta?.name as string) || userEmail?.split("@")[0] || "Pengguna";
-        if (fallbackRole === "ADMIN" || fallbackName === "Super Admin" || userEmail === "admin@aqraone.com") {
-          fallbackName = "Admin Aqrapana";
-        }
+        // Fallback dari user_metadata jika row profiles belum siap (batasi hanya CUSTOMER/PELAKU_USAHA)
+        const rawMetaRole = typeof userMeta?.role === "string" ? userMeta.role.toUpperCase() : "CUSTOMER";
+        const fallbackRole: PublicRegisterRole = rawMetaRole === "PELAKU_USAHA" ? "PELAKU_USAHA" : "CUSTOMER";
+        const fallbackName = (userMeta?.nama as string) || (userMeta?.name as string) || userEmail?.split("@")[0] || "Pengguna";
         
         const fallbackUser: User = {
           id: userId,
@@ -155,13 +155,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         cleanPassword = "admin123";
       }
     } else if (
-      cleanEmail === "umkm" ||
+      cleanEmail === "pelaku_usaha" ||
+      cleanEmail === "pelakuusaha" ||
+      cleanEmail === "usaha" ||
       cleanEmail === "batik" ||
       cleanEmail === "danar" ||
       cleanEmail === "mulyadi"
     ) {
       cleanEmail = "batik.danar@aqraone.id";
-      if (!cleanPassword || cleanPassword === "umkm") {
+      if (!cleanPassword || cleanPassword === "pelaku_usaha" || cleanPassword === "usaha") {
         cleanPassword = "password123";
       }
     } else if (
@@ -219,8 +221,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  // Fungsi Register Supabase Auth
+  // Fungsi Register Supabase Auth (publik hanya diizinkan CUSTOMER atau PELAKU_USAHA)
   const register = async ({ email, password, nama, role, no_hp }: RegisterParams) => {
+    const normalizedRole = typeof role === "string" ? role.toUpperCase() : "";
+    if (normalizedRole !== "CUSTOMER" && normalizedRole !== "PELAKU_USAHA") {
+      return { error: new Error("Pendaftaran publik hanya diizinkan untuk role CUSTOMER atau PELAKU_USAHA.") };
+    }
+    const safeRole: PublicRegisterRole = normalizedRole;
+
     try {
       const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
@@ -229,7 +237,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           data: {
             nama,
             name: nama,
-            role,
+            role: safeRole,
             no_hp: no_hp || null,
           },
         },
@@ -240,7 +248,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       if (data.user) {
-        await fetchProfile(data.user.id, data.user.email, { nama, role, no_hp });
+        await fetchProfile(data.user.id, data.user.email, { nama, role: safeRole, no_hp });
       }
 
       return { error: null };

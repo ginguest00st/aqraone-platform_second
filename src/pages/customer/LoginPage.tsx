@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { IconCheck } from "../../components/ui/Icons";
 import { useAuth } from "../../app/contexts/AuthContext";
 
-type Role = "customer" | "umkm" | "admin";
+type Role = "customer" | "pelaku_usaha" | "admin";
 
 const roleConfig: Record<
   Role,
@@ -17,13 +17,13 @@ const roleConfig: Record<
     pass: "password",
     title: "Customer / Pembeli",
   },
-  umkm: {
-    label: "UMKM",
-    redirect: "/umkm/dashboard",
-    hint: "Masukkan email Akun UMKM...",
+  pelaku_usaha: {
+    label: "Pelaku Usaha",
+    redirect: "/pelaku-usaha/dashboard",
+    hint: "Masukkan email Akun Pelaku Usaha...",
     email: "batik.danar@aqraone.id",
     pass: "password123",
-    title: "Mitra Toko UMKM (Batik Danar)",
+    title: "Mitra Toko Pelaku Usaha (Batik Danar)",
   },
   admin: {
     label: "Admin",
@@ -80,8 +80,8 @@ export default function LoginPage() {
 
       if (actualRole === "ADMIN" || role === "admin" || email.toLowerCase().includes("admin")) {
         navigate("/admin");
-      } else if (actualRole === "UMKM" || role === "umkm") {
-        navigate("/umkm/dashboard");
+      } else if (actualRole === "PELAKU_USAHA" || role === "pelaku_usaha") {
+        navigate("/pelaku-usaha/dashboard");
       } else {
         navigate("/");
       }
@@ -137,7 +137,7 @@ export default function LoginPage() {
           <div className="mb-6 p-3.5 bg-gradient-to-r from-amber-50 to-orange-50/50 border border-amber-200/80 rounded-xl text-xs text-amber-950 flex items-center justify-between gap-3 shadow-xs">
             <div>
               <div className="font-semibold flex items-center gap-1.5">
-                <span>{role === "admin" ? "👑 Akun Admin Aqrapana" : role === "umkm" ? "🏪 Akun Mitra UMKM" : "🛍️ Akun Customer"}</span>
+                <span>{role === "admin" ? "👑 Akun Admin Aqrapana" : role === "pelaku_usaha" ? "🏪 Akun Mitra Pelaku Usaha" : "🛍️ Akun Customer"}</span>
                 <span className="text-[10px] bg-amber-200/70 text-amber-900 font-bold px-1.5 py-0.5 rounded">Tersedia</span>
               </div>
               <p className="text-[12px] text-amber-800 font-mono mt-0.5">
@@ -246,11 +246,11 @@ export default function LoginPage() {
             </p>
           )}
 
-          {role === "umkm" && (
+          {role === "pelaku_usaha" && (
             <p className="text-center text-[13.5px] text-[#6B7280] mt-6">
-              Belum daftar UMKM?{" "}
-              <Link to="/register/umkm" className="text-[#C9A227] font-semibold hover:text-[#A07C10] transition-colors">
-                Daftar UMKM
+              Belum daftar Pelaku Usaha?{" "}
+              <Link to="/register/pelaku-usaha" className="text-[#C9A227] font-semibold hover:text-[#A07C10] transition-colors">
+                Daftar Pelaku Usaha
               </Link>
             </p>
           )}
@@ -292,7 +292,7 @@ export default function LoginPage() {
         {/* Background photo - Using craftsman image */}
         <img
           src="https://images.unsplash.com/photo-1604973104381-870c92f10343?q=80&w=1200&auto=format&fit=crop"
-          alt="Mendukung UMKM Lokal"
+          alt="Mendukung Pelaku Usaha Lokal"
           className="absolute inset-0 w-full h-full object-cover grayscale opacity-80"
         />
         {/* Gradient overlay for readability - Dark to subtle gold top corner */}
@@ -302,7 +302,7 @@ export default function LoginPage() {
         <div className="absolute inset-0 flex flex-col justify-end p-16">
           <div className="max-w-md">
             <h2 className="text-[36px] font-bold text-white leading-[1.2] mb-5 font-display">
-              Mendukung UMKM Lokal Bersama <span className="text-[#C9A227]">AqraOne</span>.
+              Mendukung Pelaku Usaha Lokal Bersama <span className="text-[#C9A227]">AqraOne</span>.
             </h2>
             <p className="text-[15px] text-white/80 leading-relaxed mb-8">
               Lebih dari 48.000 produk unggulan dari seluruh Indonesia siap Anda jelajahi. Mulai perjalanan belanja Anda hari ini.

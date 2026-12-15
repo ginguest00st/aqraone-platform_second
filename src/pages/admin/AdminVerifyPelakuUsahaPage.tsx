@@ -8,14 +8,14 @@ import {
   IconPackage, IconCreditCard, IconBarChart, IconLogout,
 } from "../../components/ui/Icons";
 import PanelHeader from "../../components/ui/PanelHeader";
-import { umkmService, UmkmWithCategory } from "../../services/umkm.service";
+import { pelakuUsahaService, PelakuUsahaWithCategory } from "../../services/pelakuUsaha.service";
 import { useAuth } from "../../app/contexts/AuthContext";
 
 const sidebarItems = [
   { to: "/admin", label: "Dashboard", icon: <IconDashboard className="w-4 h-4" /> },
   { to: "/admin/admins", label: "Manajemen User", icon: <IconAdmin className="w-4 h-4" /> },
-  { to: "/admin/umkm", label: "UMKM", icon: <IconStore className="w-4 h-4" /> },
-  { to: "/admin/umkm/verify", label: "Verifikasi UMKM", icon: <IconShield className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha", label: "Pelaku Usaha", icon: <IconStore className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha/verify", label: "Verifikasi Pelaku Usaha", icon: <IconShield className="w-4 h-4" /> },
   { to: "/admin/categories", label: "Kategori", icon: <IconFolder className="w-4 h-4" /> },
   { to: "/admin/products", label: "Produk", icon: <IconPackage className="w-4 h-4" /> },
   { to: "/admin/transactions", label: "Transaksi", icon: <IconCreditCard className="w-4 h-4" /> },
@@ -23,9 +23,9 @@ const sidebarItems = [
   { to: "/login", label: "Keluar", icon: <IconLogout className="w-4 h-4" /> },
 ];
 
-export default function AdminVerifyUMKMPage() {
+export default function AdminVerifyPelakuUsahaPage() {
   const { user } = useAuth();
-  const [pendingList, setPendingList] = useState<UmkmWithCategory[]>([]);
+  const [pendingList, setPendingList] = useState<PelakuUsahaWithCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
@@ -37,9 +37,9 @@ export default function AdminVerifyUMKMPage() {
   const loadPending = async () => {
     setLoading(true);
     setErrorMsg(null);
-    const { data, error } = await umkmService.getPendingUmkm();
+    const { data, error } = await pelakuUsahaService.getPendingPelakuUsaha();
     if (error) {
-      setErrorMsg("Gagal memuat data verifikasi UMKM: " + error.message);
+      setErrorMsg("Gagal memuat data verifikasi Pelaku Usaha: " + error.message);
     } else {
       setPendingList(data);
     }
@@ -50,14 +50,14 @@ export default function AdminVerifyUMKMPage() {
     loadPending();
   }, []);
 
-  const handleApprove = async (umkmId: string) => {
+  const handleApprove = async (pelakuUsahaId: string) => {
     if (!user?.id) return;
-    setActionLoadingId(umkmId);
-    const { error } = await umkmService.verifyUmkm(umkmId, "APPROVED", user.id);
+    setActionLoadingId(pelakuUsahaId);
+    const { error } = await pelakuUsahaService.verifyPelakuUsaha(pelakuUsahaId, "APPROVED", user.id);
     if (error) {
-      alert("Gagal menyetujui UMKM: " + error.message);
+      alert("Gagal menyetujui Pelaku Usaha: " + error.message);
     } else {
-      setPendingList(prev => prev.filter(u => u.id !== umkmId));
+      setPendingList(prev => prev.filter(u => u.id !== pelakuUsahaId));
     }
     setActionLoadingId(null);
   };
@@ -70,9 +70,9 @@ export default function AdminVerifyUMKMPage() {
     }
 
     setActionLoadingId(rejectId);
-    const { error } = await umkmService.verifyUmkm(rejectId, "REJECTED", user.id, rejectReason.trim());
+    const { error } = await pelakuUsahaService.verifyPelakuUsaha(rejectId, "REJECTED", user.id, rejectReason.trim());
     if (error) {
-      alert("Gagal menolak UMKM: " + error.message);
+      alert("Gagal menolak Pelaku Usaha: " + error.message);
     } else {
       setPendingList(prev => prev.filter(u => u.id !== rejectId));
       setRejectId(null);
@@ -103,8 +103,8 @@ export default function AdminVerifyUMKMPage() {
 
       <div className="flex-1 flex flex-col overflow-hidden">
         <PanelHeader
-          title="Verifikasi UMKM"
-          subtitle={`${pendingList.length} UMKM menunggu verifikasi pendaftaran`}
+          title="Verifikasi Pelaku Usaha"
+          subtitle={`${pendingList.length} Pelaku Usaha menunggu verifikasi pendaftaran`}
           avatarLabel={user?.name ? user.name.slice(0, 2).toUpperCase() : "AD"}
           notifCount={pendingList.length}
         />
@@ -120,12 +120,12 @@ export default function AdminVerifyUMKMPage() {
           {loading ? (
             <div className="flex flex-col items-center justify-center h-64 text-[#6B6B6B]">
               <div className="w-8 h-8 border-2 border-[#D4AF37] border-t-transparent rounded-full animate-spin mb-3" />
-              <p className="text-sm">Memuat data pendaftaran UMKM dari database...</p>
+              <p className="text-sm">Memuat data pendaftaran Pelaku Usaha dari database...</p>
             </div>
           ) : pendingList.length === 0 ? (
             <div className="bg-white rounded-2xl border border-[#E8E6E1] p-12 text-center max-w-lg mx-auto mt-10">
               <div className="text-5xl mb-4">🎉</div>
-              <h3 className="text-lg font-bold text-[#1A1714] mb-1">Semua UMKM Sudah Diverifikasi</h3>
+              <h3 className="text-lg font-bold text-[#1A1714] mb-1">Semua Pelaku Usaha Sudah Diverifikasi</h3>
               <p className="text-sm text-[#7C7770]">Tidak ada pengajuan toko baru yang berstatus PENDING saat ini.</p>
             </div>
           ) : (
@@ -143,9 +143,9 @@ export default function AdminVerifyUMKMPage() {
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
-                        <span className="text-[11px] font-mono text-[#D4AF37] uppercase tracking-wider">{u.kode_umkm}</span>
+                        <span className="text-[11px] font-mono text-[#D4AF37] uppercase tracking-wider">{u.kode_pelaku_usaha}</span>
                         <h3 className="font-bold text-[#1A1714] text-base truncate">{u.nama_toko}</h3>
-                        <p className="text-xs text-[#7C7770]">Pemilik: <span className="font-medium text-[#202020]">{u.nama_umkm}</span></p>
+                        <p className="text-xs text-[#7C7770]">Pemilik: <span className="font-medium text-[#202020]">{u.nama_pelaku_usaha}</span></p>
                       </div>
                     </div>
 
@@ -154,7 +154,7 @@ export default function AdminVerifyUMKMPage() {
                       <div className="flex justify-between">
                         <span className="text-[#6B6B6B]">Kategori Usaha:</span>
                         <span className="font-medium text-[#202020]">
-                          {u.kategori_umkm?.nama_kategori || "Umum"}
+                          {u.kategori_pelaku_usaha?.nama_kategori || "Umum"}
                         </span>
                       </div>
                       <div className="flex justify-between">
@@ -210,7 +210,7 @@ export default function AdminVerifyUMKMPage() {
       <Modal
         open={!!rejectId}
         onClose={() => setRejectId(null)}
-        title="Tolak Verifikasi UMKM"
+        title="Tolak Verifikasi Pelaku Usaha"
         footer={
           <>
             <Button variant="secondary" size="sm" onClick={() => setRejectId(null)}>
@@ -229,7 +229,7 @@ export default function AdminVerifyUMKMPage() {
       >
         <div className="space-y-3">
           <p className="text-xs text-[#6B6B6B]">
-            Tuliskan alasan penolakan verifikasi agar pemilik UMKM dapat memperbaiki data atau dokumen usahanya:
+            Tuliskan alasan penolakan verifikasi agar pemilik Pelaku Usaha dapat memperbaiki data atau dokumen usahanya:
           </p>
           <Input
             label="Alasan Penolakan"

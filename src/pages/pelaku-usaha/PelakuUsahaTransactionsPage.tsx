@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import Sidebar from "../../components/ui/Sidebar";
-import { UMKM_SIDEBAR_ITEMS as sidebarItems } from "./UMKMSidebarItems";
+import { PELAKU_USAHA_SIDEBAR_ITEMS as sidebarItems } from "./PelakuUsahaSidebarItems";
 import { StatusBadge } from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import PanelHeader from "../../components/ui/PanelHeader";
 import { orderService, Order, OrdStatus } from "../../services/order.service";
 
-const umkmLogo = (
+const pelakuUsahaLogo = (
   <div className="flex items-center gap-2.5">
     <div className="w-8 h-8 bg-[#C9A227] rounded-[9px] flex items-center justify-center shadow-[0_2px_8px_rgba(201,162,39,0.35)]">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -17,23 +17,23 @@ const umkmLogo = (
     </div>
     <div>
       <p className="font-bold text-[13px] text-white">Aqra<span className="text-[#C9A227]">One</span></p>
-      <p className="text-[10px] text-white/40 tracking-wide">UMKM Panel</p>
+      <p className="text-[10px] text-white/40 tracking-wide">Pelaku Usaha Panel</p>
     </div>
   </div>
 );
 
 function formatRp(n: number) { return "Rp" + n.toLocaleString("id-ID"); }
 
-// Nama/ID UMKM aktif. "ALL" = tampilkan semua toko mitra dalam demo mode
-const ACTIVE_UMKM = "ALL";
+// Nama/ID Pelaku Usaha aktif. "ALL" = tampilkan semua toko mitra dalam demo mode
+const ACTIVE_PELAKU_USAHA = "ALL";
 
-export default function UMKMTransactionsPage() {
+export default function PelakuUsahaTransactionsPage() {
   const [activeTab, setActiveTab] = useState("all");
   const [orders, setOrders] = useState<Order[]>([]);
   const [updating, setUpdating] = useState<string | null>(null);
 
   const loadOrders = () => {
-    const allOrders = orderService.getUmkmOrders(ACTIVE_UMKM);
+    const allOrders = orderService.getPelakuUsahaOrders(ACTIVE_PELAKU_USAHA);
     // Halaman Transaksi hanya tampilkan pesanan yang masih aktif
     const activeOrders = allOrders.filter(
       (o) => o.orderStatus !== "SELESAI" && o.orderStatus !== "DIBATALKAN"
@@ -104,7 +104,7 @@ export default function UMKMTransactionsPage() {
 
   return (
     <div className="flex h-screen bg-[#FAFAF8] overflow-hidden">
-      <Sidebar items={sidebarItems} logo={umkmLogo} />
+      <Sidebar items={sidebarItems} logo={pelakuUsahaLogo} />
       <div className="flex-1 flex flex-col overflow-hidden">
         <PanelHeader
           title="Transaksi Masuk"
@@ -181,7 +181,7 @@ export default function UMKMTransactionsPage() {
                           <span className="text-[#ABA9A4] font-normal"> ×{order.items[0]?.qty || 1}</span>
                         </p>
                         <p className="text-[12px] text-[#7C7770] mt-0.5">Pelanggan: <span className="font-semibold text-[#1A1714]">{order.customer}</span></p>
-                        <p className="text-[11px] text-[#ABA9A4] mt-0.5">{order.date} · {order.time} · <span className="text-[#C9A227] font-medium">{order.umkm}</span></p>
+                        <p className="text-[11px] text-[#ABA9A4] mt-0.5">{order.date} · {order.time} · <span className="text-[#C9A227] font-medium">{order.pelakuUsaha}</span></p>
                       </div>
                       <div className="flex flex-col items-end gap-1.5 shrink-0">
                         <StatusBadge status={order.payStatus} type="payment" />
@@ -194,7 +194,7 @@ export default function UMKMTransactionsPage() {
                         <p className="text-[10px] text-[#ABA9A4]">{order.courier}</p>
                       </div>
                       <div className="flex gap-2">
-                        <Link to={`/umkm/transactions/${order.id}`}>
+                        <Link to={`/pelaku-usaha/transactions/${order.id}`}>
                           <Button size="sm" variant="secondary">Lihat Detail</Button>
                         </Link>
                         {order.orderStatus === "BARU" && (

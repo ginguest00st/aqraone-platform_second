@@ -28,7 +28,7 @@ export default function OrderDetailPage() {
       refreshOrder();
     });
 
-    // 3. Berlangganan perubahan real-time (saat UMKM atau Admin verifikasi/selesaikan pesanan)
+    // 3. Berlangganan perubahan real-time (saat Pelaku Usaha atau Admin verifikasi/selesaikan pesanan)
     const unsubscribe = orderService.subscribe(() => {
       refreshOrder();
     });
@@ -96,7 +96,7 @@ export default function OrderDetailPage() {
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-semibold text-[#202020]">📦 Produk yang Dipesan</h2>
                 <span className="text-xs font-semibold text-[#D4AF37] bg-[#FFF5D6] px-2.5 py-0.5 rounded-full">
-                  Toko: {order.umkm}
+                  Toko: {order.pelakuUsaha}
                 </span>
               </div>
               <div className="divide-y divide-[#F5F4F0]">
@@ -109,7 +109,7 @@ export default function OrderDetailPage() {
                     />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-[#202020] truncate">{item.name}</p>
-                      <p className="text-xs text-[#D4AF37] font-medium">{item.umkm || order.umkm}</p>
+                      <p className="text-xs text-[#D4AF37] font-medium">{item.pelakuUsaha || order.pelakuUsaha}</p>
                       <p className="text-xs text-[#6B6B6B] mt-0.5">{item.variant} · x{item.qty}</p>
                     </div>
                     <p className="text-sm font-bold text-[#202020] shrink-0">

@@ -8,7 +8,7 @@ import { sanitizeProductImageUrl, getProductFallbackImage } from "../../lib/imag
 interface Product {
   id: string;
   name: string;
-  umkm: string;
+  pelakuUsaha: string;
   price: number;
   rating: number;
   stock: number;
@@ -37,7 +37,7 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
       addToCart({
         productId: product.id,
         name: product.name,
-        umkm: product.umkm,
+        pelakuUsaha: product.pelakuUsaha,
         price: product.price,
         image: product.image,
         qty: 1,
@@ -76,7 +76,7 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
 
       {/* Content */}
       <div className="p-4" data-figma-layer="ProductInfo">
-        <p className="text-[11px] text-[#C9A227] font-semibold tracking-wide uppercase mb-1.5">{product.umkm}</p>
+        <p className="text-[11px] text-[#C9A227] font-semibold tracking-wide uppercase mb-1.5">{product.pelakuUsaha}</p>
         <Link to={`/products/${product.id}`}>
           <h4 className="text-[13px] font-semibold text-[#1A1714] hover:text-[#C9A227] transition-colors line-clamp-2 mb-2 leading-snug">{product.name}</h4>
         </Link>

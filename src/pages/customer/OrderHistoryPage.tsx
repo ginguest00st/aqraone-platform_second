@@ -105,7 +105,7 @@ export default function OrderHistoryPage() {
                           <div>
                             <p className="text-xs text-[#6B6B6B]">{order.id} · {order.date}</p>
                             <p className="text-sm font-semibold text-[#202020] mt-0.5">{productSummary}</p>
-                            <p className="text-xs text-[#D4AF37] font-medium">{order.umkm}</p>
+                            <p className="text-xs text-[#D4AF37] font-medium">{order.pelakuUsaha}</p>
                           </div>
                           <div className="flex flex-col items-end gap-1 shrink-0">
                             <StatusBadge status={order.payStatus} type="payment" />

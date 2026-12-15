@@ -5,9 +5,9 @@ import ProductCard from "../../components/ui/ProductCard";
 import { Stars } from "../../components/ui/ProductCard";
 
 const products = [
-  { id: "1", name: "Keripik Pisang Original", umkm: "Naraya Snack", price: 25000, rating: 4.8, stock: 120, image: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400&h=300&fit=crop&auto=format", badge: "hot" as const },
-  { id: "2", name: "Keripik Tempe Pedas", umkm: "Naraya Snack", price: 20000, rating: 4.6, stock: 80, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop&auto=format" },
-  { id: "3", name: "Kripik Singkong Premium", umkm: "Naraya Snack", price: 18000, rating: 4.7, stock: 150, image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&h=300&fit=crop&auto=format" },
+  { id: "1", name: "Keripik Pisang Original", pelakuUsaha: "Naraya Snack", price: 25000, rating: 4.8, stock: 120, image: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400&h=300&fit=crop&auto=format", badge: "hot" as const },
+  { id: "2", name: "Keripik Tempe Pedas", pelakuUsaha: "Naraya Snack", price: 20000, rating: 4.6, stock: 80, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop&auto=format" },
+  { id: "3", name: "Kripik Singkong Premium", pelakuUsaha: "Naraya Snack", price: 18000, rating: 4.7, stock: 150, image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&h=300&fit=crop&auto=format" },
 ];
 
 const tabs = [
@@ -16,7 +16,7 @@ const tabs = [
   { id: "reviews", label: "Ulasan" },
 ];
 
-export default function UMKMStorePage() {
+export default function PelakuUsahaStorePage() {
   const [activeTab, setActiveTab] = useState("products");
 
   return (

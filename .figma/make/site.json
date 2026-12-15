@@ -1,8 +1,9 @@
 {
-  "title": "AqraOne - Marketplace UMKM",
-  "description": "Sistem Informasi Marketplace Multi-Merchant UMKM dengan Integrasi Pembayaran Digital Finnet",
+  "title": "AqraOne - Marketplace Pelaku Usaha",
+  "description": "Sistem Informasi Marketplace Multi-Merchant Pelaku Usaha dengan Integrasi Pembayaran Digital Finnet",
+  "language": "id",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

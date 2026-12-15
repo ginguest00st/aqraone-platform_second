@@ -56,7 +56,7 @@ export default function CartPage() {
             </div>
             <h3 className="text-lg font-bold text-[#202020]">Keranjang Belanja Kosong</h3>
             <p className="text-sm text-[#6B6B6B] mt-1 mb-6">
-              Kamu belum menambahkan produk apapun ke dalam keranjang. Temukan berbagai produk UMKM pilihan khas nusantara sekarang!
+              Kamu belum menambahkan produk apapun ke dalam keranjang. Temukan berbagai produk Pelaku Usaha pilihan khas nusantara sekarang!
             </p>
             <Link to="/products">
               <Button variant="primary" size="lg" className="mx-auto">
@@ -104,7 +104,7 @@ export default function CartPage() {
                       className="w-20 h-20 rounded-xl object-cover shrink-0 bg-[#F8F8F6] border border-[#E8E6E1]"
                     />
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs text-[#D4AF37] font-semibold">{item.umkm}</p>
+                      <p className="text-xs text-[#D4AF37] font-semibold">{item.pelakuUsaha}</p>
                       <Link
                         to={`/products/${item.productId}`}
                         className="text-sm font-bold text-[#202020] truncate block hover:text-[#D4AF37] transition-colors"

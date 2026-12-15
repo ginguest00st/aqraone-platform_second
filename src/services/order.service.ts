@@ -15,7 +15,7 @@ export interface OrderItem {
   qty: number;
   subtotal: number;
   image: string;
-  umkm: string;
+  pelakuUsaha: string;
 }
 
 export interface OrderTimelineItem {
@@ -45,8 +45,8 @@ export interface Order {
   date: string;
   time: string;
   createdAt: string;
-  umkm: string;
-  umkmId?: string;
+  pelakuUsaha: string;
+  pelakuUsahaId?: string;
   items: OrderItem[];
   subtotal: number;
   shippingCost: number;
@@ -64,7 +64,7 @@ export interface CreateOrderPayload {
     price: number;
     qty: number;
     image?: string;
-    umkm?: string;
+    pelakuUsaha?: string;
   }[];
   shippingAddress: {
     name: string;
@@ -97,32 +97,32 @@ const ORDER_ALIASES: Record<string, string> = {
   "trx-004": "ORD-20260922-RATTAN-005",
 };
 
-export const DB_UMKM_MAP: Record<string, { id: string; nama_toko: string; nama_umkm: string; kota: string; phone: string }> = {
+export const DB_PELAKU_USAHA_MAP: Record<string, { id: string; nama_toko: string; nama_pelaku_usaha: string; kota: string; phone: string }> = {
   "Batik Danar Solo": {
     id: "c35c1bff-7eb9-4977-be68-c706f1aa7ea4",
     nama_toko: "Batik Danar Solo",
-    nama_umkm: "Danar Kusumo",
+    nama_pelaku_usaha: "Danar Kusumo",
     kota: "Surakarta",
     phone: "081329481122",
   },
   "Mulya Snack & Heritage": {
     id: "30bd5699-eb1f-4d8e-922a-a3b074fbe3f6",
     nama_toko: "Mulya Snack & Heritage",
-    nama_umkm: "Mulyadi",
+    nama_pelaku_usaha: "Mulyadi",
     kota: "Yogyakarta",
     phone: "081128394455",
   },
   "Gayo Mountain Coffee": {
     id: "521604ef-2b0e-4a0e-87f3-50bacb2477bc",
     nama_toko: "Gayo Mountain Coffee",
-    nama_umkm: "Teuku Iskandar",
+    nama_pelaku_usaha: "Teuku Iskandar",
     kota: "Aceh Tengah",
     phone: "081266778899",
   },
   "Lombok Craft & Rattan": {
     id: "820a1035-6cf3-42de-9b49-882b4f5b939e",
     nama_toko: "Lombok Craft & Rattan",
-    nama_umkm: "Baiq Nurul",
+    nama_pelaku_usaha: "Baiq Nurul",
     kota: "Lombok",
     phone: "081907112233",
   },
@@ -150,8 +150,8 @@ export const REAL_DATABASE_ORDERS: Order[] = [
     date: "21 Sep 2026",
     time: "16:45 WIB",
     createdAt: "2026-09-21T16:45:00.000Z",
-    umkm: "Batik Danar Solo",
-    umkmId: "c35c1bff-7eb9-4977-be68-c706f1aa7ea4",
+    pelakuUsaha: "Batik Danar Solo",
+    pelakuUsahaId: "c35c1bff-7eb9-4977-be68-c706f1aa7ea4",
     items: [
       {
         id: "item-batik-01",
@@ -162,7 +162,7 @@ export const REAL_DATABASE_ORDERS: Order[] = [
         qty: 1,
         subtotal: 185000,
         image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&auto=format&fit=crop&q=80",
-        umkm: "Batik Danar Solo",
+        pelakuUsaha: "Batik Danar Solo",
       },
     ],
     subtotal: 185000,
@@ -196,8 +196,8 @@ export const REAL_DATABASE_ORDERS: Order[] = [
     date: "20 Sep 2026",
     time: "10:15 WIB",
     createdAt: "2026-09-20T10:15:00.000Z",
-    umkm: "Mulya Snack & Heritage",
-    umkmId: "30bd5699-eb1f-4d8e-922a-a3b074fbe3f6",
+    pelakuUsaha: "Mulya Snack & Heritage",
+    pelakuUsahaId: "30bd5699-eb1f-4d8e-922a-a3b074fbe3f6",
     items: [
       {
         id: "item-mulya-01",
@@ -208,7 +208,7 @@ export const REAL_DATABASE_ORDERS: Order[] = [
         qty: 2,
         subtotal: 50000,
         image: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=600&auto=format&fit=crop&q=80",
-        umkm: "Mulya Snack & Heritage",
+        pelakuUsaha: "Mulya Snack & Heritage",
       },
       {
         id: "item-mulya-02",
@@ -219,7 +219,7 @@ export const REAL_DATABASE_ORDERS: Order[] = [
         qty: 3,
         subtotal: 54000,
         image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&auto=format&fit=crop&q=80",
-        umkm: "Mulya Snack & Heritage",
+        pelakuUsaha: "Mulya Snack & Heritage",
       },
     ],
     subtotal: 104000,
@@ -254,8 +254,8 @@ export const REAL_DATABASE_ORDERS: Order[] = [
     date: "21 Sep 2026",
     time: "14:30 WIB",
     createdAt: "2026-09-21T14:30:00.000Z",
-    umkm: "Mulya Snack & Heritage",
-    umkmId: "30bd5699-eb1f-4d8e-922a-a3b074fbe3f6",
+    pelakuUsaha: "Mulya Snack & Heritage",
+    pelakuUsahaId: "30bd5699-eb1f-4d8e-922a-a3b074fbe3f6",
     items: [
       {
         id: "item-mulya-03",
@@ -266,7 +266,7 @@ export const REAL_DATABASE_ORDERS: Order[] = [
         qty: 1,
         subtotal: 45000,
         image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80",
-        umkm: "Mulya Snack & Heritage",
+        pelakuUsaha: "Mulya Snack & Heritage",
       },
       {
         id: "item-mulya-04",
@@ -277,7 +277,7 @@ export const REAL_DATABASE_ORDERS: Order[] = [
         qty: 1,
         subtotal: 25000,
         image: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=600&auto=format&fit=crop&q=80",
-        umkm: "Mulya Snack & Heritage",
+        pelakuUsaha: "Mulya Snack & Heritage",
       },
     ],
     subtotal: 70000,
@@ -311,8 +311,8 @@ export const REAL_DATABASE_ORDERS: Order[] = [
     date: "22 Sep 2026",
     time: "09:20 WIB",
     createdAt: "2026-09-22T09:20:00.000Z",
-    umkm: "Gayo Mountain Coffee",
-    umkmId: "521604ef-2b0e-4a0e-87f3-50bacb2477bc",
+    pelakuUsaha: "Gayo Mountain Coffee",
+    pelakuUsahaId: "521604ef-2b0e-4a0e-87f3-50bacb2477bc",
     items: [
       {
         id: "item-gayo-01",
@@ -323,7 +323,7 @@ export const REAL_DATABASE_ORDERS: Order[] = [
         qty: 2,
         subtotal: 150000,
         image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&auto=format&fit=crop&q=80",
-        umkm: "Gayo Mountain Coffee",
+        pelakuUsaha: "Gayo Mountain Coffee",
       },
     ],
     subtotal: 150000,
@@ -358,8 +358,8 @@ export const REAL_DATABASE_ORDERS: Order[] = [
     date: "22 Sep 2026",
     time: "15:10 WIB",
     createdAt: "2026-09-22T15:10:00.000Z",
-    umkm: "Lombok Craft & Rattan",
-    umkmId: "820a1035-6cf3-42de-9b49-882b4f5b939e",
+    pelakuUsaha: "Lombok Craft & Rattan",
+    pelakuUsahaId: "820a1035-6cf3-42de-9b49-882b4f5b939e",
     items: [
       {
         id: "item-rattan-01",
@@ -370,7 +370,7 @@ export const REAL_DATABASE_ORDERS: Order[] = [
         qty: 1,
         subtotal: 135000,
         image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=80",
-        umkm: "Lombok Craft & Rattan",
+        pelakuUsaha: "Lombok Craft & Rattan",
       },
     ],
     subtotal: 135000,
@@ -388,7 +388,7 @@ export const REAL_DATABASE_ORDERS: Order[] = [
 ];
 
 // Helper kalkulasi status timeline
-function buildTimeline(orderStatus: OrdStatus, payStatus: PayStatus, dateStr: string, timeStr: string, umkmName: string, tracking?: string): OrderTimelineItem[] {
+function buildTimeline(orderStatus: OrdStatus, payStatus: PayStatus, dateStr: string, timeStr: string, pelakuUsahaName: string, tracking?: string): OrderTimelineItem[] {
   const dateTime = `${dateStr} · ${timeStr}`;
   const now = new Date();
   const currentDateTime = `${now.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })} · ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} WIB`;
@@ -408,7 +408,7 @@ function buildTimeline(orderStatus: OrdStatus, payStatus: PayStatus, dateStr: st
     },
     {
       label: "Pesanan Diproses",
-      desc: `${umkmName} sedang menyiapkan pesanan`,
+      desc: `${pelakuUsahaName} sedang menyiapkan pesanan`,
       date: orderStatus !== "BARU" ? dateTime : "—",
       status: orderStatus === "BARU" ? "pending" : (orderStatus === "DIPROSES" ? "active" : "done"),
     },
@@ -454,9 +454,9 @@ function mapDbOrder(o: any): Order {
       ? "FAILED"
       : "PENDING";
 
-  const rawUmkm = o.umkm;
-  const umkmName = rawUmkm?.nama_toko || "Batik Danar Solo";
-  const umkmId = o.umkm_id || rawUmkm?.id;
+  const rawPelakuUsaha = o.pelaku_usaha;
+  const pelakuUsahaName = rawPelakuUsaha?.nama_toko || "Batik Danar Solo";
+  const pelakuUsahaId = o.pelaku_usaha_id || rawPelakuUsaha?.id;
 
   const rawItems = o.order_items || [];
   let items: OrderItem[] = [];
@@ -467,7 +467,7 @@ function mapDbOrder(o: any): Order {
         prod?.gambar_url ||
         (prod?.id && PRODUCT_CATALOG_IMAGES[prod.id]) ||
         "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&auto=format&fit=crop&q=80";
-      const resolvedName = prod?.nama_produk || it.product_variants?.nama_varian || (umkmName.includes("Batik") ? "Batik Kawung" : "Produk Pilihan UMKM");
+      const resolvedName = prod?.nama_produk || it.product_variants?.nama_varian || (pelakuUsahaName.includes("Batik") ? "Batik Kawung" : "Produk Pilihan Pelaku Usaha");
       return {
         id: it.id,
         productId: prod?.id || it.varian_id || "prod-default",
@@ -478,7 +478,7 @@ function mapDbOrder(o: any): Order {
         qty: Number(it.quantity) || 1,
         subtotal: Number(it.subtotal) || (Number(it.harga) || 0) * (Number(it.quantity) || 1),
         image: img,
-        umkm: umkmName,
+        pelakuUsaha: pelakuUsahaName,
       };
     });
   } else {
@@ -506,13 +506,13 @@ function mapDbOrder(o: any): Order {
         {
           id: `item-${o.id}`,
           productId: "prod-default",
-          name: umkmName.includes("Batik") ? "Batik Kawung" : "Produk Pilihan UMKM",
+          name: pelakuUsahaName.includes("Batik") ? "Batik Kawung" : "Produk Pilihan Pelaku Usaha",
           variant: "Standard",
           price: Number(o.total_harga) || 40000,
           qty: 1,
           subtotal: Number(o.total_harga) || 40000,
           image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&auto=format&fit=crop&q=80",
-          umkm: umkmName,
+          pelakuUsaha: pelakuUsahaName,
         },
       ];
     }
@@ -555,14 +555,14 @@ function mapDbOrder(o: any): Order {
     date: dateStr,
     time: timeStr,
     createdAt: o.created_at || new Date().toISOString(),
-    umkm: umkmName,
-    umkmId,
+    pelakuUsaha: pelakuUsahaName,
+    pelakuUsahaId,
     items,
     subtotal,
     shippingCost,
     platformFee: 0,
     total,
-    timeline: buildTimeline(orderStatus, payStatus, dateStr, timeStr, umkmName, trackingNumber),
+    timeline: buildTimeline(orderStatus, payStatus, dateStr, timeStr, pelakuUsahaName, trackingNumber),
   };
 }
 
@@ -574,7 +574,17 @@ export const orderService = {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
+          return parsed.map((o: any) => ({
+            ...o,
+            pelakuUsaha: o.pelakuUsaha ?? o.umkm ?? "Mitra Pelaku Usaha",
+            pelakuUsahaId: o.pelakuUsahaId ?? o.umkmId,
+            items: Array.isArray(o.items)
+              ? o.items.map((it: any) => ({
+                  ...it,
+                  pelakuUsaha: it.pelakuUsaha ?? it.umkm ?? o.pelakuUsaha ?? o.umkm ?? "Mitra Pelaku Usaha",
+                }))
+              : [],
+          }));
         }
       }
     } catch (e) {
@@ -614,8 +624,8 @@ export const orderService = {
           catatan,
           resi_pengiriman,
           created_at,
-          umkm_id,
-          umkm (id, nama_toko, nama_umkm, email, no_hp, alamat),
+          pelaku_usaha_id,
+          pelaku_usaha (id, nama_toko, nama_pelaku_usaha, email, no_hp, alamat),
           profiles:customer_id (id, nama, email, no_hp),
           addresses:alamat_id (id, nama_penerima, no_hp, alamat_lengkap, kota, provinsi, kode_pos),
           payments (id, payment_reference, payment_method, payment_status, va_number, amount, paid_at),
@@ -688,22 +698,22 @@ export const orderService = {
     );
   },
 
-  // Ambil pesanan yang masuk ke toko UMKM tertentu
-  getUmkmOrders(umkmNameOrId?: string): Order[] {
+  // Ambil pesanan yang masuk ke toko Pelaku Usaha tertentu
+  getPelakuUsahaOrders(pelakuUsahaNameOrId?: string): Order[] {
     const orders = this.getAllOrders();
-    if (!umkmNameOrId || umkmNameOrId.trim() === "" || umkmNameOrId === "ALL") {
+    if (!pelakuUsahaNameOrId || pelakuUsahaNameOrId.trim() === "" || pelakuUsahaNameOrId === "ALL") {
       return orders;
     }
-    const clean = umkmNameOrId.toLowerCase().trim();
+    const clean = pelakuUsahaNameOrId.toLowerCase().trim();
     return orders.filter((o) => {
-      const matchUmkm = o.umkm && o.umkm.toLowerCase().includes(clean);
-      const matchId = o.umkmId && o.umkmId.toLowerCase() === clean;
-      const matchItems = o.items && o.items.some((i) => i.umkm && i.umkm.toLowerCase().includes(clean));
-      return matchUmkm || matchId || matchItems;
+      const matchPelakuUsaha = o.pelakuUsaha && o.pelakuUsaha.toLowerCase().includes(clean);
+      const matchId = o.pelakuUsahaId && o.pelakuUsahaId.toLowerCase() === clean;
+      const matchItems = o.items && o.items.some((i) => i.pelakuUsaha && i.pelakuUsaha.toLowerCase().includes(clean));
+      return matchPelakuUsaha || matchId || matchItems;
     });
   },
 
-  // Update status pesanan (oleh UMKM atau Admin) dan otomatis update Supabase Database
+  // Update status pesanan (oleh Pelaku Usaha atau Admin) dan otomatis update Supabase Database
   async updateOrderStatus(orderId: string, newStatus: OrdStatus, trackingNumber?: string): Promise<Order | null> {
     const cleanId = orderId.trim().toLowerCase();
     const resolvedId = ORDER_ALIASES[cleanId] ? ORDER_ALIASES[cleanId].toLowerCase() : cleanId;
@@ -724,7 +734,7 @@ export const orderService = {
     if (trackingNumber) ord.trackingNumber = trackingNumber;
 
     // Hitung ulang timeline berdasarkan status baru
-    ord.timeline = buildTimeline(newStatus, ord.payStatus, ord.date, ord.time, ord.umkm, ord.trackingNumber);
+    ord.timeline = buildTimeline(newStatus, ord.payStatus, ord.date, ord.time, ord.pelakuUsaha, ord.trackingNumber);
 
     orders[index] = ord;
     this.saveOrders(orders);
@@ -776,11 +786,11 @@ export const orderService = {
     const orderId = `ORD-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}-${randomSuffix}`;
     const invoiceNo = `INV/${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}/AQRA/${randomSuffix}`;
 
-    const primaryUmkm = payload.items[0]?.umkm || "Batik Danar Solo";
-    const matchedUmkmMeta = DB_UMKM_MAP[primaryUmkm] || {
+    const primaryPelakuUsaha = payload.items[0]?.pelakuUsaha || "Batik Danar Solo";
+    const matchedPelakuUsahaMeta = DB_PELAKU_USAHA_MAP[primaryPelakuUsaha] || {
       id: "c35c1bff-7eb9-4977-be68-c706f1aa7ea4",
-      nama_toko: primaryUmkm,
-      nama_umkm: "Mitra UMKM",
+      nama_toko: primaryPelakuUsaha,
+      nama_pelaku_usaha: "Mitra Pelaku Usaha",
       kota: "Indonesia",
       phone: "081234567890",
     };
@@ -795,7 +805,7 @@ export const orderService = {
       qty: item.qty,
       subtotal: item.price * item.qty,
       image: item.image || PRODUCT_CATALOG_IMAGES[item.productId] || "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&auto=format&fit=crop&q=80",
-      umkm: item.umkm || primaryUmkm,
+      pelakuUsaha: item.pelakuUsaha || primaryPelakuUsaha,
     }));
 
     const fullAddress = `${payload.shippingAddress.address}, ${payload.shippingAddress.city} ${payload.shippingAddress.zip}`;
@@ -817,14 +827,14 @@ export const orderService = {
       date: dateStr,
       time: timeStr,
       createdAt: now.toISOString(),
-      umkm: primaryUmkm,
-      umkmId: matchedUmkmMeta.id,
+      pelakuUsaha: primaryPelakuUsaha,
+      pelakuUsahaId: matchedPelakuUsahaMeta.id,
       items: orderItems,
       subtotal: payload.subtotal,
       shippingCost: payload.ongkir,
       platformFee: 0,
       total: payload.total,
-      timeline: buildTimeline("BARU", "PAID", dateStr, timeStr, primaryUmkm),
+      timeline: buildTimeline("BARU", "PAID", dateStr, timeStr, primaryPelakuUsaha),
     };
 
     const currentOrders = this.getAllOrders();
@@ -913,7 +923,7 @@ export const orderService = {
                 order_number: newOrder.id,
                 payment_id: payData.id,
                 customer_id: customerId,
-                umkm_id: matchedUmkmMeta.id,
+                pelaku_usaha_id: matchedPelakuUsahaMeta.id,
                 alamat_id: alamatId,
                 total_harga: newOrder.total,
                 ongkir: newOrder.shippingCost,

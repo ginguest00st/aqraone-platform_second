@@ -18,8 +18,8 @@ import { useAuth } from "../../app/contexts/AuthContext";
 const sidebarItems = [
   { to: "/admin", label: "Dashboard", icon: <IconDashboard className="w-4 h-4" /> },
   { to: "/admin/admins", label: "Manajemen User", icon: <IconAdmin className="w-4 h-4" /> },
-  { to: "/admin/umkm", label: "UMKM", icon: <IconStore className="w-4 h-4" /> },
-  { to: "/admin/umkm/verify", label: "Verifikasi UMKM", icon: <IconShield className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha", label: "Pelaku Usaha", icon: <IconStore className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha/verify", label: "Verifikasi Pelaku Usaha", icon: <IconShield className="w-4 h-4" /> },
   { to: "/admin/categories", label: "Kategori", icon: <IconFolder className="w-4 h-4" /> },
   { to: "/admin/products", label: "Produk", icon: <IconPackage className="w-4 h-4" /> },
   { to: "/admin/transactions", label: "Transaksi", icon: <IconCreditCard className="w-4 h-4" /> },
@@ -66,9 +66,9 @@ export default function AdminCategoryPage() {
         setCategories(data);
       }
     } else {
-      const { data, error } = await categoryService.getKategoriUmkm();
+      const { data, error } = await categoryService.getKategoriPelakuUsaha();
       if (error) {
-        setErrorMsg("Gagal memuat kategori UMKM dari database: " + error.message);
+        setErrorMsg("Gagal memuat kategori Pelaku Usaha dari database: " + error.message);
       } else {
         setCategories(data);
       }
@@ -114,7 +114,7 @@ export default function AdminCategoryPage() {
       // Update
       const res = activeTab === "produk"
         ? await categoryService.updateKategoriProduk(editItem.id, payload)
-        : await categoryService.updateKategoriUmkm(editItem.id, payload);
+        : await categoryService.updateKategoriPelakuUsaha(editItem.id, payload);
 
       if (res.error) {
         alert("Gagal memperbarui kategori: " + res.error.message);
@@ -126,7 +126,7 @@ export default function AdminCategoryPage() {
       // Create
       const res = activeTab === "produk"
         ? await categoryService.createKategoriProduk(payload)
-        : await categoryService.createKategoriUmkm(payload);
+        : await categoryService.createKategoriPelakuUsaha(payload);
 
       if (res.error) {
         alert("Gagal menambahkan kategori: " + res.error.message);
@@ -143,7 +143,7 @@ export default function AdminCategoryPage() {
     setSubmitting(true);
     const res = activeTab === "produk"
       ? await categoryService.deleteKategoriProduk(deleteId)
-      : await categoryService.deleteKategoriUmkm(deleteId);
+      : await categoryService.deleteKategoriPelakuUsaha(deleteId);
 
     if (res.error) {
       alert("Gagal menghapus kategori: " + res.error.message);
@@ -214,23 +214,23 @@ export default function AdminCategoryPage() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <PanelHeader
           title="Kelola Master Kategori"
-          subtitle={`Kategori ${activeTab === "produk" ? "Produk Barang" : "Bidang Usaha UMKM"} di platform`}
+          subtitle={`Kategori ${activeTab === "produk" ? "Produk Barang" : "Bidang Usaha Pelaku Usaha"} di platform`}
           avatarLabel={user?.name ? user.name.slice(0, 2).toUpperCase() : "AD"}
           notifCount={0}
           actions={
             <Button variant="primary" size="sm" onClick={openAddModal}>
-              + Tambah Kategori {activeTab === "produk" ? "Produk" : "UMKM"}
+              + Tambah Kategori {activeTab === "produk" ? "Produk" : "Pelaku Usaha"}
             </Button>
           }
         />
 
         <main className="flex-1 overflow-y-auto p-6 space-y-4">
-          {/* Tabs Selector: Kategori Produk vs Kategori UMKM */}
+          {/* Tabs Selector: Kategori Produk vs Kategori Pelaku Usaha */}
           <div className="bg-white rounded-[14px] border border-[#E8E6E1] px-4 pt-1">
             <Tabs
               tabs={[
                 { id: "produk", label: "Kategori Produk (Barang)", count: activeTab === "produk" ? categories.length : undefined },
-                { id: "umkm", label: "Kategori UMKM (Bidang Usaha)", count: activeTab === "umkm" ? categories.length : undefined },
+                { id: "pelaku-usaha", label: "Kategori Pelaku Usaha (Bidang Usaha)", count: activeTab === "pelaku-usaha" ? categories.length : undefined },
               ]}
               active={activeTab}
               onChange={(id) => setActiveTab(id)}
@@ -250,7 +250,7 @@ export default function AdminCategoryPage() {
               columns={columns}
               data={categories}
               loading={loading}
-              emptyMessage={`Belum ada data kategori ${activeTab === "produk" ? "produk" : "UMKM"}. Silakan klik "+ Tambah Kategori".`}
+              emptyMessage={`Belum ada data kategori ${activeTab === "produk" ? "produk" : "Pelaku Usaha"}. Silakan klik "+ Tambah Kategori".`}
             />
           </div>
         </main>
@@ -260,7 +260,7 @@ export default function AdminCategoryPage() {
       <Modal
         open={addOpen || !!editItem}
         onClose={() => { setAddOpen(false); setEditItem(null); }}
-        title={editItem ? `Edit Kategori ${activeTab === "produk" ? "Produk" : "UMKM"}` : `Tambah Kategori ${activeTab === "produk" ? "Produk" : "UMKM"} Baru`}
+        title={editItem ? `Edit Kategori ${activeTab === "produk" ? "Produk" : "Pelaku Usaha"}` : `Tambah Kategori ${activeTab === "produk" ? "Produk" : "Pelaku Usaha"} Baru`}
         footer={
           <>
             <Button variant="secondary" size="sm" onClick={() => { setAddOpen(false); setEditItem(null); }}>

@@ -18,8 +18,8 @@ import type { UserRole } from "../../types/database.types";
 const sidebarItems = [
   { to: "/admin", label: "Dashboard", icon: <IconDashboard className="w-4 h-4" /> },
   { to: "/admin/admins", label: "Manajemen User", icon: <IconAdmin className="w-4 h-4" /> },
-  { to: "/admin/umkm", label: "UMKM", icon: <IconStore className="w-4 h-4" /> },
-  { to: "/admin/umkm/verify", label: "Verifikasi UMKM", icon: <IconShield className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha", label: "Pelaku Usaha", icon: <IconStore className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha/verify", label: "Verifikasi Pelaku Usaha", icon: <IconShield className="w-4 h-4" /> },
   { to: "/admin/categories", label: "Kategori", icon: <IconFolder className="w-4 h-4" /> },
   { to: "/admin/products", label: "Produk", icon: <IconPackage className="w-4 h-4" /> },
   { to: "/admin/transactions", label: "Transaksi", icon: <IconCreditCard className="w-4 h-4" /> },
@@ -30,19 +30,19 @@ const sidebarItems = [
 const roleFilters = [
   { key: "ALL", label: "Semua Pengguna" },
   { key: "CUSTOMER", label: "Customer" },
-  { key: "UMKM", label: "Mitra UMKM" },
+  { key: "PELAKU_USAHA", label: "Mitra Pelaku Usaha" },
   { key: "ADMIN", label: "Administrator" },
 ];
 
 const roleBadgeClass: Record<string, string> = {
   ADMIN: "bg-amber-50 text-amber-800 border border-amber-300",
-  UMKM: "bg-blue-50 text-blue-700 border border-blue-200",
+  PELAKU_USAHA: "bg-blue-50 text-blue-700 border border-blue-200",
   CUSTOMER: "bg-emerald-50 text-emerald-700 border border-emerald-200",
 };
 
 const roleOptions = [
   { value: "CUSTOMER", label: "Customer" },
-  { value: "UMKM", label: "UMKM" },
+  { value: "PELAKU_USAHA", label: "Pelaku Usaha" },
   { value: "ADMIN", label: "Admin" },
 ];
 
@@ -65,7 +65,7 @@ function formatDate(d: string) {
 export default function AdminManagePage() {
   const { profile } = useAuth();
   const [users, setUsers] = useState<UserWithStore[]>([]);
-  const [stats, setStats] = useState<UserStats>({ total: 0, customer: 0, umkm: 0, admin: 0 });
+  const [stats, setStats] = useState<UserStats>({ total: 0, customer: 0, pelakuUsaha: 0, admin: 0 });
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [activeFilter, setActiveFilter] = useState("ALL");
@@ -298,7 +298,7 @@ export default function AdminManagePage() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <PanelHeader
           title="Manajemen Pengguna"
-          subtitle="Kelola seluruh akun pengguna, customer, mitra UMKM, dan administrator"
+          subtitle="Kelola seluruh akun pengguna, customer, mitra Pelaku Usaha, dan administrator"
           avatarLabel={profile ? getInitials(profile.nama) : "AD"}
           notifCount={stats.total}
           actions={
@@ -328,8 +328,8 @@ export default function AdminManagePage() {
               iconBg="bg-emerald-50"
             />
             <StatCard
-              label="Mitra UMKM"
-              value={String(stats.umkm)}
+              label="Mitra Pelaku Usaha"
+              value={String(stats.pelakuUsaha)}
               icon={<IconStore className="w-5 h-5" />}
               iconBg="bg-blue-50"
             />
@@ -472,21 +472,21 @@ export default function AdminManagePage() {
               </div>
             </div>
 
-            {detailUser.umkm && (
+            {detailUser.pelaku_usaha && (
               <div className="bg-[#FDF6E3] rounded-xl p-4 border border-[#EDD882]/40">
-                <h4 className="text-sm font-bold text-[#A07C10] mb-2">Data Toko UMKM</h4>
+                <h4 className="text-sm font-bold text-[#A07C10] mb-2">Data Toko Pelaku Usaha</h4>
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <div>
                     <p className="text-[#ABA9A4] text-xs mb-0.5">Nama Toko</p>
-                    <p className="font-semibold text-[#3D3A36]">{detailUser.umkm.nama_toko}</p>
+                    <p className="font-semibold text-[#3D3A36]">{detailUser.pelaku_usaha.nama_toko}</p>
                   </div>
                   <div>
-                    <p className="text-[#ABA9A4] text-xs mb-0.5">Kode UMKM</p>
-                    <p className="font-mono text-[#3D3A36]">{detailUser.umkm.kode_umkm}</p>
+                    <p className="text-[#ABA9A4] text-xs mb-0.5">Kode Pelaku Usaha</p>
+                    <p className="font-mono text-[#3D3A36]">{detailUser.pelaku_usaha.kode_pelaku_usaha}</p>
                   </div>
                   <div>
                     <p className="text-[#ABA9A4] text-xs mb-0.5">Status Verifikasi</p>
-                    <StatusBadge status={detailUser.umkm.status_verifikasi} type="verify" />
+                    <StatusBadge status={detailUser.pelaku_usaha.status_verifikasi} type="verify" />
                   </div>
                 </div>
               </div>
@@ -552,7 +552,7 @@ export default function AdminManagePage() {
         onClose={() => setDeleteUser(null)}
         onConfirm={handleDeleteUser}
         title="Hapus Pengguna"
-        message={`Apakah Anda yakin ingin menghapus pengguna "${deleteUser?.nama}" (${deleteUser?.email})? Tindakan ini tidak dapat dibatalkan dan semua data terkait (termasuk toko UMKM jika ada) akan ikut terhapus.`}
+        message={`Apakah Anda yakin ingin menghapus pengguna "${deleteUser?.nama}" (${deleteUser?.email})? Tindakan ini tidak dapat dibatalkan dan semua data terkait (termasuk toko Pelaku Usaha jika ada) akan ikut terhapus.`}
         confirmLabel="Ya, Hapus Pengguna"
       />
     </div>

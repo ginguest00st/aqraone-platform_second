@@ -32,7 +32,7 @@ export default function PanelHeader({
 }: PanelHeaderProps) {
   return (
     <header
-      data-figma-layer="UMKMHeader"
+      data-figma-layer="PelakuUsahaHeader"
       className="bg-white border-b border-[#E8E6E1] px-6 py-3.5 flex items-center justify-between shrink-0"
       style={{ boxShadow: "0 1px 0 rgba(0,0,0,0.04)" }}
     >

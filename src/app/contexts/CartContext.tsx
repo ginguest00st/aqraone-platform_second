@@ -5,7 +5,7 @@ export interface CartItem {
   productId: string;
   variantId?: string;
   name: string;
-  umkm: string;
+  pelakuUsaha: string;
   variant: string;
   price: number;
   qty: number;
@@ -16,7 +16,7 @@ export interface CartItem {
 export interface AddToCartPayload {
   productId: string;
   name: string;
-  umkm: string;
+  pelakuUsaha: string;
   variant?: string;
   variantId?: string;
   price: number;
@@ -66,16 +66,19 @@ export const PRODUCT_CATALOG_IMAGES: Record<string, string> = {
 
 export function syncItemImage(item: CartItem): CartItem {
   if (!item) return item;
-  if (PRODUCT_CATALOG_IMAGES[item.productId]) {
-    return { ...item, image: PRODUCT_CATALOG_IMAGES[item.productId] };
+  const normalized = !(item as any).pelakuUsaha && (item as any).umkm
+    ? { ...item, pelakuUsaha: (item as any).umkm }
+    : item;
+  if (PRODUCT_CATALOG_IMAGES[normalized.productId]) {
+    return { ...normalized, image: PRODUCT_CATALOG_IMAGES[normalized.productId] };
   }
-  if (item.image && item.image.includes("1558618666-fcd25c85cd64")) {
+  if (normalized.image && normalized.image.includes("1558618666-fcd25c85cd64")) {
     return {
-      ...item,
+      ...normalized,
       image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&auto=format&fit=crop&q=80",
     };
   }
-  return item;
+  return normalized;
 }
 
 const DEFAULT_ITEMS: CartItem[] = [];
@@ -167,7 +170,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           productId: payload.productId,
           variantId: payload.variantId,
           name: payload.name,
-          umkm: payload.umkm || "Mitra UMKM",
+          pelakuUsaha: payload.pelakuUsaha || "Mitra Pelaku Usaha",
           variant: variantStr,
           price: payload.price,
           qty: qtyToAdd,
@@ -190,7 +193,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         id: itemId,
         productId: payload.productId,
         name: payload.name,
-        umkm: payload.umkm,
+        pelakuUsaha: payload.pelakuUsaha,
         variant: variantStr,
         price: payload.price,
         qty: qtyToAdd,
@@ -218,7 +221,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       productId: payload.productId,
       variantId: payload.variantId,
       name: payload.name,
-      umkm: payload.umkm || "Mitra UMKM",
+      pelakuUsaha: payload.pelakuUsaha || "Mitra Pelaku Usaha",
       variant: variantStr,
       price: payload.price,
       qty: qtyToAdd,

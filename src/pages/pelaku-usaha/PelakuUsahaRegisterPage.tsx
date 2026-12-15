@@ -5,7 +5,7 @@ import Button from "../../components/ui/Button";
 import { useAuth } from "../../app/contexts/AuthContext";
 import { supabase } from "../../lib/supabase";
 
-const steps = ["Data Pemilik", "Data UMKM", "Dokumen", "Konfirmasi"];
+const steps = ["Data Pemilik", "Data Pelaku Usaha", "Dokumen", "Konfirmasi"];
 const categories = [
   { value: "makanan", label: "Makanan" },
   { value: "minuman", label: "Minuman" },
@@ -17,7 +17,7 @@ const categories = [
   { value: "lainnya", label: "Produk Lokal" },
 ];
 
-export default function UMKMRegisterPage() {
+export default function PelakuUsahaRegisterPage() {
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -81,24 +81,24 @@ export default function UMKMRegisterPage() {
         email: formData.email.trim(),
         password: formData.password,
         nama: formData.namaPemilik.trim(),
-        role: "UMKM",
+        role: "PELAKU_USAHA",
         no_hp: formData.noHp.trim(),
       });
 
       if (authRes.error) {
-        setErrorMsg(authRes.error.message || "Gagal membuat akun UMKM.");
+        setErrorMsg(authRes.error.message || "Gagal membuat akun Pelaku Usaha.");
         setLoading(false);
         return;
       }
 
-      // 2. Simpan profil toko ke tabel public.umkm jika user terdaftar
+      // 2. Simpan profil toko ke tabel public.pelaku_usaha jika user terdaftar
       const { data: userData } = await supabase.auth.getUser();
       if (userData?.user) {
-        const { error: storeError } = await (supabase.from("umkm") as any).insert([
+        const { error: storeError } = await (supabase.from("pelaku_usaha") as any).insert([
           {
             user_id: userData.user.id,
-            kode_umkm: "UMKM-" + Date.now().toString(36).toUpperCase(),
-            nama_umkm: formData.namaPemilik.trim(),
+            kode_pelaku_usaha: "PU-" + Date.now().toString(36).toUpperCase(),
+            nama_pelaku_usaha: formData.namaPemilik.trim(),
             nama_toko: formData.namaToko.trim(),
             email: formData.email.trim(),
             no_hp: formData.noHp.trim(),
@@ -109,7 +109,7 @@ export default function UMKMRegisterPage() {
         ]);
 
         if (storeError) {
-          console.warn("Gagal menyimpan data toko ke tabel umkm:", storeError);
+          console.warn("Gagal menyimpan data toko ke tabel pelaku_usaha:", storeError);
         }
       }
 
@@ -128,7 +128,7 @@ export default function UMKMRegisterPage() {
         <div className="max-w-md w-full text-center">
           <div className="text-6xl mb-4">⏳</div>
           <h2 className="text-2xl font-bold text-[#202020] mb-2">Menunggu Verifikasi Admin</h2>
-          <p className="text-[#6B6B6B] mb-6">Data UMKM Anda ({formData.namaToko}) sedang direview oleh admin AqraOne. Proses verifikasi membutuhkan waktu 1–3 hari kerja.</p>
+          <p className="text-[#6B6B6B] mb-6">Data Pelaku Usaha Anda ({formData.namaToko}) sedang direview oleh admin AqraOne. Proses verifikasi membutuhkan waktu 1–3 hari kerja.</p>
           <div className="bg-[#FFF5D6] border border-[#F4D77D] rounded-xl p-4 mb-6 text-left">
             <p className="text-sm font-semibold text-[#B8860B] mb-2">Apa yang akan terjadi selanjutnya?</p>
             <ul className="text-sm text-[#B8860B] space-y-1">
@@ -153,7 +153,7 @@ export default function UMKMRegisterPage() {
             <div className="w-9 h-9 bg-[#D4AF37] rounded-xl flex items-center justify-center"><span className="text-white font-bold">A</span></div>
             <span className="font-bold text-xl text-[#202020]">AqraOne</span>
           </Link>
-          <h2 className="text-2xl font-bold text-[#202020]">Daftarkan UMKM Anda</h2>
+          <h2 className="text-2xl font-bold text-[#202020]">Daftarkan Pelaku Usaha Anda</h2>
           <p className="text-sm text-[#6B6B6B]">Lengkapi data berikut untuk mulai berjualan</p>
         </div>
 
@@ -233,7 +233,7 @@ export default function UMKMRegisterPage() {
           )}
           {step === 1 && (
             <div className="space-y-4">
-              <h3 className="font-semibold text-[#202020] mb-4">Data UMKM</h3>
+              <h3 className="font-semibold text-[#202020] mb-4">Data Pelaku Usaha</h3>
               <div className="grid md:grid-cols-2 gap-4">
                 <Input
                   label="Nama Toko"

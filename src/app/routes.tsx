@@ -1,52 +1,53 @@
+import { lazy } from "react";
 import { createBrowserRouter } from "react-router";
 import ProtectedRoute from "./guards/ProtectedRoute";
 
 // Customer & Public Pages
-import LoginPage from "../pages/customer/LoginPage";
-import RegisterPage from "../pages/customer/RegisterPage";
-import HomePage from "../pages/customer/HomePage";
-import ProductSearchPage from "../pages/customer/ProductSearchPage";
-import ProductDetailPage from "../pages/customer/ProductDetailPage";
-import CartPage from "../pages/customer/CartPage";
-import CheckoutPage from "../pages/customer/CheckoutPage";
-import PaymentPage from "../pages/customer/PaymentPage";
-import PaymentStatusPage from "../pages/customer/PaymentStatusPage";
-import FinnetCallbackPage from "../pages/customer/FinnetCallbackPage";
-import OrderHistoryPage from "../pages/customer/OrderHistoryPage";
-import OrderDetailPage from "../pages/customer/OrderDetailPage";
-import UMKMStorePage from "../pages/customer/UMKMStorePage";
-import CustomerProfilePage from "../pages/customer/CustomerProfilePage";
+const LoginPage = lazy(() => import("../pages/customer/LoginPage"));
+const RegisterPage = lazy(() => import("../pages/customer/RegisterPage"));
+const HomePage = lazy(() => import("../pages/customer/HomePage"));
+const ProductSearchPage = lazy(() => import("../pages/customer/ProductSearchPage"));
+const ProductDetailPage = lazy(() => import("../pages/customer/ProductDetailPage"));
+const CartPage = lazy(() => import("../pages/customer/CartPage"));
+const CheckoutPage = lazy(() => import("../pages/customer/CheckoutPage"));
+const PaymentPage = lazy(() => import("../pages/customer/PaymentPage"));
+const PaymentStatusPage = lazy(() => import("../pages/customer/PaymentStatusPage"));
+const FinnetCallbackPage = lazy(() => import("../pages/customer/FinnetCallbackPage"));
+const OrderHistoryPage = lazy(() => import("../pages/customer/OrderHistoryPage"));
+const OrderDetailPage = lazy(() => import("../pages/customer/OrderDetailPage"));
+const PelakuUsahaStorePage = lazy(() => import("../pages/customer/PelakuUsahaStorePage"));
+const CustomerProfilePage = lazy(() => import("../pages/customer/CustomerProfilePage"));
 
-// UMKM Pages
-import UMKMRegisterPage from "../pages/umkm/UMKMRegisterPage";
-import UMKMDashboardPage from "../pages/umkm/UMKMDashboardPage";
-import UMKMStoreProfil from "../pages/umkm/UMKMStoreProfil";
-import UMKMProductsPage from "../pages/umkm/UMKMProductsPage";
-import UMKMAddProductPage from "../pages/umkm/UMKMAddProductPage";
-import UMKMTransactionsPage from "../pages/umkm/UMKMTransactionsPage";
-import UMKMOrderDetailPage from "../pages/umkm/UMKMOrderDetailPage";
-import UMKMHistoryPage from "../pages/umkm/UMKMHistoryPage";
-import UMKMReportPage from "../pages/umkm/UMKMReportPage";
+// Pelaku Usaha Pages
+const PelakuUsahaRegisterPage = lazy(() => import("../pages/pelaku-usaha/PelakuUsahaRegisterPage"));
+const PelakuUsahaDashboardPage = lazy(() => import("../pages/pelaku-usaha/PelakuUsahaDashboardPage"));
+const PelakuUsahaStoreProfil = lazy(() => import("../pages/pelaku-usaha/PelakuUsahaStoreProfil"));
+const PelakuUsahaProductsPage = lazy(() => import("../pages/pelaku-usaha/PelakuUsahaProductsPage"));
+const PelakuUsahaAddProductPage = lazy(() => import("../pages/pelaku-usaha/PelakuUsahaAddProductPage"));
+const PelakuUsahaTransactionsPage = lazy(() => import("../pages/pelaku-usaha/PelakuUsahaTransactionsPage"));
+const PelakuUsahaOrderDetailPage = lazy(() => import("../pages/pelaku-usaha/PelakuUsahaOrderDetailPage"));
+const PelakuUsahaHistoryPage = lazy(() => import("../pages/pelaku-usaha/PelakuUsahaHistoryPage"));
+const PelakuUsahaReportPage = lazy(() => import("../pages/pelaku-usaha/PelakuUsahaReportPage"));
 
 // Admin Pages
-import AdminDashboardPage from "../pages/admin/AdminDashboardPage";
-import AdminManagePage from "../pages/admin/AdminManagePage";
-import AdminUMKMPage from "../pages/admin/AdminUMKMPage";
-import AdminVerifyUMKMPage from "../pages/admin/AdminVerifyUMKMPage";
-import AdminCategoryPage from "../pages/admin/AdminCategoryPage";
-import AdminProductMonitorPage from "../pages/admin/AdminProductMonitorPage";
-import AdminTransactionPage from "../pages/admin/AdminTransactionPage";
-import AdminReportPage from "../pages/admin/AdminReportPage";
+const AdminDashboardPage = lazy(() => import("../pages/admin/AdminDashboardPage"));
+const AdminManagePage = lazy(() => import("../pages/admin/AdminManagePage"));
+const AdminPelakuUsahaPage = lazy(() => import("../pages/admin/AdminPelakuUsahaPage"));
+const AdminVerifyPelakuUsahaPage = lazy(() => import("../pages/admin/AdminVerifyPelakuUsahaPage"));
+const AdminCategoryPage = lazy(() => import("../pages/admin/AdminCategoryPage"));
+const AdminProductMonitorPage = lazy(() => import("../pages/admin/AdminProductMonitorPage"));
+const AdminTransactionPage = lazy(() => import("../pages/admin/AdminTransactionPage"));
+const AdminReportPage = lazy(() => import("../pages/admin/AdminReportPage"));
 
 // Shared Pages
-import DesignSystemPage from "../pages/shared/DesignSystemPage";
-import NotFoundPage from "../pages/shared/NotFoundPage";
-import UnauthorizedPage from "../pages/shared/UnauthorizedPage";
+const DesignSystemPage = lazy(() => import("../pages/shared/DesignSystemPage"));
+const NotFoundPage = lazy(() => import("../pages/shared/NotFoundPage"));
+const UnauthorizedPage = lazy(() => import("../pages/shared/UnauthorizedPage"));
 
 // Guard Layout Wrappers
 const AdminGuardLayout = () => <ProtectedRoute allowedRoles={["ADMIN"]} />;
-const UMKMGuardLayout = () => <ProtectedRoute allowedRoles={["UMKM"]} />;
-const AuthenticatedGuardLayout = () => <ProtectedRoute allowedRoles={["CUSTOMER", "UMKM", "ADMIN"]} />;
+const PelakuUsahaGuardLayout = () => <ProtectedRoute allowedRoles={["PELAKU_USAHA"]} />;
+const AuthenticatedGuardLayout = () => <ProtectedRoute allowedRoles={["CUSTOMER", "PELAKU_USAHA", "ADMIN"]} />;
 
 export const router = createBrowserRouter([
   // ==========================================
@@ -56,11 +57,11 @@ export const router = createBrowserRouter([
   { path: "/home", Component: HomePage },
   { path: "/login", Component: LoginPage },
   { path: "/register", Component: RegisterPage },
-  { path: "/register/umkm", Component: UMKMRegisterPage },
-  { path: "/umkm/register", Component: UMKMRegisterPage },
+  { path: "/register/pelaku-usaha", Component: PelakuUsahaRegisterPage },
+  { path: "/pelaku-usaha/register", Component: PelakuUsahaRegisterPage },
   { path: "/products", Component: ProductSearchPage },
   { path: "/products/:id", Component: ProductDetailPage },
-  { path: "/store/:id", Component: UMKMStorePage },
+  { path: "/store/:id", Component: PelakuUsahaStorePage },
   { path: "/cart", Component: CartPage },
   { path: "/design-system", Component: DesignSystemPage },
   { path: "/unauthorized", Component: UnauthorizedPage },
@@ -74,8 +75,8 @@ export const router = createBrowserRouter([
       { path: "/admin", Component: AdminDashboardPage },
       { path: "/admin/admins", Component: AdminManagePage },
       { path: "/admin/users", Component: AdminManagePage },
-      { path: "/admin/umkm", Component: AdminUMKMPage },
-      { path: "/admin/umkm/verify", Component: AdminVerifyUMKMPage },
+      { path: "/admin/pelaku-usaha", Component: AdminPelakuUsahaPage },
+      { path: "/admin/pelaku-usaha/verify", Component: AdminVerifyPelakuUsahaPage },
       { path: "/admin/categories", Component: AdminCategoryPage },
       { path: "/admin/products", Component: AdminProductMonitorPage },
       { path: "/admin/transactions", Component: AdminTransactionPage },
@@ -84,19 +85,19 @@ export const router = createBrowserRouter([
   },
 
   // ==========================================
-  // 3. RUTE UMKM (Hanya Role UMKM)
+  // 3. RUTE PELAKU USAHA (Hanya Role PELAKU_USAHA)
   // ==========================================
   {
-    Component: UMKMGuardLayout,
+    Component: PelakuUsahaGuardLayout,
     children: [
-      { path: "/umkm/dashboard", Component: UMKMDashboardPage },
-      { path: "/umkm/store", Component: UMKMStoreProfil },
-      { path: "/umkm/products", Component: UMKMProductsPage },
-      { path: "/umkm/products/add", Component: UMKMAddProductPage },
-      { path: "/umkm/transactions", Component: UMKMTransactionsPage },
-      { path: "/umkm/transactions/:id", Component: UMKMOrderDetailPage },
-      { path: "/umkm/history", Component: UMKMHistoryPage },
-      { path: "/umkm/report", Component: UMKMReportPage },
+      { path: "/pelaku-usaha/dashboard", Component: PelakuUsahaDashboardPage },
+      { path: "/pelaku-usaha/store", Component: PelakuUsahaStoreProfil },
+      { path: "/pelaku-usaha/products", Component: PelakuUsahaProductsPage },
+      { path: "/pelaku-usaha/products/add", Component: PelakuUsahaAddProductPage },
+      { path: "/pelaku-usaha/transactions", Component: PelakuUsahaTransactionsPage },
+      { path: "/pelaku-usaha/transactions/:id", Component: PelakuUsahaOrderDetailPage },
+      { path: "/pelaku-usaha/history", Component: PelakuUsahaHistoryPage },
+      { path: "/pelaku-usaha/report", Component: PelakuUsahaReportPage },
     ],
   },
 

@@ -22,8 +22,8 @@ import { orderService } from "../../services/order.service";
 const sidebarItems = [
   { to: "/admin", label: "Dashboard", icon: <IconDashboard className="w-4 h-4" /> },
   { to: "/admin/admins", label: "Manajemen User", icon: <IconAdmin className="w-4 h-4" /> },
-  { to: "/admin/umkm", label: "UMKM", icon: <IconStore className="w-4 h-4" /> },
-  { to: "/admin/umkm/verify", label: "Verifikasi UMKM", icon: <IconShield className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha", label: "Pelaku Usaha", icon: <IconStore className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha/verify", label: "Verifikasi Pelaku Usaha", icon: <IconShield className="w-4 h-4" /> },
   { to: "/admin/categories", label: "Kategori", icon: <IconFolder className="w-4 h-4" /> },
   { to: "/admin/products", label: "Produk", icon: <IconPackage className="w-4 h-4" /> },
   { to: "/admin/transactions", label: "Transaksi", icon: <IconCreditCard className="w-4 h-4" /> },
@@ -61,10 +61,10 @@ export interface Transaction {
   customerPhone: string;
   shippingAddress: string;
   shippingNotes?: string;
-  umkm: string;
-  umkmOwner?: string;
-  umkmCity?: string;
-  umkmPhone?: string;
+  pelakuUsaha: string;
+  pelakuUsahaOwner?: string;
+  pelakuUsahaCity?: string;
+  pelakuUsahaPhone?: string;
   total: number;
   subtotal: number;
   shippingCost: number;
@@ -98,10 +98,10 @@ const defaultTransactions: Transaction[] = [
     customerPhone: "081234567890",
     shippingAddress: "Jl. Kemang Raya No. 18B, RT 04/RW 02, Bangka, Mampang Prapatan, Jakarta Selatan, DKI Jakarta 12730",
     shippingNotes: "Mohon barang anyaman rotan dilapisi bubble wrap tebal dan kardus tebal agar tidak penyok di perjalanan.",
-    umkm: "Lombok Craft & Rattan",
-    umkmOwner: "Ibu Baiq Nurul",
-    umkmCity: "Mataram, Nusa Tenggara Barat",
-    umkmPhone: "081907112233",
+    pelakuUsaha: "Lombok Craft & Rattan",
+    pelakuUsahaOwner: "Ibu Baiq Nurul",
+    pelakuUsahaCity: "Mataram, Nusa Tenggara Barat",
+    pelakuUsahaPhone: "081907112233",
     total: 167000,
     subtotal: 135000,
     shippingCost: 30000,
@@ -145,10 +145,10 @@ const defaultTransactions: Transaction[] = [
     customerPhone: "085712345678",
     shippingAddress: "Jl. Dago Asri No. 42, Kel. Dago, Kec. Coblong, Kota Bandung, Jawa Barat 40135",
     shippingNotes: "Biji kopi jangan digiling ya kak, biarkan whole beans sangrai terbaru.",
-    umkm: "Gayo Mountain Coffee",
-    umkmOwner: "Teuku Arman",
-    umkmCity: "Takengon, Aceh Tengah",
-    umkmPhone: "081266778899",
+    pelakuUsaha: "Gayo Mountain Coffee",
+    pelakuUsahaOwner: "Teuku Arman",
+    pelakuUsahaCity: "Takengon, Aceh Tengah",
+    pelakuUsahaPhone: "081266778899",
     total: 174000,
     subtotal: 150000,
     shippingCost: 22000,
@@ -192,10 +192,10 @@ const defaultTransactions: Transaction[] = [
     customerPhone: "081234567890",
     shippingAddress: "Jl. Kemang Raya No. 18B, RT 04/RW 02, Bangka, Mampang Prapatan, Jakarta Selatan, DKI Jakarta 12730",
     shippingNotes: "Titipkan di pos keamanan jika penghuni sedang di luar kantor.",
-    umkm: "Batik Danar Solo",
-    umkmOwner: "Danar Prasetyo",
-    umkmCity: "Surakarta, Jawa Tengah",
-    umkmPhone: "081329481122",
+    pelakuUsaha: "Batik Danar Solo",
+    pelakuUsahaOwner: "Danar Prasetyo",
+    pelakuUsahaCity: "Surakarta, Jawa Tengah",
+    pelakuUsahaPhone: "081329481122",
     total: 203000,
     subtotal: 185000,
     shippingCost: 16000,
@@ -239,10 +239,10 @@ const defaultTransactions: Transaction[] = [
     customerPhone: "085712345678",
     shippingAddress: "Jl. Dago Asri No. 42, Kel. Dago, Kec. Coblong, Kota Bandung, Jawa Barat 40135",
     shippingNotes: "Sambal roa dalam kemasan botol kaca tolong diberi sticker fragile.",
-    umkm: "Mulya Snack & Heritage",
-    umkmOwner: "H. Mulyono",
-    umkmCity: "Sleman, D.I. Yogyakarta",
-    umkmPhone: "081128394455",
+    pelakuUsaha: "Mulya Snack & Heritage",
+    pelakuUsahaOwner: "H. Mulyono",
+    pelakuUsahaCity: "Sleman, D.I. Yogyakarta",
+    pelakuUsahaPhone: "081128394455",
     total: 80000,
     subtotal: 70000,
     shippingCost: 8000,
@@ -295,10 +295,10 @@ const defaultTransactions: Transaction[] = [
     customerPhone: "081234567890",
     shippingAddress: "Jl. Kemang Raya No. 18B, RT 04/RW 02, Bangka, Mampang Prapatan, Jakarta Selatan, DKI Jakarta 12730",
     shippingNotes: "Pengemasan rapi dan rapat ya min.",
-    umkm: "Mulya Snack & Heritage",
-    umkmOwner: "H. Mulyono",
-    umkmCity: "Sleman, D.I. Yogyakarta",
-    umkmPhone: "081128394455",
+    pelakuUsaha: "Mulya Snack & Heritage",
+    pelakuUsahaOwner: "H. Mulyono",
+    pelakuUsahaCity: "Sleman, D.I. Yogyakarta",
+    pelakuUsahaPhone: "081128394455",
     total: 116000,
     subtotal: 104000,
     shippingCost: 10000,
@@ -338,7 +338,7 @@ const defaultTransactions: Transaction[] = [
     timeline: [
       { label: "Pesanan Dibuat", desc: "Pesanan terbit dari checkout pelanggan", date: "20 Sep 2026 · 10:15 WIB", status: "done" },
       { label: "Pembayaran QRIS Lunas", desc: "Finnet Finpay Notifikasi Terverifikasi", date: "20 Sep 2026 · 10:16 WIB", status: "done" },
-      { label: "Diproses UMKM", desc: "Mulya Snack menyiapkan cemilan segar", date: "20 Sep 2026 · 11:30 WIB", status: "done" },
+      { label: "Diproses Pelaku Usaha", desc: "Mulya Snack menyiapkan cemilan segar", date: "20 Sep 2026 · 11:30 WIB", status: "done" },
       { label: "Diserahkan ke Kurir", desc: "Resi JNE-REG-290192839 diproses agen JNE", date: "20 Sep 2026 · 14:00 WIB", status: "done" },
       { label: "Paket Diterima", desc: "Diterima oleh Andi Pratama", date: "21 Sep 2026 · 11:20 WIB", status: "done" },
     ],
@@ -385,7 +385,7 @@ export default function AdminTransactionPage() {
             catatan,
             resi_pengiriman,
             created_at,
-            umkm (nama_toko, nama_umkm, email, no_hp, alamat),
+            pelaku_usaha (nama_toko, nama_pelaku_usaha, email, no_hp, alamat),
             profiles:customer_id (nama, email, no_hp),
             addresses:alamat_id (nama_penerima, no_hp, alamat_lengkap, kota, provinsi, kode_pos),
             payments (payment_reference, payment_method, payment_status, va_number, amount, paid_at),
@@ -438,7 +438,7 @@ export default function AdminTransactionPage() {
               rawItems.length > 0
                 ? rawItems.map((item: any) => ({
                     id: item.id,
-                    name: item.product_variants?.products?.nama_produk || "Produk UMKM",
+                    name: item.product_variants?.products?.nama_produk || "Produk Pelaku Usaha",
                     variant: item.product_variants?.nama_varian || "Standard",
                     sku: item.product_variants?.sku || "SKU-001",
                     price: Number(item.harga) || 0,
@@ -461,10 +461,10 @@ export default function AdminTransactionPage() {
               customerPhone: o.profiles?.no_hp || fallback.customerPhone,
               shippingAddress: o.addresses?.alamat_lengkap ? `${o.addresses.alamat_lengkap}, ${o.addresses.kota || ""}, ${o.addresses.provinsi || ""} ${o.addresses.kode_pos || ""}` : fallback.shippingAddress,
               shippingNotes: o.catatan || fallback.shippingNotes,
-              umkm: o.umkm?.nama_toko || fallback.umkm,
-              umkmOwner: o.umkm?.nama_umkm || fallback.umkmOwner,
-              umkmCity: o.umkm?.alamat || fallback.umkmCity,
-              umkmPhone: o.umkm?.no_hp || fallback.umkmPhone,
+              pelakuUsaha: o.pelaku_usaha?.nama_toko || fallback.pelakuUsaha,
+              pelakuUsahaOwner: o.pelaku_usaha?.nama_pelaku_usaha || fallback.pelakuUsahaOwner,
+              pelakuUsahaCity: o.pelaku_usaha?.alamat || fallback.pelakuUsahaCity,
+              pelakuUsahaPhone: o.pelaku_usaha?.no_hp || fallback.pelakuUsahaPhone,
               total,
               subtotal: itemsSubtotal,
               shippingCost,
@@ -522,7 +522,7 @@ export default function AdminTransactionPage() {
     setTransactions((prev) => prev.map((t) => (t.id === prevId ? updatedTx : t)));
     showToast(`Status pesanan ${prevId} berhasil diubah menjadi: ${newStatus}`);
 
-    // Update order service & broadcast ke UMKM dan Customer
+    // Update order service & broadcast ke Pelaku Usaha dan Customer
     await orderService.updateOrderStatus(prevId, newStatus);
 
     // Persist to Supabase if dbId exists
@@ -563,7 +563,7 @@ export default function AdminTransactionPage() {
     setEditingResi(false);
     showToast(`Nomor resi ${prevId} diperbarui: ${newResi}`);
 
-    // Update orderService & broadcast ke UMKM dan Customer
+    // Update orderService & broadcast ke Pelaku Usaha dan Customer
     await orderService.updateOrderStatus(prevId, "DIKIRIM", newResi);
 
     if (selectedTx.dbId) {
@@ -582,7 +582,7 @@ export default function AdminTransactionPage() {
       return (
         t.id.toLowerCase().includes(q) ||
         t.customer.toLowerCase().includes(q) ||
-        t.umkm.toLowerCase().includes(q) ||
+        t.pelakuUsaha.toLowerCase().includes(q) ||
         t.trackingNumber.toLowerCase().includes(q)
       );
     }
@@ -618,10 +618,10 @@ export default function AdminTransactionPage() {
       ),
     },
     {
-      key: "umkm",
-      header: "UMKM",
+      key: "pelakuUsaha",
+      header: "Pelaku Usaha",
       render: (r: Transaction) => (
-        <span className="text-[#C9A227] font-semibold text-[13px]">{r.umkm}</span>
+        <span className="text-[#C9A227] font-semibold text-[13px]">{r.pelakuUsaha}</span>
       ),
     },
     {
@@ -728,7 +728,7 @@ export default function AdminTransactionPage() {
             <div className="flex gap-3 flex-wrap mb-4 items-center justify-between">
               <div className="flex gap-3 flex-1 flex-wrap min-w-[280px]">
                 <Input
-                  placeholder="Cari ID transaksi, pembeli, UMKM, atau resi..."
+                  placeholder="Cari ID transaksi, pembeli, Pelaku Usaha, atau resi..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   icon={<span>🔍</span>}
@@ -852,7 +852,7 @@ export default function AdminTransactionPage() {
                         <span>Daftar Produk yang Dipesan ({selectedTx.items.length} item)</span>
                       </h4>
                       <span className="text-xs text-[#A07C10] font-semibold bg-[#FDF6E3] px-2.5 py-0.5 rounded-full border border-[#C9A227]/30">
-                        {selectedTx.umkm}
+                        {selectedTx.pelakuUsaha}
                       </span>
                     </div>
 
@@ -1038,36 +1038,36 @@ export default function AdminTransactionPage() {
                     </div>
                   </div>
 
-                  {/* Card 4: Informasi Toko Mitra UMKM */}
+                  {/* Card 4: Informasi Toko Mitra Pelaku Usaha */}
                   <div className="bg-white rounded-2xl border border-[#E8E6E1] p-4.5 shadow-xs">
                     <h4 className="font-bold text-[13px] text-[#1A1714] flex items-center gap-2 pb-2.5 border-b border-[#F0EEE9] mb-3">
                       <span>🏪</span>
-                      <span>Mitra Penjual (UMKM)</span>
+                      <span>Mitra Penjual (Pelaku Usaha)</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                       <div>
                         <p className="text-[11px] text-[#7C7770]">Nama Toko</p>
-                        <p className="font-bold text-[#C9A227] mt-0.5">{selectedTx.umkm}</p>
+                        <p className="font-bold text-[#C9A227] mt-0.5">{selectedTx.pelakuUsaha}</p>
                       </div>
                       <div>
                         <p className="text-[11px] text-[#7C7770]">Pemilik / Penanggung Jawab</p>
-                        <p className="font-semibold text-[#1A1714] mt-0.5">{selectedTx.umkmOwner || "Pemilik UMKM"}</p>
+                        <p className="font-semibold text-[#1A1714] mt-0.5">{selectedTx.pelakuUsahaOwner || "Pemilik Pelaku Usaha"}</p>
                       </div>
                       <div>
                         <p className="text-[11px] text-[#7C7770]">Lokasi Asal Pengiriman</p>
-                        <p className="text-[#1A1714] mt-0.5">{selectedTx.umkmCity || "Indonesia"}</p>
+                        <p className="text-[#1A1714] mt-0.5">{selectedTx.pelakuUsahaCity || "Indonesia"}</p>
                       </div>
                       <div>
                         <p className="text-[11px] text-[#7C7770]">Kontak Toko</p>
                         <div className="flex items-center gap-2 mt-0.5">
-                          <p className="font-mono text-[#1A1714]">{selectedTx.umkmPhone || "0812-3456-7890"}</p>
+                          <p className="font-mono text-[#1A1714]">{selectedTx.pelakuUsahaPhone || "0812-3456-7890"}</p>
                           <a
-                            href={`https://wa.me/${(selectedTx.umkmPhone || "081234567890").replace(/\D/g, "")}`}
+                            href={`https://wa.me/${(selectedTx.pelakuUsahaPhone || "081234567890").replace(/\D/g, "")}`}
                             target="_blank"
                             rel="noreferrer"
                             className="text-[10px] text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-200 transition-colors"
                           >
-                            Hubungi UMKM ↗
+                            Hubungi Pelaku Usaha ↗
                           </a>
                         </div>
                       </div>

@@ -12,8 +12,8 @@ import { supabase } from "../../lib/supabase";
 const sidebarItems = [
   { to: "/admin", label: "Dashboard", icon: <IconDashboard className="w-4 h-4" /> },
   { to: "/admin/admins", label: "Manajemen User", icon: <IconAdmin className="w-4 h-4" /> },
-  { to: "/admin/umkm", label: "UMKM", icon: <IconStore className="w-4 h-4" /> },
-  { to: "/admin/umkm/verify", label: "Verifikasi UMKM", icon: <IconShield className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha", label: "Pelaku Usaha", icon: <IconStore className="w-4 h-4" /> },
+  { to: "/admin/pelaku-usaha/verify", label: "Verifikasi Pelaku Usaha", icon: <IconShield className="w-4 h-4" /> },
   { to: "/admin/categories", label: "Kategori", icon: <IconFolder className="w-4 h-4" /> },
   { to: "/admin/products", label: "Produk", icon: <IconPackage className="w-4 h-4" /> },
   { to: "/admin/transactions", label: "Transaksi", icon: <IconCreditCard className="w-4 h-4" /> },
@@ -41,7 +41,7 @@ export default function AdminReportPage() {
   useEffect(() => {
     supabase
       .from("reports")
-      .select("*, umkm(nama_toko)")
+      .select("*, pelaku_usaha(nama_toko)")
       .order("created_at", { ascending: false })
       .then((res) => {
         if (res.data) setReports(res.data);
@@ -49,11 +49,11 @@ export default function AdminReportPage() {
   }, []);
 
   const defaultReports = [
-    { id: "1", jenis_laporan: "PENJUALAN_UMKM", nama_file: "Laporan_Penjualan_MulyaStore_Sep2026.pdf", periode: "01 Sep - 22 Sep 2026", toko: "Mulya Snack & Heritage", format: "PDF" },
-    { id: "2", jenis_laporan: "TRANSAKSI_PLATFORM", nama_file: "Rekap_Transaksi_Platform_Q3_2026.xlsx", periode: "01 Sep - 22 Sep 2026", toko: "Semua UMKM", format: "Excel" },
-    { id: "3", jenis_laporan: "REKAP_UMKM", nama_file: "Laporan_Pertumbuhan_Mitra_UMKM_2026.pdf", periode: "01 Agu - 22 Sep 2026", toko: "Semua UMKM", format: "PDF" },
-    { id: "4", jenis_laporan: "PENJUALAN_UMKM", nama_file: "Laporan_Penjualan_BatikDanar_Sep2026.pdf", periode: "01 Sep - 22 Sep 2026", toko: "Batik Danar Solo", format: "PDF" },
-    { id: "5", jenis_laporan: "PENJUALAN_UMKM", nama_file: "Laporan_Penjualan_GayoCoffee_Sep2026.pdf", periode: "01 Sep - 22 Sep 2026", toko: "Gayo Mountain Coffee", format: "PDF" },
+    { id: "1", jenis_laporan: "PENJUALAN_PELAKU_USAHA", nama_file: "Laporan_Penjualan_MulyaStore_Sep2026.pdf", periode: "01 Sep - 22 Sep 2026", toko: "Mulya Snack & Heritage", format: "PDF" },
+    { id: "2", jenis_laporan: "TRANSAKSI_PLATFORM", nama_file: "Rekap_Transaksi_Platform_Q3_2026.xlsx", periode: "01 Sep - 22 Sep 2026", toko: "Semua Pelaku Usaha", format: "Excel" },
+    { id: "3", jenis_laporan: "REKAP_PELAKU_USAHA", nama_file: "Laporan_Pertumbuhan_Mitra_Pelaku_Usaha_2026.pdf", periode: "01 Agu - 22 Sep 2026", toko: "Semua Pelaku Usaha", format: "PDF" },
+    { id: "4", jenis_laporan: "PENJUALAN_PELAKU_USAHA", nama_file: "Laporan_Penjualan_BatikDanar_Sep2026.pdf", periode: "01 Sep - 22 Sep 2026", toko: "Batik Danar Solo", format: "PDF" },
+    { id: "5", jenis_laporan: "PENJUALAN_PELAKU_USAHA", nama_file: "Laporan_Penjualan_GayoCoffee_Sep2026.pdf", periode: "01 Sep - 22 Sep 2026", toko: "Gayo Mountain Coffee", format: "PDF" },
   ];
 
   const reportList = reports.length > 0
@@ -62,7 +62,7 @@ export default function AdminReportPage() {
         jenis_laporan: r.jenis_laporan,
         nama_file: r.nama_file,
         periode: `${new Date(r.periode_awal).toLocaleDateString("id-ID", { day: "numeric", month: "short" })} - ${new Date(r.periode_akhir).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}`,
-        toko: r.umkm?.nama_toko || "Seluruh Platform",
+        toko: r.pelaku_usaha?.nama_toko || "Seluruh Platform",
         format: r.nama_file.endsWith(".xlsx") ? "Excel" : "PDF",
       }))
     : defaultReports;
@@ -102,7 +102,7 @@ export default function AdminReportPage() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <PanelHeader
           title="Laporan Platform"
-          subtitle="Ringkasan performa penjualan & pertumbuhan UMKM"
+          subtitle="Ringkasan performa penjualan & pertumbuhan Pelaku Usaha"
           avatarLabel="SA"
           notifCount={5}
           actions={
@@ -150,13 +150,13 @@ export default function AdminReportPage() {
             </ResponsiveContainer>
           </div>
 
-          {/* Laporan UMKM */}
+          {/* Laporan Pelaku Usaha */}
           <div className="bg-white rounded-[18px] border border-[#E8E6E1] p-5">
-            <h2 className="font-semibold text-[#1A1714] mb-4">🏪 Laporan UMKM</h2>
+            <h2 className="font-semibold text-[#1A1714] mb-4">🏪 Laporan Pelaku Usaha</h2>
             <div className="grid grid-cols-3 gap-4">
-              <StatCard label="UMKM Aktif" value="2.310" icon="✅" iconBg="bg-green-50" />
-              <StatCard label="UMKM Baru (bulan ini)" value="72" icon="🆕" iconBg="bg-blue-50" trend={{ value: "12", up: true }} />
-              <StatCard label="UMKM Terverifikasi" value="2.280" icon="🏅" />
+              <StatCard label="Pelaku Usaha Aktif" value="2.310" icon="✅" iconBg="bg-green-50" />
+              <StatCard label="Pelaku Usaha Baru (bulan ini)" value="72" icon="🆕" iconBg="bg-blue-50" trend={{ value: "12", up: true }} />
+              <StatCard label="Pelaku Usaha Terverifikasi" value="2.280" icon="🏅" />
             </div>
           </div>
 
@@ -199,7 +199,7 @@ export default function AdminReportPage() {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h2 className="font-semibold text-[#1A1714]">📁 Arsip & Unduhan Dokumen Laporan</h2>
-                <p className="text-xs text-[#7C7770]">Semua berkas laporan resmi platform dan toko UMKM mitra yang telah digenerate</p>
+                <p className="text-xs text-[#7C7770]">Semua berkas laporan resmi platform dan toko Pelaku Usaha mitra yang telah digenerate</p>
               </div>
             </div>
             <Table columns={reportColumns} data={reportList} />

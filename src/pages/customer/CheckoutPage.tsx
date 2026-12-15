@@ -125,7 +125,7 @@ export default function CheckoutPage() {
                         className="w-16 h-16 rounded-xl object-cover bg-[#F8F8F6] border border-[#E8E6E1] shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs text-[#D4AF37] font-semibold">{item.umkm}</p>
+                        <p className="text-xs text-[#D4AF37] font-semibold">{item.pelakuUsaha}</p>
                         <p className="text-sm font-bold text-[#202020] truncate">{item.name}</p>
                         <p className="text-xs text-[#6B6B6B] mt-0.5">
                           {item.variant} · <strong className="text-[#1A1714]">x{item.qty} pcs</strong>

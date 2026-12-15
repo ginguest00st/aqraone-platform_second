@@ -12,7 +12,7 @@ const statusConfig = {
     iconBg: "bg-green-50",
     iconColor: "text-green-600",
     title: "Pembayaran Berhasil!",
-    subtitle: "Pesananmu sedang diproses oleh UMKM",
+    subtitle: "Pesananmu sedang diproses oleh Pelaku Usaha",
     color: "text-[#2E8B57]",
     badge: "PAID",
     badgeClass: "bg-green-100 text-green-700",
@@ -75,7 +75,7 @@ export default function PaymentStatusPage() {
             <div className="text-6xl mb-4">{cfg.icon}</div>
             <h1 className={`text-2xl font-bold ${cfg.color}`}>{cfg.title}</h1>
             <p className="text-sm text-[#6B6B6B] mt-2">
-              {order ? `Pesananmu diteruskan ke toko ${order.umkm}` : cfg.subtitle}
+              {order ? `Pesananmu diteruskan ke toko ${order.pelakuUsaha}` : cfg.subtitle}
             </p>
           </div>
 
